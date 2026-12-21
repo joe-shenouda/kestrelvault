@@ -1,9 +1,20 @@
+<div align="center">
+
 # KestrelVault
 
-[![KestrelVault CI](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml/badge.svg)](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml)
+**510 validated KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR — with paired fixtures, compilers, Bicep, SOAR playbooks and CI/CD.**
+
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml/badge.svg)](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/kestrelvault/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/kestrelvault)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![KQLAnalyzer validated](https://img.shields.io/badge/KQLAnalyzer-validated-brightgreen.svg)](vendor/KQLAnalyzer)
+
+![KestrelVault validating 510 KQL rules, compiling Sentinel and Defender bundles and building the catalog](docs/assets/demo.gif)
+
+</div>
+
+---
 
 **KestrelVault** is an open-source, production-oriented detection catalog of **510 KQL rules** for **Microsoft Sentinel**, **Microsoft Defender XDR**, and unified XDR environments. Every rule is a validated YAML contract that compiles to Sentinel ARM/YAML deployment bundles and Defender XDR Graph Security payloads, with paired positive and negative test fixtures and a per-rule analyst playbook.
 
@@ -55,6 +66,10 @@ Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and
 | Fixture harness | `tools/kv_test_runner.py` | Wraps each query in positive and negative `datatable()` blocks and validates both |
 | Manifest pre-flight | `tools/kv_check_manifests.py` | CSV headers, ID/slug syntax, uniqueness, name lengths, platform/kind values |
 | Repair dispatch | `tools/kv_autofix_dispatch.py` | Buckets any failures into `build/repair_queue.json` and exits non-zero until the queue is empty |
+
+## Continuous Integration
+
+`.github/workflows/ci-validate.yml` runs the full pipeline on Ubuntu (Python 3.12): unit tests, manifest pre-flight, Dockerized KQLAnalyzer startup, strict schema/quality/NRT/KQL verification, all 510 fixtures, Sentinel + Defender XDR compilation, the documentation drift check and the repair-queue dry run, then aggregates everything behind a required `ci-ok` check. `.github/workflows/cd-deploy.yml` builds deployment payloads and deploys to Azure via OIDC (manual dispatch is dry-run by default; see CD Configuration below).
 
 ## Deployment
 
@@ -112,6 +127,10 @@ See [docs/rule-authoring.md](docs/rule-authoring.md) and [KQL_SCHEMA_AND_STYLE_G
 ## Trademarks and Upstream Projects
 
 KestrelVault is an independent community catalog and is not affiliated with or endorsed by Microsoft or FalconForce. Microsoft Sentinel, Microsoft Defender XDR, Azure and Microsoft Graph are trademarks of Microsoft Corporation. KQLAnalyzer is an upstream open-source project by FalconForce used as a pinned validation dependency; see `vendor/KQLAnalyzer` for its source. Detection logic is defensive and provided as-is for authorized security operations and testing.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rule-authoring workflow, schema rules and local gates (start with [docs/rule-authoring.md](docs/rule-authoring.md)). Release history lives in [CHANGELOG.md](CHANGELOG.md), and questions or ideas are welcome in [Discussions](https://github.com/joe-shenouda/kestrelvault/discussions).
 
 ## License
 

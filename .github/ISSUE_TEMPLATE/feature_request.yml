@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest new detection rules, compiler targets, deployment options or tooling improvements.
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which detection gap, deployment target or workflow pain should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Include example rule metadata, KQL shape or CLI output and confirm validation stays offline and read-only.
+    validations:
+      required: true

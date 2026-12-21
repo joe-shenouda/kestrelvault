@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- CI hardened: actions pinned to commit SHAs, `ci-ok` aggregate gate (always runs and fails unless `validate` succeeded), workflow_dispatch trigger.
+- OpenSSF Scorecard workflow, Dependabot for github-actions and pip with patch/minor auto-merge, CODEOWNERS, pull-request and issue templates.
+- README baseline: centered header, OpenSSF Scorecard badge, terminal demo GIF and Contributing section.
+
 ## 1.0.0
 
 - Initial public release of the 510-rule KestrelVault detection catalog.
