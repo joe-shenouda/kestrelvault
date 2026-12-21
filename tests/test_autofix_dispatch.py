@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 
@@ -51,9 +52,10 @@ def test_classify_buckets_for_stub_nrt_and_schema(tmp_path):
 def test_autofix_cli_writes_queue(tmp_path):
     root = write_repo(tmp_path, [make_rule_doc()])
     tool = REPO_ROOT / "tools" / "kv_autofix_dispatch.py"
+    clean_env = {key: value for key, value in os.environ.items() if key != "KV_ANALYZER_URL"}
     result = subprocess.run(
         [sys.executable, str(tool), "--repo-root", str(root), "--out", "build/repair_queue.json"],
-        text=True, capture_output=True, timeout=120,
+        text=True, capture_output=True, timeout=120, env=clean_env,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     queue = json.loads((root / "build" / "repair_queue.json").read_text(encoding="utf-8"))
