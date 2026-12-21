@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYDFW7EL6L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DYDFW7EL6L');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>KestrelVault — 510 Validated KQL Detections for Sentinel &amp; Defender XDR</title>
+<meta name="description" content="KestrelVault is an open-source catalog of 510 schema-validated KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR, with paired fixtures, KQLAnalyzer validation, compilers, Bicep, SOAR playbooks and CI/CD.">
+<meta name="author" content="Joseph Shenouda">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.shenouda.nl/kestrelvault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joseph Shenouda">
+<meta property="og:title" content="KestrelVault — 510 Validated KQL Detections for Sentinel &amp; Defender XDR">
+<meta property="og:description" content="A production-oriented detection catalog: 510 KQL rules, 1,020 fixture rows, live KQLAnalyzer validation, Sentinel and Defender XDR compilers, Bicep deployment and analyst playbooks.">
+<meta property="og:url" content="https://www.shenouda.nl/kestrelvault/">
+<meta property="og:image" content="https://www.shenouda.nl/og/v2/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KestrelVault — 510 Validated KQL Detections for Sentinel &amp; Defender XDR">
+<meta name="twitter:description" content="Open-source detection engineering as code: schema v2, KQLAnalyzer validation, 510 positive/negative fixtures, 339 Sentinel and 281 Defender XDR compiled rules.">
+<meta name="twitter:image" content="https://www.shenouda.nl/og/v2/home.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"KestrelVault","url":"https://www.shenouda.nl/kestrelvault/","description":"Open-source catalog of 510 validated KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR with paired fixtures, compilers, Bicep, SOAR playbooks and CI/CD.","codeRepository":"https://github.com/joe-shenouda/kestrelvault","programmingLanguage":["KQL","Python"],"applicationCategory":"DeveloperApplication","softwareVersion":"1.0.0","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"sameAs":["https://github.com/joe-shenouda/kestrelvault"],"author":{"@type":"Person","name":"Joseph Shenouda","url":"https://www.shenouda.nl/"},"publisher":{"@type":"Person","name":"Joseph Shenouda","url":"https://www.shenouda.nl/"}}</script>
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/wght/normal.woff2) format('woff2');font-display:swap;}
+:root{
+  --navy:#07111f; --navy-2:#0c1a2b; --ink:#102033; --body:#46566b; --muted:#718095;
+  --line:#dfe6ed; --soft:#f5f8fa; --soft-2:#edf5f4; --white:#fff;
+  --teal:#0d8f7d; --teal-2:#28c7a9; --teal-pale:#e8f8f5;
+  --shadow:0 24px 70px rgba(7,17,31,.12); --shadow-sm:0 10px 32px rgba(7,17,31,.08);
+  --radius:22px; --radius-sm:14px;
+  --sans:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --display:'Manrope','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+img,svg{max-width:100%}
+.hero-grid>*,.split>*{min-width:0}
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:-.01em;font-family:var(--display)}
+.brand-mark{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--teal-2));align-items:center;justify-content:center;color:#04110f;font-weight:800;font-size:12px}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+.nav-links a{color:#c8d6e4}
+.nav-links a:hover{color:#fff;text-decoration:none}
+.hero{background:radial-gradient(1100px 480px at 78% -8%,rgba(40,199,169,.25),transparent 62%),radial-gradient(800px 400px at 0% 100%,rgba(13,143,125,.22),transparent 60%),var(--navy);color:#fff;padding:76px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-2);font-weight:700;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:13px;color:#d9e8f2;margin:0 8px 8px 0}
+h1{font-family:var(--display);font-size:clamp(38px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+h1 span{color:var(--teal-2)}
+.lede{font-size:18px;color:#c4d4e2;max-width:58ch;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .12s ease,background .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#04110f}
+.btn-ghost{border-color:rgba(255,255,255,.24);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-note{font-size:13px;color:#8ea6ba;margin:0}
+.terminal{background:#050d18;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden;font-family:var(--mono);font-size:13px;line-height:1.7}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+.dot{width:10px;height:10px;border-radius:50%;background:#3a4a5c}
+.dot:nth-child(1){background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
+.terminal-title{margin-left:8px;color:#8195a8;font-size:12px}
+.terminal-body{padding:16px 18px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e5ef}
+.prompt{color:var(--teal-2)}
+.cmd{color:#fff}
+.pass{color:#6ee7b7}
+.muted{color:#8195a8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.stat strong{display:block;font-family:var(--display);font-size:26px;line-height:1.1;color:#fff}
+.stat span{font-size:13px;color:#9fb4c7}
+main section{padding:70px 0;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.section-head{max-width:76ch;margin-bottom:30px}
+.kicker{color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:8px}
+h2{font-family:var(--display);font-size:clamp(28px,3.6vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;color:var(--navy)}
+h3{font-family:var(--display);font-size:20px;line-height:1.25;margin:0 0 8px;color:var(--navy)}
+p{margin:0 0 14px;color:var(--body)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.card.soft{background:var(--soft)}
+.card p:last-child{margin-bottom:0}
+.icon{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--teal-pale);color:var(--teal);font-size:18px;font-weight:800;margin-bottom:14px;font-family:var(--mono)}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--teal-pale);color:#0a6b5e;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+.codebox{background:var(--navy);color:#d7e5ef;border-radius:18px;padding:20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;box-shadow:var(--shadow)}
+.codebox .c{color:#7f96aa}.codebox .g{color:#6ee7b7}.codebox .y{color:#fcd34d}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-family:var(--display);color:var(--navy);font-size:13px;letter-spacing:.01em}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#0b3b36}
+td code,th code{white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;border-radius:16px}
+.demo{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;display:block;background:var(--navy)}
+.split{display:grid;grid-template-columns:1fr .95fr;gap:34px;align-items:center}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:11px;align-items:flex-start;color:var(--body)}
+.checklist .tick{flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal-pale);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:2px}
+.callout{background:linear-gradient(135deg,#07111f,#0c2630);color:#d7e5ef;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.callout h2{color:#fff;font-size:28px}
+.callout p{color:#b6cad9}
+.callout .btn-primary{margin-top:6px}
+.docs-links{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:8px}
+.docs-links a{font-weight:700}
+.docs-links span{display:block;color:var(--body);font-weight:400;font-size:14px}
+footer{background:var(--navy);color:#9fb4c7;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:#cfe0ec}
+footer a:hover{color:#fff}
+@media(max-width:900px){.hero-grid,.split{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid-2,.grid-3,.docs-links{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero{padding:54px 0 46px}main section{padding:52px 0}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://www.shenouda.nl/kestrelvault/">
+      <span class="brand-mark">KV</span>
+      <span>KestrelVault</span>
+    </a>
+    <div class="nav-links">
+      <a href="#why">Why</a>
+      <a href="#rules">Rules</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#deployment">Deployment</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Detection engineering, as code</div>
+        <h1>KestrelVault<br><span>510 validated KQL detections.</span></h1>
+        <p class="lede">An open-source detection catalog for Microsoft Sentinel and Microsoft Defender XDR. Every rule is a schema-checked YAML contract, validated against KQLAnalyzer, paired with positive and negative fixtures, and compiled to both platforms.</p>
+        <div>
+          <span class="pill">Open source &middot; Apache 2.0</span>
+          <span class="pill">510 rules &middot; 6 tactics</span>
+          <span class="pill">1,020 fixture rows</span>
+          <span class="pill">KQLAnalyzer validated</span>
+          <span class="pill">Python 3.12+</span>
+        </div>
+        <div class="hero-actions" style="margin-top:20px">
+          <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="#rules">Explore the catalog</a>
+        </div>
+        <p class="hero-note">Built and maintained by Joseph Shenouda. Source of record: github.com/joe-shenouda/kestrelvault</p>
+      </div>
+      <div class="terminal" aria-label="Validation and compile demo">
+        <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">kestrelvault &middot; local validation</span></div>
+        <div class="terminal-body"><span class="prompt">$</span> <span class="cmd">make verify</span>
+<span class="pass">[PASS]</span> KV-IA-001 (usecases/initial_access/...) quality=90/100
+<span class="pass">[PASS]</span> KV-CA-001 (usecases/credential_access/...) quality=90/100
+<span class="muted">... 508 more rules ...</span>
+Validation summary: 510 rules | 510 passed | 0 failed
+average quality 85.1/100
+
+<span class="prompt">$</span> <span class="cmd">make compile</span>
+Compiled 339 Sentinel rules.
+Compiled 281 Defender XDR rules.
+<span class="muted"># Sentinel ARM + YAML and Defender Graph payloads written</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>510</strong><span>validated detection rules</span></div>
+      <div class="stat"><strong>6</strong><span>ATT&amp;CK-aligned tactic pillars</span></div>
+      <div class="stat"><strong>1,020</strong><span>positive + negative fixture rows</span></div>
+      <div class="stat"><strong>339 / 281</strong><span>Sentinel / Defender XDR compiled rules</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Why it exists</div>
+      <h2>Detection content should be tested like software.</h2>
+      <p>Copy-pasted KQL rots quietly: table schemas drift, joins break in NRT rules, entity mappings point at columns that were never projected, and tuning notes get lost in chat. KestrelVault keeps the query, telemetry contract, tests, tuning guidance and response steps together in one reviewable file.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card soft">
+        <div class="icon">01</div>
+        <h3>One source, two platforms</h3>
+        <p>Each YAML rule compiles to Sentinel ARM/YAML bundles and Defender XDR Graph Security payloads. Platform-specific environments - <code>sentinel</code>, <code>m365</code> and <code>m365_with_sentinel</code> - are validated separately against real table schemas.</p>
+      </div>
+      <div class="card soft">
+        <div class="icon">02</div>
+        <h3>No stub rules, no silent drift</h3>
+        <p>The verifier rejects scaffold placeholders, enforces NRT guardrails, checks table declarations and watchlist alignment, calls the KQLAnalyzer REST API, and blocks rules under the quality threshold. CI fails on documentation drift.</p>
+      </div>
+      <div class="card soft">
+        <div class="icon">03</div>
+        <h3>Tuning stays with the rule</h3>
+        <p>Watchlist references, exclusion guidance, triage steps and containment actions live beside the query. Every rule ships with an analyst playbook generated from the same source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Coverage</div>
+      <h2>510 rules across six tactic pillars.</h2>
+      <p>Initial Access, Credential Access and Persistence contribute 120 rules each. Defense Evasion, Lateral Movement, and Exfiltration &amp; Impact add 50 each, including 21 hand-crafted anchor rules across identity, endpoint, email, directory and cloud behaviour.</p>
+    </div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tactic pillar</th><th>ID range</th><th>Rules</th><th>Primary surfaces</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Initial Access</strong></td><td><code>KV-IA-001</code> - <code>KV-IA-120</code></td><td>120</td><td>Sign-ins, OAuth and guest access, email and Teams lures, browser and archive delivery, RMM and tunnels, cloud perimeter.</td></tr>
+        <tr><td><strong>Credential Access</strong></td><td><code>KV-CA-001</code> - <code>KV-CA-120</code></td><td>120</td><td>Session and token replay, MFA fatigue, password spray, endpoint credential stores, directory and ADCS abuse, Key Vault and CI/CD secrets.</td></tr>
+        <tr><td><strong>Persistence</strong></td><td><code>KV-PE-001</code> - <code>KV-PE-120</code></td><td>120</td><td>Application credentials, federated trust, MFA and role grants, mailbox rules and automation, services and startup, Azure control plane.</td></tr>
+        <tr><td><strong>Defense Evasion</strong></td><td><code>KV-DE-001</code> - <code>KV-DE-050</code></td><td>50</td><td>Security tool tampering, log clearing, signed-binary proxy execution, cloud audit and policy suppression.</td></tr>
+        <tr><td><strong>Lateral Movement</strong></td><td><code>KV-LM-001</code> - <code>KV-LM-050</code></td><td>50</td><td>Remote service, WMI and WinRM execution, SMB admin shares, SSH/RDP pivoting, cloud cross-subscription movement.</td></tr>
+        <tr><td><strong>Exfiltration &amp; Impact</strong></td><td><code>KV-EX-001</code> - <code>KV-EX-050</code></td><td>50</td><td>Bulk cloud and SharePoint egress, archive staging, backup and recovery tampering, shadow copy deletion, ransomware behaviour.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:18px">Every rule has a generated playbook under <code>docs/playbooks/</code> and appears in the <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/CATALOG.md" target="_blank" rel="noopener">full detection catalog</a>. The machine-readable manifest is <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/catalog.json" target="_blank" rel="noopener">docs/catalog.json</a>, and the ATT&amp;CK coverage metadata is in <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/mitre_navigator_layer.json" target="_blank" rel="noopener">docs/mitre_navigator_layer.json</a>.</p>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Validation pipeline</div>
+      <h2>Ten gates before a rule ships.</h2>
+      <p>Local runs, pull requests and releases all use the same checks. KQLAnalyzer runs as a pinned, Dockerized REST service built from the upstream submodule, so schema and column checks exercise the real parser rather than a regex approximation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Schema v2</span>
+        <h3>A strict YAML contract</h3>
+        <p>Required fields, tactic scope, deterministic IDs and GUIDs, connector metadata, declared tables, entity mappings, tuning and response steps are checked by JSON Schema 2020-12.</p>
+      </div>
+      <div class="card">
+        <span class="tag">KQLAnalyzer</span>
+        <h3>Real parser, real columns</h3>
+        <p>Queries are posted to the KQLAnalyzer API with the rule's environment and watchlist <code>local_data</code>. Parsing errors fail the run, and every mapped entity column must appear in the analyzer output.</p>
+      </div>
+      <div class="card">
+        <span class="tag">NRT guardrails</span>
+        <h3>Near-real-time rules stay safe</h3>
+        <p>NRT rules cannot use <code>join</code>, <code>union</code>, <code>search *</code>, <code>externaldata</code>, <code>_GetWatchlist</code>, <code>ago()</code>, <code>evaluate</code> or a schedule block.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Fixtures</span>
+        <h3>Positive and negative rows</h3>
+        <p>All 510 rules ship with paired fixtures. The test runner wraps each fixture in <code>datatable()</code> blocks and validates both rows for the rule's table schema.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Quality gate</span>
+        <h3>Deterministic 0-100 score</h3>
+        <p>Description depth, tactic mapping, entity coverage, watchlist tuning, guidance, response depth, query depth and output bounds produce a reproducible score. Strict mode blocks below 70; the catalog averages 85.1.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Repair queue</span>
+        <h3>Actionable failure buckets</h3>
+        <p><code>kv_autofix_dispatch.py</code> separates stub queries, schema errors, NRT violations, parse errors and missing entity columns into a JSON queue that repair agents can consume.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deployment">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Deployment</div>
+      <h2>From validated YAML to Sentinel and Defender XDR.</h2>
+      <p>The repository ships deployment assets for the full lifecycle: compiled bundles, Bicep modules, watchlists, SOAR playbooks, a SOC tuning workbook and an OIDC-based CD workflow with dry-run defaults.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Microsoft Sentinel</span>
+        <h3>ARM, YAML and Bicep</h3>
+        <p><strong>339 rules</strong> compile to a parameterized Sentinel ARM bundle plus a portable YAML mirror. Deploy with Azure CLI or the Bicep wrapper <code>deploy/bicep/analytics_rules.bicep</code>; only <code>production</code> rules are enabled.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Defender XDR</span>
+        <h3>Idempotent Graph upserts</h3>
+        <p><strong>281 rules</strong> compile to Defender Graph Security payloads. <code>kv_deploy_defender.py</code> translates the canonical payload to the current Graph beta contract (<code>id</code>, <code>status</code>, <code>schedule.frequency</code>) and creates or patches rules by deterministic ID.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Operations</span>
+        <h3>Watchlists, SOAR and tuning</h3>
+        <p>Eight watchlist CSV templates and a one-command Bicep module, two Logic App containment playbooks (revoke Entra sessions, isolate a Defender device), and a tuning workbook for alert volume, noisy entities and connector health.</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card soft">
+        <h3>Deploy to Sentinel</h3>
+        <div class="codebox" style="box-shadow:none">az deployment group create \
+  --resource-group "$SENTINEL_RG" \
+  --template-file deploy/bicep/analytics_rules.bicep \
+  --parameters workspaceName="$SENTINEL_WORKSPACE"</div>
+      </div>
+      <div class="card soft">
+        <h3>Preview Defender XDR changes</h3>
+        <div class="codebox" style="box-shadow:none">make compile
+python3 tools/kv_deploy_defender.py --dry-run
+<span class="c"># set KV_GRAPH_TOKEN, then run without --dry-run</span></div>
+      </div>
+    </div>
+    <p style="margin-top:18px">The CD workflow runs on version tags <code>v*</code> and on manual dispatch (dry-run by default). Azure OIDC login, <code>SENTINEL_RG</code>, <code>SENTINEL_WORKSPACE</code> and Graph <code>CustomDetection.ReadWrite.All</code> setup are documented in the <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/deployment.md" target="_blank" rel="noopener">deployment guide</a>.</p>
+  </div>
+</section>
+
+<section id="quick-start">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Quick start</div>
+        <h2>Validate the catalog in three commands.</h2>
+        <ul class="checklist">
+          <li><span class="tick">&#10003;</span><span>Requires Python 3.12+, Docker Compose v2, Git with submodule support, and GNU Make on Linux, macOS or WSL.</span></li>
+          <li><span class="tick">&#10003;</span><span><code>make setup &amp;&amp; make up</code> builds KQLAnalyzer from the pinned <code>vendor/KQLAnalyzer</code> submodule at <code>http://localhost:8000</code>.</span></li>
+          <li><span class="tick">&#10003;</span><span><code>make verify</code> runs schema, quality, NRT, watchlist, table and KQLAnalyzer checks; <code>make test</code> validates all 510 fixtures.</span></li>
+          <li><span class="tick">&#10003;</span><span><code>make compile</code> writes the Sentinel ARM/YAML bundles and Defender XDR payloads into <code>deploy/compiled/</code>.</span></li>
+          <li><span class="tick">&#10003;</span><span>No Docker? Point <code>KV_ANALYZER_URL</code> at any running KQLAnalyzer instance and run the same commands.</span></li>
+        </ul>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault#quick-start-3-command-local-validation" target="_blank" rel="noopener">Read the quick start</a>
+          <a class="btn btn-ghost" style="color:var(--navy);border-color:var(--line)" href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/rule-authoring.md" target="_blank" rel="noopener">Authoring guide</a>
+        </div>
+      </div>
+      <div class="codebox"><span class="c"># clone and start the analyzer</span>
+git clone https://github.com/joe-shenouda/kestrelvault.git
+cd kestrelvault
+make setup &amp;&amp; make up
+
+<span class="c"># run the gates</span>
+make manifests
+make verify
+make test
+make compile
+make docs
+make autofix
+
+<span class="c"># scaffold a new rule (replace the placeholder query)</span>
+.venv/bin/python tools/kv_scaffold.py \
+  --id KV-XX-001 --domain my_domain --slug my_rule \
+  --name "My New Detection Rule"</div>
+    </div>
+    <div style="margin-top:38px">
+      <img class="demo" src="demo.gif" alt="KestrelVault validating 510 KQL rules, compiling Sentinel and Defender bundles and building the catalog" loading="lazy" width="1200" height="675">
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Documentation</div>
+      <h2>Everything needed to run, tune and extend the catalog.</h2>
+      <p>The generated documentation and operator guides live in the repository and are rebuilt from the use cases on every pull request.</p>
+    </div>
+    <div class="docs-links">
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/CATALOG.md" target="_blank" rel="noopener">Detection catalog <span>All 510 rules with platform, rule kind, severity, tactics and playbook links.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/architecture.md" target="_blank" rel="noopener">Architecture <span>Data flow, schema v2, quality model, compilers and design decisions.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/rule-authoring.md" target="_blank" rel="noopener">Rule authoring <span>Schema fields, NRT constraints, fixtures and the reviewer checklist.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/deployment.md" target="_blank" rel="noopener">Deployment <span>Sentinel ARM/Bicep, Defender XDR Graph, watchlists, SOAR playbooks, workbook and OIDC CD.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/testing.md" target="_blank" rel="noopener">Testing and fixtures <span>510 paired fixtures, the KQLAnalyzer test runner and autofix queue.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/watchlists.md" target="_blank" rel="noopener">Watchlists <span>Eight aliases, CSV templates and Bicep provisioning.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/interoperability.md" target="_blank" rel="noopener">Interoperability <span>KQLAnalyzer request contract, FalconForge-style mapping and Graph payload adapter.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/PURPLE_TEAM_VALIDATION.md" target="_blank" rel="noopener">Purple-team validation <span>Non-destructive sandbox checks for selected rules.</span></a>
+    </div>
+    <div class="callout" style="margin-top:34px">
+      <div class="kicker" style="color:var(--teal-2)">Independent and open source</div>
+      <h2>Defensive detection logic, Apache 2.0.</h2>
+      <p>KestrelVault is an independent community catalog and is not affiliated with or endorsed by Microsoft or FalconForce. Microsoft Sentinel, Microsoft Defender XDR, Azure and Microsoft Graph are trademarks of Microsoft Corporation. KQLAnalyzer is an upstream open-source project used as a pinned validation dependency.</p>
+      <p>Purple-team validation commands are for isolated lab environments with explicit authorization only. Do not run them against production tenants or endpoints.</p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">GitHub repository</a>
+        <a class="btn btn-ghost" href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/deployment.md" target="_blank" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.3)">Deployment guide</a>
+        <a class="btn btn-ghost" href="https://github.com/joe-shenouda/kestrelvault/blob/main/LICENSE" target="_blank" rel="noopener" style="color:#fff;border-color:rgba(255,255,255,.3)">Apache 2.0 license</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Joseph Shenouda &middot; <a href="https://www.shenouda.nl/">www.shenouda.nl</a> &middot; <a href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">KestrelVault on GitHub</a></div>
+    <div><a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/CATALOG.md" target="_blank" rel="noopener">Catalog</a> &middot; <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/deployment.md" target="_blank" rel="noopener">Deployment</a> &middot; Apache 2.0</div>
+  </div>
+</footer>
+</body>
+</html>
