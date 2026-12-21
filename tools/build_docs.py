@@ -151,6 +151,7 @@ def render_docs(root: Path) -> dict[Path, str]:
         "",
         "## Start Here",
         "",
+        "- [Project page](https://www.shenouda.nl/kestrelvault/) - public overview on shenouda.nl.",
         "- [Full Detection Catalog](CATALOG.md) - every rule with a per-rule analyst playbook.",
         "- [Architecture](architecture.md) - source tree, compilers, validation pipeline and quality model.",
         "- [Rule Authoring Guide](rule-authoring.md) - schema v2 fields, NRT constraints and the fixture workflow.",

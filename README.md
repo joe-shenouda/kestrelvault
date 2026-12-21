@@ -18,6 +18,8 @@
 
 **KestrelVault** is an open-source, production-oriented detection catalog of **510 KQL rules** for **Microsoft Sentinel**, **Microsoft Defender XDR**, and unified XDR environments. Every rule is a validated YAML contract that compiles to Sentinel ARM/YAML deployment bundles and Defender XDR Graph Security payloads, with paired positive and negative test fixtures and a per-rule analyst playbook.
 
+**Project page:** [www.shenouda.nl/kestrelvault](https://www.shenouda.nl/kestrelvault/) &middot; **Source and issues:** [github.com/joe-shenouda/kestrelvault](https://github.com/joe-shenouda/kestrelvault)
+
 ## Coverage Overview
 
 | Tactic Pillar | ID Range | Count | Primary Surfaces | Target Platforms |
@@ -103,7 +105,7 @@ Failure-path troubleshooting: a Graph token failure usually means the app regist
 - `tests/` - Unit/integration tests and `tests/fixtures/` with one positive/negative fixture per rule.
 - `lib/watchlists/` - Watchlist schemas and ready-to-import CSV templates.
 - `deploy/` - Bicep modules, compiled outputs (generated, git-ignored), SOAR playbooks, tuning workbook and validation reports.
-- `docs/` - Generated `CATALOG.md`, 510 playbooks, MITRE layer, `catalog.json`, and operator guides.
+- `docs/` - Generated `CATALOG.md`, 510 playbooks, MITRE layer, `catalog.json`, operator guides and the project page source under `docs/shenouda-page/`.
 - `vendor/KQLAnalyzer/` - Pinned upstream KQLAnalyzer submodule used by the local REST service.
 
 ## Adding or Changing a Rule
@@ -112,6 +114,7 @@ See [docs/rule-authoring.md](docs/rule-authoring.md) and [KQL_SCHEMA_AND_STYLE_G
 
 ## Documentation
 
+- [Project page](https://www.shenouda.nl/kestrelvault/)
 - [Documentation index](docs/index.md)
 - [Full detection catalog](docs/CATALOG.md)
 - [Architecture](docs/architecture.md)

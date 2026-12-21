@@ -7,6 +7,7 @@
 - CI hardened: actions pinned to commit SHAs, `ci-ok` aggregate gate (always runs and fails unless `validate` succeeded), workflow_dispatch trigger.
 - OpenSSF Scorecard workflow, Dependabot for github-actions and pip with patch/minor auto-merge, CODEOWNERS, pull-request and issue templates.
 - README baseline: centered header, OpenSSF Scorecard badge, terminal demo GIF and Contributing section.
+- Public project page at https://www.shenouda.nl/kestrelvault/ with source in `docs/shenouda-page/`, demo GIF, README/docs/changelog links and the GitHub repository Website link pointed at the page.
 
 ## 1.0.0
 
