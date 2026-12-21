@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # CD is paused until Azure OIDC is configured; revisit azure/login v3 when re-enabling deployment
+      - dependency-name: "azure/login"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
