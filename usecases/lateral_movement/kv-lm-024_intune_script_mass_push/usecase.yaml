@@ -1,0 +1,42 @@
+id: KV-LM-024
+guid: 55555555-5555-5555-8555-000000000024
+name: Unauthorized Intune PowerShell Script Deployed Broadly
+version: 1.0.0
+status: production
+description: Unauthorized Intune PowerShell Script Deployed Broadly. Analyzes IntuneAuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- IntuneAuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  IntuneAuditLogs
+  | where TimeGenerated > ago(1h)
+  | where OperationName has_any ("Script", "PowerShell", "RunScript", "DeviceShellScript", "DeviceRunScript")
+  | where tostring(Properties) has_any ("powershell", "script", "scriptBody", "runScript", "PowerShell")
+  | extend Actor = tostring(Identity)
+  | project TimeGenerated, Actor, OperationName, ResultType, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+tuning:
+  watchlists: []
+  exclusion_guidance: Intune script deployments must be approved by endpoint engineering and scoped to a documented device group.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the unauthorized intune powershell script deployed broadly alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the unauthorized intune powershell script deployed broadly event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to unauthorized intune powershell script deployed broadly, then rotate credentials used on the host.

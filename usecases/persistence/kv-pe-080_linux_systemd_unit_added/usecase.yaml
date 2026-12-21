@@ -1,0 +1,38 @@
+id: KV-PE-080
+guid: 33333333-3333-5333-8333-000000000080
+name: Custom Systemd Service Unit Dropped Outside Package Manager
+version: 1.0.0
+status: production
+description: Near-real-time detection of new systemd service unit files written outside standard package managers.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where ActionType in~ ("FileCreated", "FileModified")
+  | where FolderPath startswith "/etc/systemd/system" and FileName endswith ".service"
+  | where InitiatingProcessFileName !in~ ("dpkg", "apt", "rpm", "yum", "dnf", "systemd")
+  | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FolderPath, FileName, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude configuration management agents such as ansible or puppet.
+response:
+  triage_steps:
+  - Inspect the ExecStart directive inside the newly created .service unit file.
+  containment_steps:
+  - Disable and remove the unauthorized systemd service and isolate the host.

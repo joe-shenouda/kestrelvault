@@ -1,0 +1,39 @@
+id: KV-EX-044
+guid: 66666666-6666-5666-8666-000000000044
+name: Unauthorized Manage-BDE or Encryption Tool Invoked
+version: 1.0.0
+status: production
+description: Unauthorized Manage-BDE or Encryption Tool Invoked. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("manage-bde.exe", "manage-bde.wsf", "bdeunlock.exe")
+  | where ProcessCommandLine has_any ("-off", "-disable", "-delete", "-protectors", "-status", "-lock", "-unlock")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved disk decommissioning and recovery operations must run from signed management scripts with a ticket.
+response:
+  triage_steps:
+  - Assess the scope of the unauthorized manage-bde or encryption tool invoked event by identifying affected data, destinations, accounts, and recovery points.
+  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  containment_steps:
+  - Contain the source and destination of unauthorized manage-bde or encryption tool invoked, disable compromised accounts, and block external transfer endpoints.
+  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.

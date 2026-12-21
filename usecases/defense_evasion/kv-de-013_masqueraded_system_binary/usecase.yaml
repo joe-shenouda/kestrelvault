@@ -1,0 +1,39 @@
+id: KV-DE-013
+guid: 44444444-4444-5444-8444-000000000013
+name: System Binary Name Executed Outside System32 Directory
+version: 1.0.0
+status: production
+description: System Binary Name Executed Outside System32 Directory. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("svchost.exe", "lsass.exe", "csrss.exe", "services.exe", "smss.exe", "winlogon.exe", "explorer.exe", "taskhostw.exe", "spoolsv.exe")
+  | where not(FolderPath startswith "C:\\Windows\\")
+  | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching system binary name executed outside system32 directory and record every approved exception in change control.
+response:
+  triage_steps:
+  - Validate the system binary name executed outside system32 directory directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

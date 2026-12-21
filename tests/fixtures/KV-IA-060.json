@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-060",
+  "table": "EmailEvents",
+  "schema": "(AttachmentCount:int, EmailDirection:string, NetworkMessageId:string, RecipientEmailAddress:string, SenderFromAddress:string, SenderFromDomain:string, Subject:string, ThreatTypes:string, Timestamp:datetime, UrlCount:int)",
+  "positive_rows": [
+    "1, \"Inbound\", \"suspicious-networkmessageid\", \"victim@contoso.com\", \"attacker@external.example\", \"evil.example\", \"Invoice\", \"Phish\", datetime(2026-01-01T10:00:00Z), 1"
+  ],
+  "negative_rows": [
+    "99, \"benign-emaildirection\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"newsletter@contoso.com\", \"contoso.com\", \"Weekly status update\", \"\", datetime(2026-01-01T10:05:00Z), 99"
+  ]
+}

@@ -1,0 +1,52 @@
+id: KV-IA-059
+guid: 11111111-1111-5111-8111-000000000059
+name: Internal Mailbox Sending Burst of Identical External URLs
+version: 1.0.0
+status: production
+description: Internal Mailbox Sending Burst of Identical External URLs. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+- EmailUrlInfo
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let InternalSenders = EmailEvents
+  | where Timestamp > ago(1h)
+  | where EmailDirection in~ ("Outbound", "Intra-org")
+  | project EmailTime = Timestamp, NetworkMessageId, SenderFromAddress, RecipientEmailAddress;
+  EmailUrlInfo
+  | where Timestamp > ago(1h)
+  | where UrlLocation has "Body"
+  | join kind=inner (InternalSenders) on NetworkMessageId
+  | summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), SampleRecipient = any(RecipientEmailAddress) by SenderFromAddress, Url
+  | where Messages >= 10
+  | project TimeGenerated = now(), SenderFromAddress, SampleRecipient, Url, Messages, Recipients
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SenderFromAddress
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude approved bulk-mail senders and marketing automation mailboxes listed in kv_approved_automation.
+response:
+  triage_steps:
+  - Compare the internal mailbox sending burst of identical external urls change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

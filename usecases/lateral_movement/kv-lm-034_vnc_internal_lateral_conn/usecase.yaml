@@ -1,0 +1,44 @@
+id: KV-LM-034
+guid: 55555555-5555-5555-8555-000000000034
+name: Unapproved VNC Connection Between Internal Endpoints
+version: 1.0.0
+status: production
+description: Unapproved VNC Connection Between Internal Endpoints. Analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceNetworkEvents
+query: |
+  DeviceNetworkEvents
+  | where ActionType =~ "ConnectionSuccess"
+  | where RemotePort in (5900, 5901, 5902, 5800) or LocalPort in (5900, 5901, 5902)
+  | where InitiatingProcessFileName has_any ("vnc", "VNC", "tvn", "winvnc")
+  | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName, RemoteIP, RemotePort, LocalPort, ActionType
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: RemoteIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Sanctioned IT support VNC sessions must originate from an approved management host and use a named account.
+response:
+  triage_steps:
+  - Confirm whether the unapproved vnc connection between internal endpoints change was approved and verify which security control, sensor, or policy was altered.
+  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  containment_steps:
+  - Restore the tampered protection, logging, or policy setting tied to unapproved vnc connection between internal endpoints and verify enforcement from the management plane.
+  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.

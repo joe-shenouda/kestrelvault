@@ -1,0 +1,44 @@
+id: KV-EX-046
+guid: 66666666-6666-5666-8666-000000000046
+name: Public Azure DNS Zone Deleted Outside Change Window
+version: 1.0.0
+status: production
+description: Public Azure DNS Zone Deleted Outside Change Window. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has "MICROSOFT.NETWORK/DNSZONES/DELETE"
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, ActivityStatusValue
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: DNS zone deletion requires an approved decommission ticket and confirmation that no production records remain.
+response:
+  triage_steps:
+  - Review the public azure dns zone deleted outside change window network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for public azure dns zone deleted outside change window.

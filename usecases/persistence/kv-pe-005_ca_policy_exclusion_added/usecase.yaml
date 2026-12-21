@@ -1,0 +1,46 @@
+id: KV-PE-005
+guid: 33333333-3333-5333-8333-000000000005
+name: User or Group Excluded From Conditional Access Policy
+version: 1.0.0
+status: production
+description: User or Group Excluded From Conditional Access Policy. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Update conditional access policy", "Add conditional access policy")
+  | where tostring(TargetResources[0].modifiedProperties) has_any ("excludeUsers", "excludeGroups", "ExcludeUsers", "ExcludeGroups", "exclusions")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), PolicyName = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, PolicyName, OperationName, ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Break-glass exclusions approved by the identity governance board must be ticketed and reviewed quarterly.
+response:
+  triage_steps:
+  - Compare the user or group excluded from conditional access policy control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to user or group excluded from conditional access policy, then verify logging and alerts remain enabled.

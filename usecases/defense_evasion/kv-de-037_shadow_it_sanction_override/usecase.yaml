@@ -1,0 +1,45 @@
+id: KV-DE-037
+guid: 44444444-4444-5444-8444-000000000037
+name: High-Risk Cloud App Manually Marked Sanctioned
+version: 1.0.0
+status: production
+description: High-Risk Cloud App Manually Marked Sanctioned. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("sanction", "Sanction", "cloud app", "Cloud App", "shadow IT")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetApp = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, TargetApp, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Cloud app sanction overrides require an application-governance review and a documented business owner.
+response:
+  triage_steps:
+  - Review the high-risk cloud app manually marked sanctioned alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate high-risk cloud app manually marked sanctioned and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with high-risk cloud app manually marked sanctioned using the least disruptive control and preserve evidence.
+  - Remediate the root cause for high-risk cloud app manually marked sanctioned, rotate exposed credentials, and document the validation outcome.

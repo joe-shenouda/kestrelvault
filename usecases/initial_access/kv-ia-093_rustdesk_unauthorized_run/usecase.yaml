@@ -1,0 +1,38 @@
+id: KV-IA-093
+guid: 11111111-1111-5111-8111-000000000093
+name: Unauthorized RustDesk Remote Control Binary Detected
+version: 1.0.0
+status: production
+description: Unauthorized RustDesk Remote Control Binary Detected. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("RustDesk.exe", "rustdesk.exe", "rustdesk_service.exe", "rustdesk-host.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching unauthorized rustdesk remote control binary detected and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the unauthorized rustdesk remote control binary detected alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the unauthorized rustdesk remote control binary detected event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to unauthorized rustdesk remote control binary detected, then rotate credentials used on the host.

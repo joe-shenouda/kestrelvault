@@ -1,0 +1,41 @@
+id: KV-PE-052
+guid: 33333333-3333-5333-8333-000000000052
+name: Tenant SharePoint External Sharing Restrictions Weakened
+version: 1.0.0
+status: production
+description: Tenant SharePoint External Sharing Restrictions Weakened. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where Operation has_any ("Set-SPOTenant", "TenantSharing", "SharingCapability", "Set-SPOTenantSyncClientRestriction")
+  | where Parameters has_any ("SharingCapability", "ExternalUserSharingOnly", "Anyone", "Anonymous", "ExternalUserAndGuestSharing")
+  | project TimeGenerated, UserId, Operation, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+tuning:
+  watchlists: []
+  exclusion_guidance: Tenant external sharing changes require security leadership approval and a documented data classification review.
+response:
+  triage_steps:
+  - Compare the tenant sharepoint external sharing restrictions weakened change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

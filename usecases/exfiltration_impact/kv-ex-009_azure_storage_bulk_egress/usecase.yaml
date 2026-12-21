@@ -1,0 +1,45 @@
+id: KV-EX-009
+guid: 66666666-6666-5666-8666-000000000009
+name: High-Volume Blob Exfiltration to Untrusted External IP
+version: 1.0.0
+status: production
+description: High-Volume Blob Exfiltration to Untrusted External IP. Analyzes StorageBlobLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Storage
+tables:
+- StorageBlobLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  StorageBlobLogs
+  | where TimeGenerated > ago(1h)
+  | where OperationName has_any ("GetBlob", "GetBlobProperties") and StatusCode == 200
+  | where isnotempty(CallerIpAddress) and CallerIpAddress !in (TrustedIPs)
+  | summarize Downloads = count(), Bytes = sum(ResponseBodySize), Accounts = dcount(AccountName), AccountList = make_set(AccountName, 5) by CallerIpAddress
+  | where Downloads >= 100 or Bytes >= 100000000
+  | project TimeGenerated = now(), CallerIpAddress, Downloads, Bytes, Accounts, AccountList
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Add approved backup, CDN and analytics egress addresses to kv_trusted_ips after data-owner review.
+response:
+  triage_steps:
+  - Assess the scope of the high-volume blob exfiltration to untrusted external ip event by identifying affected data, destinations, accounts, and recovery points.
+  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  containment_steps:
+  - Contain the source and destination of high-volume blob exfiltration to untrusted external ip, disable compromised accounts, and block external transfer endpoints.
+  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.

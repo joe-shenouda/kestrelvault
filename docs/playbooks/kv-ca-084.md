@@ -1,0 +1,34 @@
+# [KV-CA-084] Machine Account Authenticating Over NTLM to Certificate Web Endpoint
+
+- **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
+- **Tactics:** CredentialAccess
+- **Status:** `production` (`v1.0.0`)
+
+## Description
+Machine Account Authenticating Over NTLM to Certificate Web Endpoint. The rule analyzes W3CIISLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+
+## Required Telemetry
+- **Connectors:** Windows IIS Logs via AMA
+- **Tables:** `W3CIISLog`
+- **Entity mappings:** Account:FullName -> `csUserName`, Host:HostName -> `Computer`, IP:Address -> `cIP`
+
+## Detection Query (KQL)
+```kql
+W3CIISLog
+| where TimeGenerated > ago(1h)
+| where csUriStem has_any ("/certsrv/", "/CertSrv/", "/certsrv/mscep", "/CertSrv/mscep_admin")
+| where csUserName endswith "$"
+| project TimeGenerated, Computer, cIP, csUserName, csMethod, csUriStem, scStatus
+```
+
+## Tuning & Exclusions
+- **Watchlists:** None
+- **Guidance:** Exclude verified administrative workflows matching machine account authenticating over ntlm to certificate web endpoint and record every approved exception in change control.
+
+## Analyst Triage Steps
+1. Validate the machine account authenticating over ntlm to certificate web endpoint directory or certificate event against authorized administrative work and change records.
+2. Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+
+## Containment Steps
+1. Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+2. Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

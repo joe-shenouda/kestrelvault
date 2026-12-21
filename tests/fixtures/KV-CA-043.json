@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-043",
+  "table": "Syslog",
+  "schema": "(CollectorHostName:string, HostName:string, ProcessName:string, SyslogMessage:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-collectorhostname\", \"srv-01\", \"sshd\", \"Failed password\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-collectorhostname\", \"app-01\", \"benign-processname\", \"benign-syslogmessage\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

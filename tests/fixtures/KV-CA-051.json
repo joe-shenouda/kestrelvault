@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-051",
+  "table": "DeviceFileEvents",
+  "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"LogonSuccess\", \"Login Data\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"chrome.exe\", \"attacker\", \"explorer.exe\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\""
+  ]
+}

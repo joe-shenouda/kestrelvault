@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.tools/
+build/
+deploy/compiled/
+deploy/reports/
+.env
+*.log
+.DS_Store
+Thumbs.db

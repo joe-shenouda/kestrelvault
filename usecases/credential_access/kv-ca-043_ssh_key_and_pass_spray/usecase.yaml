@@ -1,0 +1,43 @@
+id: KV-CA-043
+guid: 22222222-2222-5222-8222-000000000043
+name: Cloud Linux Fleet Distributed SSH Authentication Spray
+version: 1.0.0
+status: production
+description: Cloud Linux Fleet Distributed SSH Authentication Spray. The rule analyzes Syslog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Syslog via AMA
+tables:
+- Syslog
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  Syslog
+  | where TimeGenerated > ago(1h)
+  | where ProcessName has "sshd"
+  | where SyslogMessage has_any ("Failed password", "Invalid user", "Failed publickey", "Connection closed by authenticating user")
+  | summarize Failures = count(), Hosts = dcount(HostName), HostList = make_set(HostName, 5) by CollectorHostName
+  | where Failures >= 50 and Hosts >= 2
+  | project TimeGenerated = now(), CollectorHostName, Failures, Hosts, HostList
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: CollectorHostName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude vulnerability scanners and jump hosts by dedicated collector hostname after change approval.
+response:
+  triage_steps:
+  - Review the cloud linux fleet distributed ssh authentication spray network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for cloud linux fleet distributed ssh authentication spray.

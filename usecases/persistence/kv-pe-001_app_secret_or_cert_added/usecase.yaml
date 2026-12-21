@@ -1,0 +1,39 @@
+id: KV-PE-001
+guid: 33333333-3333-5333-8333-000000000001
+name: Secret or Certificate Added to Entra ID Application
+version: 1.0.0
+status: production
+description: Alerts when a new key or secret credential is attached to an Entra ID application or service principal.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName has_any ("Add service principal credentials", "Update application - Certificates and secrets management")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), TargetApp = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, OperationName, TargetApp
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude approved automated certificate rotation pipelines by service principal ID.
+response:
+  triage_steps:
+  - Confirm change ticket authorization with Actor and app owner.
+  containment_steps:
+  - Remove unauthorized app credential and review application sign-in logs.

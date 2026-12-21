@@ -1,0 +1,40 @@
+id: KV-CA-068
+guid: 22222222-2222-5222-8222-000000000068
+name: Script Invoking Interactive Credential Prompt Outside Admin Tools
+version: 1.0.0
+status: production
+description: Script Invoking Interactive Credential Prompt Outside Admin Tools. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe")
+  | where ProcessCommandLine has_any ("Get-Credential", "PromptForCredential", "CredUIPromptForCredentials", "CredUIPromptForWindowsCredentials")
+  | where InitiatingProcessFileName !in~ ("services.exe", "svchost.exe", "taskeng.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude signed administrative console add-ins that invoke Get-Credential from a documented automation host.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the script invoking interactive credential prompt outside admin tools alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the script invoking interactive credential prompt outside admin tools event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to script invoking interactive credential prompt outside admin tools, then rotate credentials used on the host.

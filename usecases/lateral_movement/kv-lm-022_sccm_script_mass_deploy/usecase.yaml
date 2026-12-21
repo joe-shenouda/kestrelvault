@@ -1,0 +1,47 @@
+id: KV-LM-022
+guid: 55555555-5555-5555-8555-000000000022
+name: Unapproved Configuration Manager Script Pushed Broadly
+version: 1.0.0
+status: production
+description: Unapproved Configuration Manager Script Pushed Broadly. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where InitiatingProcessFileName in~ ("CcmExec.exe", "smsexec.exe", "SMSAgentHost.exe")
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe")
+  | summarize Hosts = dcount(DeviceName), Executions = count(), SampleHost = any(DeviceName), SampleAccount = any(AccountName), SampleCommand = any(ProcessCommandLine) by FileName, InitiatingProcessFileName
+  | where Hosts >= 5
+  | project Timestamp = now(), FileName, InitiatingProcessFileName, Hosts, Executions, SampleHost, SampleAccount, SampleCommand
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: SampleHost
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleAccount
+tuning:
+  watchlists: []
+  exclusion_guidance: Configuration Manager software deployment packages must be signed off by endpoint engineering before broad execution.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the unapproved configuration manager script pushed broadly alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the unapproved configuration manager script pushed broadly event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to unapproved configuration manager script pushed broadly, then rotate credentials used on the host.

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kestrelvault.dev/schemas/usecase.schema.json",
+  "title": "KestrelVault Use Case Schema v2",
+  "description": "Canonical v2 contract for a KestrelVault detection use case compiled to Microsoft Sentinel and Defender XDR.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "guid",
+    "name",
+    "version",
+    "status",
+    "description",
+    "platform",
+    "rule_kind",
+    "severity",
+    "tactics",
+    "required_data_connectors",
+    "tables",
+    "query",
+    "entity_mappings",
+    "tuning",
+    "response"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^KV-[A-Z0-9]+-[0-9]{3}$"
+    },
+    "guid": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 120
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "production",
+        "experimental",
+        "deprecated"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 30
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "sentinel",
+        "m365",
+        "m365_with_sentinel"
+      ]
+    },
+    "rule_kind": {
+      "type": "string",
+      "enum": [
+        "Scheduled",
+        "NRT",
+        "CustomDetection"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "Informational",
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "tactics": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "InitialAccess",
+          "CredentialAccess",
+          "Persistence",
+          "DefenseEvasion",
+          "LateralMovement",
+          "Exfiltration"
+        ]
+      }
+    },
+    "required_data_connectors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query_frequency",
+        "query_period",
+        "trigger_operator",
+        "trigger_threshold"
+      ],
+      "properties": {
+        "query_frequency": {
+          "type": "string",
+          "pattern": "^P(?=\\d|T\\d)(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)W)?(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?)?$"
+        },
+        "query_period": {
+          "type": "string",
+          "pattern": "^P(?=\\d|T\\d)(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)W)?(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?)?$"
+        },
+        "trigger_operator": {
+          "type": "string",
+          "enum": [
+            "GreaterThan",
+            "LessThan",
+            "Equal",
+            "GreaterThanOrEqual",
+            "LessThanOrEqual"
+          ]
+        },
+        "trigger_threshold": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "custom_details": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "query": {
+      "type": "string",
+      "minLength": 20
+    },
+    "entity_mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_type",
+          "field_mappings"
+        ],
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_mappings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "identifier",
+                "column_name"
+              ],
+              "properties": {
+                "identifier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "column_name": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tuning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "watchlists",
+        "exclusion_guidance"
+      ],
+      "properties": {
+        "watchlists": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "exclusion_guidance": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "triage_steps",
+        "containment_steps"
+      ],
+      "properties": {
+        "triage_steps": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "containment_steps": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "rule_kind": {
+            "const": "Scheduled"
+          }
+        },
+        "required": [
+          "rule_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "schedule"
+        ]
+      }
+    }
+  ]
+}

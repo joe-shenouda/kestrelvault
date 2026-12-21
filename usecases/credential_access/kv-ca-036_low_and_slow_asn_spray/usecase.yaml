@@ -1,0 +1,47 @@
+id: KV-CA-036
+guid: 22222222-2222-5222-8222-000000000036
+name: Low-and-Slow Password Spray Clustered by Hosting ASN
+version: 1.0.0
+status: production
+description: Low-and-Slow Password Spray Clustered by Hosting ASN. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where ResultType in ("50126", "50053")
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), DistinctIPs = dcount(IPAddress) by ASN
+  | where Targets >= 25 and Failures >= 40
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), ASN, SampleUser, Targets, Failures, DistinctIPs
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching low-and-slow password spray clustered by hosting asn and record every approved exception in change control.
+response:
+  triage_steps:
+  - Compare the low-and-slow password spray clustered by hosting asn control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to low-and-slow password spray clustered by hosting asn, then verify logging and alerts remain enabled.

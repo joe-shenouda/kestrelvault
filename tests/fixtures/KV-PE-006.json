@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-006",
+  "table": "AuditLogs",
+  "schema": "(TimeGenerated:datetime, OperationName:string, Result:string, InitiatedBy:dynamic, TargetResources:dynamic)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"named location\", \"success\", dynamic({\"user\":{\"userPrincipalName\":\"admin@contoso.com\",\"ipAddress\":\"203.0.113.10\",\"userType\":\"Guest\"},\"app\":{\"displayName\":\"Suspicious Automation\"}}), dynamic([{\"displayName\":\"Global Administrator\",\"userPrincipalName\":\"target@contoso.com\",\"modifiedProperties\":[{\"displayName\":\"Role.DisplayName\",\"newValue\":\"\\\"Global Administrator\\\"\"},{\"displayName\":\"ConsentAction.Permissions\",\"newValue\":\"Mail.Read offline_access Directory.Read.All\"},{\"displayName\":\"RedirectUris\",\"newValue\":\"https://evil.example/callback\"}]}])"
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"BenignOperation\", \"benign-result\", dynamic({\"user\":{\"userPrincipalName\":\"benign.admin@contoso.com\",\"ipAddress\":\"192.0.2.20\",\"userType\":\"Member\"},\"app\":{\"displayName\":\"Approved Automation\"}}), dynamic([{\"displayName\":\"Benign Group\",\"userPrincipalName\":\"benign.user@contoso.com\",\"modifiedProperties\":[{\"displayName\":\"Role.DisplayName\",\"newValue\":\"\\\"Benign Role\\\"\"}]}])"
+  ]
+}

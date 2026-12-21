@@ -1,0 +1,37 @@
+id: KV-EX-001
+guid: 66666666-6666-5666-8666-000000000001
+name: Volume Shadow Copies Deleted via Vssadmin or WMIC
+version: 1.0.0
+status: production
+description: Near-real-time detection of commands deleting Windows Volume Shadow Copies prior to ransomware encryption.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where (FileName =~ "vssadmin.exe" and ProcessCommandLine has_any ("delete shadows", "resize shadowstorage"))
+     or (FileName =~ "wmic.exe" and ProcessCommandLine has "shadowcopy" and ProcessCommandLine has "delete")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified enterprise backup agents by signed InitiatingProcessFileName.
+response:
+  triage_steps:
+  - Immediately inspect concurrent file modification spikes and network shares on DeviceName.
+  containment_steps:
+  - Isolate the endpoint immediately and initiate ransomware incident response.

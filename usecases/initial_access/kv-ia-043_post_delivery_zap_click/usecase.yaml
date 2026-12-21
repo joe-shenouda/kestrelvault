@@ -1,0 +1,54 @@
+id: KV-IA-043
+guid: 11111111-1111-5111-8111-000000000043
+name: URL Clicked Before Post-Delivery Phishing Removal
+version: 1.0.0
+status: production
+description: URL Clicked Before Post-Delivery Phishing Removal. The rule analyzes EmailPostDeliveryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailPostDeliveryEvents
+- UrlClickEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let Zaps = EmailPostDeliveryEvents
+  | where Timestamp > ago(2h)
+  | where ActionType has_any ("Phish ZAP", "Malware ZAP", "Admin Submission", "Soft Delete")
+  | project ZapTime = Timestamp, NetworkMessageId, ZapAction = ActionType, ActionResult;
+  UrlClickEvents
+  | where Timestamp > ago(2h) and IsClickedThrough == true
+  | join kind=inner (Zaps) on NetworkMessageId
+  | where Timestamp <= ZapTime
+  | project TimeGenerated = Timestamp, AccountUpn, Url, IPAddress, ZapTime, ZapAction, ActionResult
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountUpn
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching url clicked before post-delivery phishing removal and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the delivered message or click tied to url clicked before post-delivery phishing removal for sender authentication, URL chain, and recipient scope.
+  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  containment_steps:
+  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
+  - Revoke sessions and reset credentials for any user who interacted with the url clicked before post-delivery phishing removal lure.

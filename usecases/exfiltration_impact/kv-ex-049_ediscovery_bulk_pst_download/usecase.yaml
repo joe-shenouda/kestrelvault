@@ -1,0 +1,48 @@
+id: KV-EX-049
+guid: 66666666-6666-5666-8666-000000000049
+name: Large eDiscovery Export Downloaded From Untrusted IP
+version: 1.0.0
+status: production
+description: Large eDiscovery Export Downloaded From Untrusted IP. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where Operation has_any ("eDiscoveryExport", "eDiscoveryExportDownload", "ExportSearchResults", "SearchExport") or Parameters has_any ("eDiscovery", "ExportSearchResults")
+  | where isnotempty(ClientIP) and ClientIP !in (TrustedIPs)
+  | summarize Exports = count(), Operations = dcount(Operation) by UserId, ClientIP
+  | project TimeGenerated = now(), UserId, ClientIP, Exports, Operations
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Approved eDiscovery downloads must originate from a compliant workstation range registered in kv_trusted_ips.
+response:
+  triage_steps:
+  - Review the large ediscovery export downloaded from untrusted ip network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for large ediscovery export downloaded from untrusted ip.

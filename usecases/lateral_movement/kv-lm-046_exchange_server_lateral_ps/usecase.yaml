@@ -1,0 +1,51 @@
+id: KV-LM-046
+guid: 55555555-5555-5555-8555-000000000046
+name: Remote PowerShell Session Opened to Exchange Server
+version: 1.0.0
+status: production
+description: Remote PowerShell Session Opened to Exchange Server. Analyzes W3CIISLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Windows IIS Logs via AMA
+tables:
+- W3CIISLog
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  W3CIISLog
+  | where TimeGenerated > ago(1h)
+  | where csUriStem has_any ("/powershell", "/PowerShell", "/wsman")
+  | where csMethod =~ "POST"
+  | summarize Sessions = count(), Accounts = dcount(csUserName) by Computer, cIP, csUserName
+  | where Sessions >= 3
+  | project TimeGenerated = now(), Computer, cIP, csUserName, Sessions, Accounts
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: csUserName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: cIP
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved Exchange administration hosts and automation accounts should be allow-listed by source IP and account.
+response:
+  triage_steps:
+  - Compare the remote powershell session opened to exchange server change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

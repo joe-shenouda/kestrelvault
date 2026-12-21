@@ -1,0 +1,49 @@
+id: KV-CA-002
+guid: 22222222-2222-5222-8222-000000000002
+name: MFA Prompt Fatigue Burst Followed by Approval
+version: 1.0.0
+status: production
+description: Detects multiple MFA rejections or timeouts followed by a successful sign-in for the same user within 30 minutes.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let MfaFails = SigninLogs
+      | where TimeGenerated > ago(1h) and ResultType in ("500121", "50074")
+      | summarize FailCount = count(), FirstFail = min(TimeGenerated), LastFail = max(TimeGenerated), FailIPs = make_set(IPAddress, 5) by UserPrincipalName
+      | where FailCount >= 5;
+  let MfaSuccess = SigninLogs
+      | where TimeGenerated > ago(1h) and ResultType == "0"
+      | project SuccessTime = TimeGenerated, UserPrincipalName, SuccessIP = IPAddress, AppDisplayName;
+  MfaFails
+  | join kind=inner (MfaSuccess) on UserPrincipalName
+  | where SuccessTime between (FirstFail .. (LastFail + 30m))
+  | project UserPrincipalName, FailCount, FirstFail, SuccessTime, SuccessIP, FailIPs, AppDisplayName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SuccessIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Adjust FailCount threshold if legacy mobile clients generate repeat prompts.
+response:
+  triage_steps:
+  - Contact the user to confirm whether the final MFA approval was intentional.
+  containment_steps:
+  - Revoke active refresh tokens and reset the user password immediately.

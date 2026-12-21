@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-016",
+  "table": "DnsEvents",
+  "schema": "(ClientIP:string, Computer:string, Name:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"203.0.113.10\", \"DC01\", \"suspicious-name\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"192.0.2.20\", \"APP01\", \"benign-name\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

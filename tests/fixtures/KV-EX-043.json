@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-043",
+  "table": "MicrosoftGraphActivityLogs",
+  "schema": "(AppId:string, IPAddress:string, RequestMethod:string, RequestUri:string, TimeGenerated:datetime, UserId:string)",
+  "positive_rows": [
+    "\"suspicious-appid\", \"203.0.113.10\", \"GET\", \"/recoveryKeys\", datetime(2026-01-01T10:00:00Z), \"attacker@contoso.com\""
+  ],
+  "negative_rows": [
+    "\"benign-appid\", \"192.0.2.20\", \"benign-requestmethod\", \"/api/v1/namespaces/default/pods\", datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\""
+  ]
+}

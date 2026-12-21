@@ -1,0 +1,42 @@
+id: KV-DE-031
+guid: 44444444-4444-5444-8444-000000000031
+name: Bulk Dismissal of High-Severity Defender Cloud Alerts
+version: 1.0.0
+status: production
+description: Bulk Dismissal of High-Severity Defender Cloud Alerts. Analyzes SecurityAlert telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- SecurityAlert
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityAlert
+  | where TimeGenerated > ago(1h)
+  | where Status =~ "Dismissed" and AlertSeverity in~ ("High", "Critical")
+  | summarize DismissedAlerts = count(), Rules = dcount(AlertName), Entities = dcount(CompromisedEntity) by ProductName
+  | where DismissedAlerts >= 5
+  | project TimeGenerated = now(), ProductName, DismissedAlerts, Rules, Entities
+entity_mappings:
+- entity_type: CloudApplication
+  field_mappings:
+  - identifier: AppId
+    column_name: ProductName
+tuning:
+  watchlists: []
+  exclusion_guidance: Bulk alert triage must use documented suppression workflows instead of dismissing high-severity alerts.
+response:
+  triage_steps:
+  - Confirm whether the bulk dismissal of high-severity defender cloud alerts change was approved and verify which security control, sensor, or policy was altered.
+  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  containment_steps:
+  - Restore the tampered protection, logging, or policy setting tied to bulk dismissal of high-severity defender cloud alerts and verify enforcement from the management plane.
+  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.

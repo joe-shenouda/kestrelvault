@@ -1,0 +1,50 @@
+id: KV-CA-015
+guid: 22222222-2222-5222-8222-000000000015
+name: User Graph Token Replayed by Automated Script Client
+version: 1.0.0
+status: production
+description: User Graph Token Replayed by Automated Script Client. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where AppDisplayName has_any ("Microsoft Graph", "Graph Explorer")
+  | where UserAgent has_any ("python-requests", "python-urllib", "curl", "Go-http-client", "PowerShell", "WinHTTP", "libwww", "Java")
+  | where isnotempty(SessionId)
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | project TimeGenerated, UserPrincipalName, IPAddress, ASN, AppDisplayName, SessionId, UserAgent
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching user graph token replayed by automated script client and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the user graph token replayed by automated script client alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the user graph token replayed by automated script client event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to user graph token replayed by automated script client, then rotate credentials used on the host.

@@ -1,0 +1,46 @@
+id: KV-DE-023
+guid: 44444444-4444-5444-8444-000000000023
+name: Microsoft 365 Unified Audit Logging Disabled
+version: 1.0.0
+status: production
+description: Microsoft 365 Unified Audit Logging Disabled. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where Operation has_any ("Set-AdminAuditLogConfig", "Set-OrganizationConfig")
+  | where Parameters has "UnifiedAuditLogIngestionEnabled"
+  | where Parameters has_any ("false", "$false", "Disabled", "disabled", "False")
+  | project TimeGenerated, UserId, ClientIP, Operation, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching microsoft 365 unified audit logging disabled and record every approved exception in change control.
+response:
+  triage_steps:
+  - Confirm whether the microsoft 365 unified audit logging disabled change was approved and verify which security control, sensor, or policy was altered.
+  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  containment_steps:
+  - Restore the tampered protection, logging, or policy setting tied to microsoft 365 unified audit logging disabled and verify enforcement from the management plane.
+  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.

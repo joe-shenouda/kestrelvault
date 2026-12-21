@@ -1,0 +1,46 @@
+id: KV-CA-088
+guid: 22222222-2222-5222-8222-000000000088
+name: Service Principal Name Attached to Standard User for Ticket Capture
+version: 1.0.0
+status: production
+description: Service Principal Name Attached to Standard User for Ticket Capture. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 5136
+  | where ObjectType has "User" or ObjectType =~ "User"
+  | where Properties has_any ("servicePrincipalName", "SPN")
+  | project TimeGenerated, Computer, SubjectUserName, ObjectName, ObjectType, OperationType, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SubjectUserName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching service principal name attached to standard user for ticket capture and record every approved exception in change control.
+response:
+  triage_steps:
+  - Validate the service principal name attached to standard user for ticket capture directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

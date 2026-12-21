@@ -1,0 +1,37 @@
+id: KV-CA-052
+guid: 22222222-2222-5222-8222-000000000052
+name: Signed Utility Invoked to Dump Credential Process Memory
+version: 1.0.0
+status: production
+description: Near-real-time detection of native or signed utilities targeting the local credential process for memory dumps.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("rundll32.exe", "procdump.exe", "procdump64.exe", "createdump.exe", "sqldumper.exe")
+  | where ProcessCommandLine has_any ("MiniDump", "comsvcs", "lsass", "-ma")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified crash-dump debugging tools only on designated engineering hosts.
+response:
+  triage_steps:
+  - Inspect ProcessCommandLine for output dump file paths and check for subsequent file exfiltration.
+  containment_steps:
+  - Isolate DeviceName immediately and rotate credentials for all active logon sessions.

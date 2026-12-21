@@ -1,0 +1,48 @@
+id: KV-CA-035
+guid: 22222222-2222-5222-8222-000000000035
+name: Federated Identity Extranet Lockout Spray Pattern
+version: 1.0.0
+status: production
+description: Federated Identity Extranet Lockout Spray Pattern. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where ResultType in ("50126", "50053")
+  | where isnotempty(TokenIssuerType) and TokenIssuerType !in~ ("AzureAD", "MicrosoftAccount")
+  | summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress, TokenIssuerType
+  | where Targets >= 8
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), IPAddress, TokenIssuerType, SampleUser, Targets, Failures
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching federated identity extranet lockout spray pattern and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the federated identity extranet lockout spray pattern activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to federated identity extranet lockout spray pattern.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with federated identity extranet lockout spray pattern, and block confirmed malicious infrastructure.

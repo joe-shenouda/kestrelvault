@@ -1,0 +1,51 @@
+id: KV-CA-047
+guid: 22222222-2222-5222-8222-000000000047
+name: Authentication Spray Targeting External Guest Identities
+version: 1.0.0
+status: production
+description: Authentication Spray Targeting External Guest Identities. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where ResultType in ("50126", "50053")
+  | where UserType =~ "Guest"
+  | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
+  | summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+  | where Targets >= 5
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Exclude verified administrative workflows matching authentication spray targeting external guest identities and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the authentication spray targeting external guest identities activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to authentication spray targeting external guest identities.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with authentication spray targeting external guest identities, and block confirmed malicious infrastructure.

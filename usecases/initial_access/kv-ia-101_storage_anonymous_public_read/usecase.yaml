@@ -1,0 +1,39 @@
+id: KV-IA-101
+guid: 11111111-1111-5111-8111-000000000101
+name: High-Volume Anonymous Read Against Public Azure Blob Storage
+version: 1.0.0
+status: production
+description: Detects external unauthenticated IPs performing bulk blob reads on Azure Storage accounts.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Azure Storage
+tables:
+- StorageBlobLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  StorageBlobLogs
+  | where TimeGenerated > ago(1h) and AuthenticationType =~ "Anonymous" and OperationName =~ "GetBlob"
+  | summarize ReadCount = count(), Accounts = make_set(AccountName, 5) by CallerIpAddress
+  | where ReadCount >= 50
+  | project CallerIpAddress, ReadCount, Accounts
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude designated public static web asset storage accounts.
+response:
+  triage_steps:
+  - Check container access level and inspect accessed blob paths.
+  containment_steps:
+  - Disable public blob access on the affected storage account.

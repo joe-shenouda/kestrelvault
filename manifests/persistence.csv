@@ -1,0 +1,121 @@
+id,domain,slug,name,platform,kind
+KV-PE-001,persistence,app_secret_or_cert_added,Secret or Certificate Added to Entra ID Application,sentinel,Scheduled
+KV-PE-002,persistence,privileged_directory_role_add,Privileged Directory Role Assigned Outside Approved Process,sentinel,Scheduled
+KV-PE-003,persistence,federated_domain_trust_added,New Federated Identity Domain Added or Modified,sentinel,Scheduled
+KV-PE-004,persistence,rogue_mfa_method_registered,Secondary MFA Device Registered From Unfamiliar Network,sentinel,Scheduled
+KV-PE-005,persistence,ca_policy_exclusion_added,User or Group Excluded From Conditional Access Policy,sentinel,Scheduled
+KV-PE-006,persistence,ca_named_location_modified,Trusted Named Location Expanded With External IP Range,sentinel,Scheduled
+KV-PE-007,persistence,app_owner_added_privileged,New Owner Attached to High-Privilege Enterprise Application,sentinel,Scheduled
+KV-PE-008,persistence,federated_identity_cred_add,Federated Identity Credential Added to App Registration,sentinel,Scheduled
+KV-PE-009,persistence,admin_group_member_added,Account Added to Role-Assignable Security Group,sentinel,Scheduled
+KV-PE-010,persistence,guest_elevated_to_admin,External B2B Guest Granted Directory Administrative Role,sentinel,Scheduled
+KV-PE-011,persistence,pim_permanent_role_assigned,Permanent Active Privileged Role Bypassing PIM Eligibility,sentinel,Scheduled
+KV-PE-012,persistence,sp_app_role_graph_granted,High-Privilege Graph Application Permission Granted to App,sentinel,Scheduled
+KV-PE-013,persistence,new_cloud_only_admin_user,New Cloud-Only Account Created and Granted Admin Rights,sentinel,Scheduled
+KV-PE-014,persistence,cross_tenant_access_relaxed,Cross-Tenant Access Policy Modified to Trust External Tenant,sentinel,Scheduled
+KV-PE-015,persistence,tap_created_unusual_admin,Temporary Access Pass Issued for Privileged Account,sentinel,Scheduled
+KV-PE-016,persistence,device_join_suspicious_user,Unmanaged Personal Device Registered After Risky Sign-In,sentinel,Scheduled
+KV-PE-017,persistence,admin_unit_scoped_role_add,Administrative Unit Role Assigned to Unapproved Account,sentinel,Scheduled
+KV-PE-018,persistence,seamless_sso_key_rollover,Unplanned Seamless SSO Account Modification Detected,sentinel,Scheduled
+KV-PE-019,persistence,app_reply_url_hijack,External Redirect URI Added to Enterprise Application,sentinel,Scheduled
+KV-PE-020,persistence,disabled_account_reenabled,Previously Disabled Account Re-Enabled Outside Provisioning,sentinel,Scheduled
+KV-PE-021,persistence,sspr_contact_info_changed,Recovery Phone or Email Changed Immediately After Risky Login,sentinel,Scheduled
+KV-PE-022,persistence,dynamic_group_rule_tampered,Dynamic Group Membership Rule Altered on Privileged Group,sentinel,Scheduled
+KV-PE-023,persistence,fido2_key_added_anomalous,Hardware Security Key Registered From Rare Geography,sentinel,Scheduled
+KV-PE-024,persistence,custom_role_created_broad,Custom Directory Role Created With Credential Write Rights,sentinel,Scheduled
+KV-PE-025,persistence,b2b_direct_connect_enabled,External B2B Direct Connect Trust Enabled Without Approval,sentinel,Scheduled
+KV-PE-026,persistence,app_proxy_connector_added,Unapproved Entra Application Proxy Connector Registered,sentinel,Scheduled
+KV-PE-027,persistence,pta_agent_registered_new,New Pass-Through Authentication Agent Registered in Tenant,sentinel,Scheduled
+KV-PE-028,persistence,pim_policy_approval_disabled,PIM Role Activation Approval or MFA Requirement Disabled,sentinel,Scheduled
+KV-PE-029,persistence,user_consent_policy_opened,Tenant User Consent Policy Weakened to Allow Unverified Apps,sentinel,Scheduled
+KV-PE-030,persistence,hybrid_ad_group_admin_sync,On-Premises Privileged Group Membership Change Synced to Cloud,sentinel,Scheduled
+KV-PE-031,persistence,exchange_inbox_rule_hide,Exchange Inbox Rule Hiding or Forwarding Messages,m365_with_sentinel,Scheduled
+KV-PE-032,persistence,mailbox_delegation_granted,FullAccess or SendAs Mailbox Delegation Added,m365_with_sentinel,Scheduled
+KV-PE-033,persistence,mailbox_smtp_forward_external,Mailbox Forwarding Address Set to External Domain,m365_with_sentinel,Scheduled
+KV-PE-034,persistence,exchange_transport_rule_bcc,Org-Wide Exchange Transport Rule Copying Mail Externally,m365_with_sentinel,Scheduled
+KV-PE-035,persistence,mailbox_folder_perm_default,Mailbox Folder Permissions Expanded to Broad Internal Access,m365_with_sentinel,Scheduled
+KV-PE-036,persistence,power_automate_mail_exfil,Power Automate Flow Created Exporting Mail or Files Externally,m365_with_sentinel,Scheduled
+KV-PE-037,persistence,outlook_addin_sideloaded,Unapproved Outlook Web Add-In Installed Across Mailboxes,m365_with_sentinel,Scheduled
+KV-PE-038,persistence,exchange_app_access_policy,Exchange Application Access Policy Modified or Removed,m365_with_sentinel,Scheduled
+KV-PE-039,persistence,exchange_rbac_role_granted,Account Added to Exchange Organization Management Group,m365_with_sentinel,Scheduled
+KV-PE-040,persistence,ediscovery_manager_added,Unauthorized User Assigned Purview eDiscovery Manager Role,m365_with_sentinel,Scheduled
+KV-PE-041,persistence,sharepoint_site_admin_added,External or Unexpected User Added as SharePoint Site Admin,m365_with_sentinel,Scheduled
+KV-PE-042,persistence,sharepoint_legacy_app_secret,Legacy SharePoint App-Only Principal Registered,m365_with_sentinel,Scheduled
+KV-PE-043,persistence,onedrive_external_sync_perm,Persistent Anonymous Sharing Link Created on Sensitive Folder,m365_with_sentinel,Scheduled
+KV-PE-044,persistence,teams_webhook_connector_add,Unapproved Teams Incoming or Outgoing Webhook Configured,m365_with_sentinel,Scheduled
+KV-PE-045,persistence,teams_custom_app_sideload,Custom Teams Application Sideloaded Outside Catalog,m365_with_sentinel,Scheduled
+KV-PE-046,persistence,exchange_connector_external,New Exchange Inbound or Outbound Mail Connector Created,m365_with_sentinel,Scheduled
+KV-PE-047,persistence,accepted_domain_added_exo,Unapproved Accepted Mail Domain Configured in Exchange,m365_with_sentinel,Scheduled
+KV-PE-048,persistence,mailbox_audit_bypass_set,Mailbox Audit Logging Disabled or Bypassed for User,m365_with_sentinel,Scheduled
+KV-PE-049,persistence,power_apps_external_conn,Power Platform Custom Connector Pointing to External Endpoint,m365_with_sentinel,Scheduled
+KV-PE-050,persistence,graph_mail_webhook_sub,Suspicious Graph Change Notification Subscription on Mailbox,m365_with_sentinel,Scheduled
+KV-PE-051,persistence,copilot_studio_rogue_agent,Unapproved AI Agent Published With Broad Data Connectors,m365_with_sentinel,Scheduled
+KV-PE-052,persistence,sharepoint_external_policy,Tenant SharePoint External Sharing Restrictions Weakened,m365_with_sentinel,Scheduled
+KV-PE-053,persistence,teams_guest_added_private,External Guest Added to Sensitive Private Teams Channel,m365_with_sentinel,Scheduled
+KV-PE-054,persistence,exo_journal_rule_modified,Exchange Journaling Rule Added Routing Copy Externally,m365_with_sentinel,Scheduled
+KV-PE-055,persistence,mailbox_sweep_rule_created,Automated Sweep Rule Moving Security Alerts to Deleted Items,m365_with_sentinel,Scheduled
+KV-PE-056,persistence,schtask_user_dir_payload,Scheduled Task Created Executing Payload in User Directory,m365,NRT
+KV-PE-057,persistence,service_created_nonstandard,New System Service Configured With Binary in Temp or User Path,m365,NRT
+KV-PE-058,persistence,run_key_script_persistence,Startup Run Entry Pointing to Script Host or Encoded Command,m365,NRT
+KV-PE-059,persistence,startup_folder_drop_script,Script or Shortcut Written to User or Common Startup Folder,m365,NRT
+KV-PE-060,persistence,wmi_event_subscription_add,Persistent WMI Event Consumer Registered Outside Management,m365,NRT
+KV-PE-061,persistence,local_admin_account_created,New Local User Created and Added to Administrators Group,m365,NRT
+KV-PE-062,persistence,powershell_profile_modified,PowerShell Profile Script Modified by Unexpected Process,m365,NRT
+KV-PE-063,persistence,com_hijack_inproc_userpath,COM Registration Redirected to Unsigned User-Writable Library,m365,NRT
+KV-PE-064,persistence,ifeo_debugger_configured,Image Execution Option Debugger Attached to System Binary,m365,NRT
+KV-PE-065,persistence,winlogon_shell_modified,Logon Shell or Userinit Configuration Altered,m365,NRT
+KV-PE-066,persistence,dll_sideload_signed_binary,Signed Binary Loading Unsigned Library From Non-System Folder,m365,NRT
+KV-PE-067,persistence,bits_job_persistent_exec,Background Transfer Job Configured With Notification Command,m365,NRT
+KV-PE-068,persistence,lsa_security_package_added,Custom Security Support Provider Registered on Endpoint,m365,NRT
+KV-PE-069,persistence,print_monitor_dll_added,Unauthorized Port Monitor Library Registered in Print Spooler,m365,NRT
+KV-PE-070,persistence,service_binary_path_altered,Existing Windows Service Binary Path Reconfigured to Script,m365,NRT
+KV-PE-071,persistence,browser_extension_unpacked,Browser Launched Loading Unpacked Local Extension Directory,m365,NRT
+KV-PE-072,persistence,office_template_startup_drop,File Written to Office Startup Template Directory,m365,NRT
+KV-PE-073,persistence,active_setup_stub_added,Active Setup Stub Path Registered Pointing to User Binary,m365,NRT
+KV-PE-074,persistence,netsh_helper_dll_added,Custom Helper Library Registered With Network Shell Utility,m365,NRT
+KV-PE-075,persistence,appinit_dll_registered,Global Application Initialization Library Modified,m365,NRT
+KV-PE-076,persistence,cor_profiler_env_hijack,Runtime Profiler Environment Variable Set for Persistence,m365,NRT
+KV-PE-077,persistence,logon_script_env_modified,User Logon Script Environment Entry Configured,m365,NRT
+KV-PE-078,persistence,ssh_authorized_keys_modified,SSH Authorized Keys File Modified by Unexpected Process,m365,NRT
+KV-PE-079,persistence,linux_cron_user_payload,Linux Cron Job Created Executing Remote or Temp Script,m365,NRT
+KV-PE-080,persistence,linux_systemd_unit_added,Custom Systemd Service Unit Dropped Outside Package Manager,m365,NRT
+KV-PE-081,persistence,linux_shell_rc_tampered,Linux Shell Initialization Script Modified With Network Command,m365,NRT
+KV-PE-082,persistence,linux_ld_preload_set,Shared Library Preload Configuration Modified on Linux Host,m365,NRT
+KV-PE-083,persistence,macos_launch_agent_dropped,Unsigned macOS LaunchAgent or LaunchDaemon Property List Added,m365,NRT
+KV-PE-084,persistence,macos_login_hook_created,macOS Login Hook or Login Item Added via Command Line,m365,NRT
+KV-PE-085,persistence,rdp_service_enabled_local,Remote Desktop Service Enabled Locally on Workstation,m365,NRT
+KV-PE-086,persistence,hidden_admin_account_reg,Local Account Configured to Hide From Interactive Logon Screen,m365,NRT
+KV-PE-087,persistence,accessibility_binary_replaced,System Accessibility Executable Replaced or Debugged,m365,NRT
+KV-PE-088,persistence,time_provider_dll_modified,Windows Time Service Provider Library Path Altered,m365,NRT
+KV-PE-089,persistence,wsl_startup_persistence,Windows Subsystem for Linux Used to Maintain Background Task,m365,NRT
+KV-PE-090,persistence,shortcut_target_hijacked,Common Desktop or Taskbar Shortcut Modified to Launch Script,m365,NRT
+KV-PE-091,persistence,vm_custom_script_extension,Azure VM Custom Script Extension Deployed Outside Pipeline,sentinel,Scheduled
+KV-PE-092,persistence,subscription_owner_assigned,Owner or User Access Admin Role Assigned at Subscription Scope,sentinel,Scheduled
+KV-PE-093,persistence,automation_runbook_published,Unauthorized Azure Automation Runbook Created or Published,sentinel,Scheduled
+KV-PE-094,persistence,automation_webhook_created,Unapproved Azure Automation Webhook Attached to Runbook,sentinel,Scheduled
+KV-PE-095,persistence,azure_arc_machine_enrolled,Unexpected Hybrid Server Onboarded to Azure Arc,sentinel,Scheduled
+KV-PE-096,persistence,arc_extension_runcommand,Azure Arc Run Command or Script Extension Executed on Server,sentinel,Scheduled
+KV-PE-097,persistence,vm_run_command_invoked,Azure VM RunCommand Action Executed by Non-Pipeline Caller,sentinel,Scheduled
+KV-PE-098,persistence,managed_identity_attached,High-Privilege User-Assigned Managed Identity Attached to VM,sentinel,Scheduled
+KV-PE-099,persistence,azure_lighthouse_delegation,External Azure Lighthouse Managed Services Delegation Created,sentinel,Scheduled
+KV-PE-100,persistence,root_mg_access_elevated,Global Admin Elevated Access to Root Management Group,sentinel,Scheduled
+KV-PE-101,persistence,custom_rbac_role_wildcard,Custom Azure RBAC Role Created With Wildcard Actions,sentinel,Scheduled
+KV-PE-102,persistence,logic_app_workflow_modified,Azure Logic App Workflow Altered With External HTTP Action,sentinel,Scheduled
+KV-PE-103,persistence,function_app_code_deployed,Unapproved Direct Code Deployment to Azure Function App,sentinel,Scheduled
+KV-PE-104,persistence,aks_clusterrolebinding_admin,Kubernetes Cluster Admin Role Binding Created for New Subject,sentinel,Scheduled
+KV-PE-105,persistence,aks_daemonset_unapproved,Privileged Kubernetes DaemonSet Deployed Outside Approved Repo,sentinel,Scheduled
+KV-PE-106,persistence,aks_mutating_webhook_added,Kubernetes Admission Webhook Registered Pointing Externally,sentinel,Scheduled
+KV-PE-107,persistence,acr_task_or_webhook_added,Unauthorized Container Registry Build Task or Webhook Added,sentinel,Scheduled
+KV-PE-108,persistence,storage_sas_long_lifetime,Storage Account Access Policy Created With Long-Lived SAS,sentinel,Scheduled
+KV-PE-109,persistence,sql_server_admin_changed,Azure SQL Server Entra ID Administrator Account Replaced,sentinel,Scheduled
+KV-PE-110,persistence,sql_firewall_wildcard_rule,Azure SQL Firewall Rule Added Allowing External IP Access,sentinel,Scheduled
+KV-PE-111,persistence,vm_access_extension_reset,VM Access Extension Used to Reset Local Admin or Add SSH Key,sentinel,Scheduled
+KV-PE-112,persistence,sentinel_rule_disabled,Microsoft Sentinel Analytics Rule Disabled or Deleted,sentinel,Scheduled
+KV-PE-113,persistence,diagnostic_setting_deleted,Azure Diagnostic Logging Setting Removed From Resource,sentinel,Scheduled
+KV-PE-114,persistence,devops_ssh_key_or_pat_added,Long-Lived Personal Access Token Created in Azure DevOps,sentinel,Scheduled
+KV-PE-115,persistence,devops_build_agent_added,Unapproved Self-Hosted Build Agent Registered in Pool,sentinel,Scheduled
+KV-PE-116,persistence,github_deploy_key_write_add,Write-Enabled Deploy Key or Webhook Added to Production Repo,sentinel,Scheduled
+KV-PE-117,persistence,vnet_peering_external_sub,Virtual Network Peering Created to Unrecognized Subscription,sentinel,Scheduled
+KV-PE-118,persistence,dns_zone_record_hijack,Unauthorized Modification of Public Azure DNS Zone Records,sentinel,Scheduled
+KV-PE-119,persistence,defender_cloud_plan_disabled,Microsoft Defender for Cloud Pricing Tier Downgraded,sentinel,Scheduled
+KV-PE-120,persistence,policy_exemption_security,Security Baseline Azure Policy Exemption Created at Broad Scope,sentinel,Scheduled

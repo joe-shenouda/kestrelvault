@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-042",
+  "table": "CommonSecurityLog",
+  "schema": "(Activity:string, DestinationPort:int, DeviceAction:string, DeviceEventClassID:string, EventOutcome:string, SourceIP:string, SourceUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"203.0.113.10\", \"suspicious-sourceusername\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-activity\", 99, \"benign-deviceaction\", \"benign-deviceeventclassid\", \"benign-eventoutcome\", \"192.0.2.20\", \"benign-sourceusername\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

@@ -1,0 +1,53 @@
+id: KV-LM-050
+guid: 55555555-5555-5555-8555-000000000050
+name: Direct Server RDP Connection Bypassing Approved Jumpbox
+version: 1.0.0
+status: production
+description: Direct Server RDP Connection Bypassing Approved Jumpbox. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceLogonEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  DeviceLogonEvents
+  | where Timestamp > ago(1h)
+  | where ActionType =~ "LogonSuccess" and LogonType in~ ("RemoteInteractive", "10")
+  | where isnotempty(RemoteIP) and RemoteIP !in (TrustedIPs)
+  | where DeviceName matches regex @"(?i)(^|[-.])(srv|server|dc\\d*|app|sql)([-.]|$)"
+  | summarize Logons = count() by DeviceName, RemoteIP, AccountName
+  | project Timestamp = now(), DeviceName, RemoteIP, AccountName, Logons
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: RemoteIP
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Add approved jump-box egress addresses to kv_trusted_ips and document any exception to the jump-box policy.
+response:
+  triage_steps:
+  - Review the direct server rdp connection bypassing approved jumpbox network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for direct server rdp connection bypassing approved jumpbox.

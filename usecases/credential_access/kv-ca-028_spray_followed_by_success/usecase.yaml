@@ -1,0 +1,50 @@
+id: KV-CA-028
+guid: 22222222-2222-5222-8222-000000000028
+name: Password Spray Source Achieving Valid Credential Match
+version: 1.0.0
+status: production
+description: Password Spray Source Achieving Valid Credential Match. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let Spray = SigninLogs
+  | where TimeGenerated > ago(2h)
+  | where ResultType in ("50126", "50053")
+  | summarize Targets = dcount(UserPrincipalName), Failures = count(), LastFail = max(TimeGenerated) by IPAddress
+  | where Targets >= 8;
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | join kind=inner (Spray) on IPAddress
+  | where TimeGenerated between (LastFail .. (LastFail + 30m))
+  | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, Targets, Failures, LastFail
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching password spray source achieving valid credential match and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the password spray source achieving valid credential match activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to password spray source achieving valid credential match.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with password spray source achieving valid credential match, and block confirmed malicious infrastructure.

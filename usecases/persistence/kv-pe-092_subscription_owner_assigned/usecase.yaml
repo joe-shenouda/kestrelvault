@@ -1,0 +1,46 @@
+id: KV-PE-092
+guid: 33333333-3333-5333-8333-000000000092
+name: Owner or User Access Admin Role Assigned at Subscription Scope
+version: 1.0.0
+status: production
+description: Owner or User Access Admin Role Assigned at Subscription Scope. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | where tostring(Properties) has_any ("8e3af657-a8ff-443c-a75c-2fe8c4bcb635", "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9", "Owner", "User Access Administrator")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Owner and User Access Administrator assignments require privileged access approval and must remain time-bound.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the owner or user access admin role assigned at subscription scope alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the owner or user access admin role assigned at subscription scope event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to owner or user access admin role assigned at subscription scope, then rotate credentials used on the host.

@@ -1,0 +1,40 @@
+id: KV-DE-046
+guid: 44444444-4444-5444-8444-000000000046
+name: Forfiles Used for Indirect Command Execution
+version: 1.0.0
+status: production
+description: Forfiles Used for Indirect Command Execution. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "forfiles.exe"
+  | where ProcessCommandLine has "/c"
+  | where ProcessCommandLine has_any ("cmd.exe", "powershell", "pwsh", "wscript", "mshta", "/c ")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching forfiles used for indirect command execution and record every approved exception in change control.
+response:
+  triage_steps:
+  - Confirm whether the forfiles used for indirect command execution change was approved and verify which security control, sensor, or policy was altered.
+  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  containment_steps:
+  - Restore the tampered protection, logging, or policy setting tied to forfiles used for indirect command execution and verify enforcement from the management plane.
+  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.

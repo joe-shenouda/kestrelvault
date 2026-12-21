@@ -1,0 +1,41 @@
+id: KV-IA-038
+guid: 11111111-1111-5111-8111-000000000038
+name: Workload Identity Flagged for Risky Sign-In Behavior
+version: 1.0.0
+status: production
+description: Workload Identity Flagged for Risky Sign-In Behavior. The rule analyzes AADServicePrincipalSignInLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AADServicePrincipalSignInLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AADServicePrincipalSignInLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | summarize Locations = dcount(Location), LocationList = make_set(Location, 5), IPs = dcount(IPAddress), SignIns = count() by ServicePrincipalName
+  | where Locations >= 2 and IPs >= 2
+  | project TimeGenerated = now(), ServicePrincipalName, Locations, LocationList, IPs, SignIns
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: ServicePrincipalName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching workload identity flagged for risky sign-in behavior and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the workload identity flagged for risky sign-in behavior activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to workload identity flagged for risky sign-in behavior.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with workload identity flagged for risky sign-in behavior, and block confirmed malicious infrastructure.

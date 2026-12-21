@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-040",
+  "table": "EmailEvents",
+  "schema": "(AttachmentCount:int, EmailDirection:string, NetworkMessageId:string, SenderFromAddress:string, Timestamp:datetime)",
+  "positive_rows": [
+    "1, \"Outbound\", \"suspicious-networkmessageid\", \"attacker@external.example\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "99, \"benign-emaildirection\", \"benign-networkmessageid\", \"newsletter@contoso.com\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

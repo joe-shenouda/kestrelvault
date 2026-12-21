@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-036",
+  "table": "DeviceEvents",
+  "schema": "(AccountName:string, ActionType:string, AdditionalFields:string, DeviceName:string, InitiatingProcessCommandLine:string, InitiatingProcessFileName:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"attacker\", \"NamedPipeEvent\", \"msDS-AllowedToActOnBehalfOfOtherIdentity svcctl\", \"wkst-01\", \"explorer.exe\", \"explorer.exe\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", \"LogonSuccess\", \"benign\", \"wkst-benign\", \"explorer.exe\", \"explorer.exe\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

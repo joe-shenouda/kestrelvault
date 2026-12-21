@@ -1,0 +1,50 @@
+id: KV-LM-030
+guid: 55555555-5555-5555-8555-000000000030
+name: Caller Accessing New Azure Subscription Immediately Post-Grant
+version: 1.0.0
+status: production
+description: Caller Accessing New Azure Subscription Immediately Post-Grant. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let Grants = AzureActivity
+  | where TimeGenerated > ago(2h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+  | project GrantTime = TimeGenerated, GrantCaller = Caller;
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | join kind=inner (Grants) on $left.Caller == $right.GrantCaller
+  | where TimeGenerated between (GrantTime .. (GrantTime + 1h)) and TimeGenerated > GrantTime
+  | summarize Subscriptions = dcount(SubscriptionId), Operations = count(), Resources = dcount(Resource) by Caller, CallerIpAddress
+  | project TimeGenerated = now(), Caller, CallerIpAddress, Subscriptions, Operations, Resources
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved role grants for automation principals in kv_approved_automation should be excluded after review.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the caller accessing new azure subscription immediately post-grant alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the caller accessing new azure subscription immediately post-grant event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to caller accessing new azure subscription immediately post-grant, then rotate credentials used on the host.

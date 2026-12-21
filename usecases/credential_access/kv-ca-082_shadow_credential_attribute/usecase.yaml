@@ -1,0 +1,43 @@
+id: KV-CA-082
+guid: 22222222-2222-5222-8222-000000000082
+name: Key Credential Link Attribute Added to Privileged Directory Object
+version: 1.0.0
+status: production
+description: Alerts when msDS-KeyCredentialLink is modified on an Active Directory account outside standard enrollment.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+- Persistence
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- IdentityDirectoryEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  IdentityDirectoryEvents
+  | where Timestamp > ago(1h) and ActionType == "Account KeyCredentialLink changed"
+  | where AccountName != TargetAccountDisplayName
+  | project Timestamp, AccountName, TargetAccountDisplayName, DeviceName, DestinationDeviceName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude Windows Hello for Business provisioning service accounts if applicable.
+response:
+  triage_steps:
+  - Confirm whether TargetAccountDisplayName is a privileged user or computer object.
+  containment_steps:
+  - Clear the unauthorized msDS-KeyCredentialLink value and revoke active Kerberos tickets.

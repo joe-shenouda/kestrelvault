@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-076",
+  "table": "IdentityLogonEvents",
+  "schema": "(Timestamp:datetime, AccountName:string, DeviceName:string, DestinationDeviceName:string, IPAddress:string, Protocol:string, ActionType:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"$\", \"wkst-01\", \"suspicious-destinationdevicename\", \"203.0.113.10\", \"Kerberos\", \"LogonSuccess\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign.user\", \"wkst-benign\", \"benign-destinationdevicename\", \"192.0.2.20\", \"Kerberos\", \"LogonSuccess\""
+  ]
+}

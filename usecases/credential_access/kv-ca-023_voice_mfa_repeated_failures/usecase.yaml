@@ -1,0 +1,51 @@
+id: KV-CA-023
+guid: 22222222-2222-5222-8222-000000000023
+name: Repeated Voice Call MFA Rejections Prior to Success
+version: 1.0.0
+status: production
+description: Repeated Voice Call MFA Rejections Prior to Success. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let MfaFails = SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType in ("500121", "50074")
+  | where AuthenticationDetails has_any ("Voice", "Call", "Phone")
+  | summarize FailCount = count(), FirstFail = min(TimeGenerated), LastFail = max(TimeGenerated) by UserPrincipalName
+  | where FailCount >= 3;
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | project SuccessTime = TimeGenerated, UserPrincipalName, SuccessIP = IPAddress, AppDisplayName
+  | join kind=inner (MfaFails) on UserPrincipalName
+  | where SuccessTime between (FirstFail .. (LastFail + 30m))
+  | project UserPrincipalName, FailCount, FirstFail, SuccessTime, SuccessIP, AppDisplayName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SuccessIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching repeated voice call mfa rejections prior to success and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the repeated voice call mfa rejections prior to success activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to repeated voice call mfa rejections prior to success.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with repeated voice call mfa rejections prior to success, and block confirmed malicious infrastructure.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-008",
+  "table": "DeviceNetworkEvents",
+  "schema": "(ActionType:string, DeviceName:string, InitiatingProcessAccountName:string, InitiatingProcessFileName:string, RemoteIP:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"mstsc.exe\", \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"LogonSuccess\", \"wkst-benign\", \"benign.user\", \"explorer.exe\", \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

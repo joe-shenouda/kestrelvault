@@ -1,0 +1,40 @@
+id: KV-EX-027
+guid: 66666666-6666-5666-8666-000000000027
+name: AzCopy Pushing Local Data to Unrecognized Storage Account
+version: 1.0.0
+status: production
+description: AzCopy Pushing Local Data to Unrecognized Storage Account. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("azcopy.exe", "azcopy")
+  | where ProcessCommandLine has_any ("copy", "sync", "upload", "cp ")
+  | where ProcessCommandLine has_any ("https://", "blob.core.windows.net", "file.core.windows.net", "dfs.core.windows.net", "--from-to", "SAS")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved data-movement jobs should use a managed identity and documented destination storage account.
+response:
+  triage_steps:
+  - Compare the azcopy pushing local data to unrecognized storage account control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to azcopy pushing local data to unrecognized storage account, then verify logging and alerts remain enabled.

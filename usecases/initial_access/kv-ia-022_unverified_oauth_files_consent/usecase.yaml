@@ -1,0 +1,46 @@
+id: KV-IA-022
+guid: 11111111-1111-5111-8111-000000000022
+name: Unverified OAuth App Granted SharePoint or OneDrive Access
+version: 1.0.0
+status: production
+description: Unverified OAuth App Granted SharePoint or OneDrive Access. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedApps = _GetWatchlist('kv_approved_oauth_apps') | project AppDisplayName = tostring(AppDisplayName);
+  AuditLogs
+  | where TimeGenerated > ago(1h) and OperationName == "Consent to application" and Result == "success"
+  | extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName), AppName = tostring(TargetResources[0].displayName)
+  | where AppName !in~ (ApprovedApps)
+  | mv-expand Prop = TargetResources[0].modifiedProperties
+  | where tostring(Prop.displayName) == "ConsentAction.Permissions"
+  | where tostring(Prop.newValue) has_any ("Files.Read", "Files.ReadWrite", "Sites.Read", "Sites.ReadWrite", "Sites.Manage")
+  | project TimeGenerated, UserPrincipalName, AppName, Permissions = tostring(Prop.newValue)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+tuning:
+  watchlists:
+  - kv_approved_oauth_apps
+  exclusion_guidance: Maintain sanctioned Microsoft 365 applications in kv_approved_oauth_apps after publisher verification.
+response:
+  triage_steps:
+  - Compare the unverified oauth app granted sharepoint or onedrive access change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

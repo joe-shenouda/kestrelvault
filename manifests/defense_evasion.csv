@@ -1,0 +1,51 @@
+id,domain,slug,name,platform,kind
+KV-DE-001,defense_evasion,defender_realtime_disabled,Microsoft Defender Real-Time Monitoring Disabled,m365,NRT
+KV-DE-002,defense_evasion,defender_exclusion_path_added,Suspicious Broad Exclusion Path Added to Defender,m365,NRT
+KV-DE-003,defense_evasion,windows_eventlog_cleared,Windows Security or PowerShell Event Log Cleared,m365,NRT
+KV-DE-004,defense_evasion,audit_policy_weakened,Local System Audit Policy Disabled via Auditpol,m365,NRT
+KV-DE-005,defense_evasion,amsi_bypass_script_pattern,PowerShell AMSI Bypass Pattern Observed in Command Line,m365,NRT
+KV-DE-006,defense_evasion,etw_patching_suspicious_proc,Potential ETW Telemetry Tampering by Non-System Binary,m365,NRT
+KV-DE-007,defense_evasion,signed_binary_proxy_rundll32,Rundll32 Executing Payload From User-Writable Path,m365,NRT
+KV-DE-008,defense_evasion,signed_binary_proxy_regsvr32,Regsvr32 Fetching Remote Scriptlet Payload,m365,NRT
+KV-DE-009,defense_evasion,certutil_decode_or_download,Certutil Invoked to Download or Decode Payload,m365,NRT
+KV-DE-010,defense_evasion,timestomping_file_metadata,Suspicious File Timestamp Modification on Executable,m365,NRT
+KV-DE-011,defense_evasion,firewall_rule_disabled_cli,Host Firewall Profile Disabled via Command Line,m365,NRT
+KV-DE-012,defense_evasion,hidden_window_encoded_ps,Hidden PowerShell Window Executing Encoded Command,m365,NRT
+KV-DE-013,defense_evasion,masqueraded_system_binary,System Binary Name Executed Outside System32 Directory,m365,NRT
+KV-DE-014,defense_evasion,process_hollowing_suspended,Suspicious Process Spawned in Suspended State From Temp,m365,NRT
+KV-DE-015,defense_evasion,unsigned_driver_load_attempt,Unsigned Kernel Driver Loaded on Protected Endpoint,m365,NRT
+KV-DE-016,defense_evasion,linux_history_log_wiped,Linux Shell History or Auth Log Cleared by User,m365,NRT
+KV-DE-017,defense_evasion,macos_gatekeeper_disabled,macOS Gatekeeper Enforcement Disabled via Spctl,m365,NRT
+KV-DE-018,defense_evasion,edr_sensor_service_stopped,Endpoint Security Sensor Service Stopped or Tampered,m365,NRT
+KV-DE-019,defense_evasion,uac_bypass_fodhelper_exec,UAC Bypass Attempt via Auto-Elevated Utility,m365,NRT
+KV-DE-020,defense_evasion,wmic_xsl_script_execution,WMIC Executing Remote XSL Script Payload,m365,NRT
+KV-DE-021,defense_evasion,sentinel_automation_disabled,Sentinel Automation Rule Disabled Outside Pipeline,sentinel,Scheduled
+KV-DE-022,defense_evasion,azure_activity_log_alert_del,Azure Activity Log Alert Deleted by Non-Admin Pipeline,sentinel,Scheduled
+KV-DE-023,defense_evasion,purview_audit_log_disabled,Microsoft 365 Unified Audit Logging Disabled,m365_with_sentinel,Scheduled
+KV-DE-024,defense_evasion,nsg_flow_logs_disabled,Azure Network Security Group Flow Logs Disabled,sentinel,Scheduled
+KV-DE-025,defense_evasion,storage_logging_disabled,Azure Storage Diagnostic Logging Turned Off,sentinel,Scheduled
+KV-DE-026,defense_evasion,keyvault_logging_removed,Azure Key Vault Diagnostic Settings Removed,sentinel,Scheduled
+KV-DE-027,defense_evasion,ca_policy_disabled_sudden,Entra ID Conditional Access Policy Disabled or Deleted,sentinel,Scheduled
+KV-DE-028,defense_evasion,mde_indicator_deleted_bulk,Bulk Deletion of Defender Custom Block Indicators,m365_with_sentinel,Scheduled
+KV-DE-029,defense_evasion,safe_links_policy_weakened,Defender for Office Safe Links Policy Excluded Domain,m365_with_sentinel,Scheduled
+KV-DE-030,defense_evasion,anti_phish_policy_tampered,Exchange Anti-Phishing Policy Weakened or Bypassed,m365_with_sentinel,Scheduled
+KV-DE-031,defense_evasion,defender_cloud_alert_dismiss,Bulk Dismissal of High-Severity Defender Cloud Alerts,sentinel,Scheduled
+KV-DE-032,defense_evasion,vm_diagnostics_agent_removed,Azure Monitor or Security Agent Removed From VM,sentinel,Scheduled
+KV-DE-033,defense_evasion,aks_audit_policy_modified,Kubernetes Audit Logging Policy Weakened on Cluster,sentinel,Scheduled
+KV-DE-034,defense_evasion,waf_mode_changed_detection,Azure WAF Switched From Prevention to Detection Mode,sentinel,Scheduled
+KV-DE-035,defense_evasion,firewall_policy_allow_any,Azure Firewall Rule Added Permitting Broad Egress,sentinel,Scheduled
+KV-DE-036,defense_evasion,entra_risk_detection_dismiss,Bulk Dismissal of High-Risk User Alerts in Entra ID,sentinel,Scheduled
+KV-DE-037,defense_evasion,shadow_it_sanction_override,High-Risk Cloud App Manually Marked Sanctioned,m365_with_sentinel,Scheduled
+KV-DE-038,defense_evasion,dlp_policy_disabled_purview,Purview Data Loss Prevention Policy Disabled,m365_with_sentinel,Scheduled
+KV-DE-039,defense_evasion,retention_policy_shortened,Mailbox or SharePoint Retention Policy Shortened,m365_with_sentinel,Scheduled
+KV-DE-040,defense_evasion,sql_auditing_disabled_azure,Azure SQL Server Auditing Policy Disabled,sentinel,Scheduled
+KV-DE-041,defense_evasion,bitsadmin_hidden_transfer,BITSAdmin Invoked to Download Hidden Payload,m365,NRT
+KV-DE-042,defense_evasion,alternate_data_stream_exec,Execution of Payload Stored in NTFS Alternate Data Stream,m365,NRT
+KV-DE-043,defense_evasion,msbuild_inline_task_exec,MSBuild Executing Inline Task From Non-Dev Path,m365,NRT
+KV-DE-044,defense_evasion,installutil_bypass_exec,InstallUtil Invoked Against Unsigned Local Assembly,m365,NRT
+KV-DE-045,defense_evasion,cmstp_inf_profile_exec,CMSTP Executing Suspicious INF Profile Payload,m365,NRT
+KV-DE-046,defense_evasion,forfiles_indirect_exec,Forfiles Used for Indirect Command Execution,m365,NRT
+KV-DE-047,defense_evasion,pcalua_indirect_proxy,Program Compatibility Assistant Spawning Script Host,m365,NRT
+KV-DE-048,defense_evasion,linux_auditd_stopped,Linux Audit Daemon Stopped or Rules Flushed,m365,NRT
+KV-DE-049,defense_evasion,container_escape_nsenter,Container Process Invoking Host Namespace Entry,m365,NRT
+KV-DE-050,defense_evasion,proxy_pac_script_tampered,System Proxy Auto-Config Modified to Unknown Host,m365,NRT

@@ -1,0 +1,50 @@
+id: KV-CA-080
+guid: 22222222-2222-5222-8222-000000000080
+name: Certificate Request Specifying Privileged Subject Alternative Name
+version: 1.0.0
+status: production
+description: Certificate Request Specifying Privileged Subject Alternative Name. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID in (4886, 4887)
+  | where tostring(Attributes) has_any ("SAN", "Subject Alternative Name", "dNSName", "userPrincipalName", "UPN")
+  | where tostring(Attributes) has_any ("Global Administrator", "Domain Admin", "Enterprise Admin", "administrator", "krbtgt")
+  | project TimeGenerated, Computer, Requester, TargetUserName, TemplateInternalName, Attributes, IpAddress
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: TargetUserName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Allow documented certificate migrations only after the CA owner confirms the subject and SAN policy.
+response:
+  triage_steps:
+  - Validate the certificate request specifying privileged subject alternative name directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

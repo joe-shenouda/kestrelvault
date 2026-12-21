@@ -1,0 +1,46 @@
+id: KV-EX-008
+guid: 66666666-6666-5666-8666-000000000008
+name: Bulk Mailbox Export or PST Creation in Exchange
+version: 1.0.0
+status: production
+description: Bulk Mailbox Export or PST Creation in Exchange. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h) and OfficeWorkload == "Exchange"
+  | where Operation has_any ("Export", "New-MailboxExportRequest", "MailboxExport", "New-MailboxSearch")
+  | where Parameters has_any ("FilePath", "TargetMailbox", "Export", "PST", "eDiscovery")
+  | summarize Requests = count(), Mailboxes = dcount(MailboxOwnerUPN) by UserId, ClientIP
+  | project TimeGenerated = now(), UserId, ClientIP, Requests, Mailboxes
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Legal-hold exports require compliance case approval and must target an approved evidence storage location.
+response:
+  triage_steps:
+  - Compare the bulk mailbox export or pst creation in exchange change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

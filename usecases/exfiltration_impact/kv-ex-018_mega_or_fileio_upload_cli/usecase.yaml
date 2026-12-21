@@ -1,0 +1,40 @@
+id: KV-EX-018
+guid: 66666666-6666-5666-8666-000000000018
+name: Endpoint Uploading Data to Anonymous File-Sharing Host
+version: 1.0.0
+status: production
+description: Endpoint Uploading Data to Anonymous File-Sharing Host. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("megacopy.exe", "megasync.exe", "mega-get.exe", "curl.exe", "curl", "wget.exe", "wget", "rclone.exe")
+  | where ProcessCommandLine has_any ("mega.nz", "mega.co.nz", "file.io", "transfer.sh", "anonfiles", "gofile.io", "0x0.st", "bashupload.com", "tmpfiles.org", "ufile.io")
+  | where ProcessCommandLine has_any ("upload", "-F", "-T", "copy", "send", "POST", "PUT")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching endpoint uploading data to anonymous file-sharing host and record every approved exception in change control.
+response:
+  triage_steps:
+  - Assess the scope of the endpoint uploading data to anonymous file-sharing host event by identifying affected data, destinations, accounts, and recovery points.
+  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  containment_steps:
+  - Contain the source and destination of endpoint uploading data to anonymous file-sharing host, disable compromised accounts, and block external transfer endpoints.
+  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.

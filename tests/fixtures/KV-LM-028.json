@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-028",
+  "table": "AKSAudit",
+  "schema": "(PodName:string, RequestUri:string, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic)",
+  "positive_rows": [
+    "\"suspicious-podname\", \"/exec\", dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true})"
+  ],
+  "negative_rows": [
+    "\"benign-podname\", \"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"})"
+  ]
+}

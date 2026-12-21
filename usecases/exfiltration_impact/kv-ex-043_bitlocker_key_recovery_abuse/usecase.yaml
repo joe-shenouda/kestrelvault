@@ -1,0 +1,47 @@
+id: KV-EX-043
+guid: 66666666-6666-5666-8666-000000000043
+name: Bulk Retrieval of BitLocker Recovery Keys From Entra ID
+version: 1.0.0
+status: production
+description: Bulk Retrieval of BitLocker Recovery Keys From Entra ID. Analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Graph Activity Logs
+tables:
+- MicrosoftGraphActivityLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  MicrosoftGraphActivityLogs
+  | where TimeGenerated > ago(1h)
+  | where RequestMethod =~ "GET"
+  | where RequestUri has_any ("/recoveryKeys", "/bitlocker", "informationProtection/bitlocker", "deviceManagement/recoveryKeys")
+  | summarize Reads = count(), Paths = dcount(RequestUri) by UserId, IPAddress, AppId
+  | where Reads >= 10
+  | project TimeGenerated = now(), UserId, IPAddress, AppId, Reads, Paths
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved BitLocker recovery key access must be limited to helpdesk roles and audited per device request.
+response:
+  triage_steps:
+  - Assess the scope of the bulk retrieval of bitlocker recovery keys from entra id event by identifying affected data, destinations, accounts, and recovery points.
+  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  containment_steps:
+  - Contain the source and destination of bulk retrieval of bitlocker recovery keys from entra id, disable compromised accounts, and block external transfer endpoints.
+  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.

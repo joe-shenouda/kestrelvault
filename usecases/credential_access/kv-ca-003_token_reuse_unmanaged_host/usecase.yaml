@@ -1,0 +1,45 @@
+id: KV-CA-003
+guid: 22222222-2222-5222-8222-000000000003
+name: Session Token Reused From Unmanaged Device
+version: 1.0.0
+status: production
+description: Flags sessions that originate on a compliant device and subsequently authenticate from an unmanaged device.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0" and isnotempty(OriginalRequestId)
+  | extend IsCompliant = tostring(DeviceDetail.isCompliant), DeviceId = tostring(DeviceDetail.deviceId)
+  | summarize ComplianceStates = make_set(IsCompliant), IPs = make_set(IPAddress, 5), Devices = dcount(DeviceId) by UserPrincipalName, OriginalRequestId
+  | where ComplianceStates has "true" and (ComplianceStates has "false" or ComplianceStates has "")
+  | extend PrimaryIP = tostring(IPs[0])
+  | project UserPrincipalName, OriginalRequestId, ComplianceStates, Devices, PrimaryIP
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude test accounts used for Intune compliance enrollment validation.
+response:
+  triage_steps:
+  - Compare IPAddress and OS fingerprints between the compliant and unmanaged sign-ins.
+  containment_steps:
+  - Revoke active sessions and require password reset plus re-authentication on a managed host.

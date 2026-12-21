@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-033",
+  "table": "AADServicePrincipalSignInLogs",
+  "schema": "(IPAddress:string, ResourceDisplayName:string, ResultType:string, ServicePrincipalName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"203.0.113.10\", \"suspicious-resourcedisplayname\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"192.0.2.20\", \"benign-resourcedisplayname\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

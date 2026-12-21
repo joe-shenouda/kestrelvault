@@ -1,0 +1,36 @@
+{
+  "watchlists": {
+    "kv_trusted_asns": {
+      "AutonomousSystemNumber": "string",
+      "Description": "string"
+    },
+    "kv_approved_oauth_apps": {
+      "AppDisplayName": "string",
+      "AppId": "string"
+    },
+    "kv_approved_automation": {
+      "PrincipalName": "string",
+      "Owner": "string"
+    },
+    "kv_tier0_accounts": {
+      "UserPrincipalName": "string",
+      "Role": "string"
+    },
+    "kv_authorized_rmm": {
+      "FileName": "string",
+      "Vendor": "string"
+    },
+    "kv_trusted_ips": {
+      "IPAddress": "string",
+      "Description": "string"
+    },
+    "kv_break_glass_accounts": {
+      "UserPrincipalName": "string",
+      "Reason": "string"
+    },
+    "kv_vip_users": {
+      "UserPrincipalName": "string",
+      "DisplayName": "string"
+    }
+  }
+}

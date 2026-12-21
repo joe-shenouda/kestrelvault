@@ -1,0 +1,39 @@
+id: KV-LM-014
+guid: 55555555-5555-5555-8555-000000000014
+name: WinRS Utility Invoked to Execute Remote Command
+version: 1.0.0
+status: production
+description: WinRS Utility Invoked to Execute Remote Command. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "winrs.exe"
+  | where ProcessCommandLine has_any ("-r:", "-remote:", "cmd", "powershell")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching winrs utility invoked to execute remote command and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the winrs utility invoked to execute remote command alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate winrs utility invoked to execute remote command and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with winrs utility invoked to execute remote command using the least disruptive control and preserve evidence.
+  - Remediate the root cause for winrs utility invoked to execute remote command, rotate exposed credentials, and document the validation outcome.

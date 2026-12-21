@@ -1,0 +1,39 @@
+id: KV-IA-067
+guid: 11111111-1111-5111-8111-000000000067
+name: HTML Application Host Fetching Remote Payload
+version: 1.0.0
+status: production
+description: HTML Application Host Fetching Remote Payload. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "mshta.exe"
+  | where ProcessCommandLine has_any ("http://", "https://", "javascript:", "vbscript:")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, FolderPath
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching html application host fetching remote payload and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the html application host fetching remote payload alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate html application host fetching remote payload and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with html application host fetching remote payload using the least disruptive control and preserve evidence.
+  - Remediate the root cause for html application host fetching remote payload, rotate exposed credentials, and document the validation outcome.

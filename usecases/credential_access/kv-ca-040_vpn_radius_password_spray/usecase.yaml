@@ -1,0 +1,48 @@
+id: KV-CA-040
+guid: 22222222-2222-5222-8222-000000000040
+name: Perimeter VPN Authentication Failures Across Distinct Users
+version: 1.0.0
+status: production
+description: Perimeter VPN Authentication Failures Across Distinct Users. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Common Event Format (CEF)
+tables:
+- CommonSecurityLog
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  CommonSecurityLog
+  | where TimeGenerated > ago(1h)
+  | where Activity has_any ("login", "authentication", "vpn") or DeviceEventClassID has_any ("auth", "vpn", "login")
+  | where EventOutcome =~ "failure" or DeviceAction =~ "failure" or DeviceAction =~ "deny" or DeviceAction =~ "blocked"
+  | summarize Failures = count(), Users = dcount(SourceUserName), UserList = make_set(SourceUserName, 5), Sources = dcount(SourceIP) by DestinationIP, DeviceName
+  | where Users >= 10
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), DestinationIP, DeviceName, SampleUser, Failures, Users, Sources
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: DestinationIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching perimeter vpn authentication failures across distinct users and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the perimeter vpn authentication failures across distinct users network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for perimeter vpn authentication failures across distinct users.

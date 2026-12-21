@@ -1,0 +1,45 @@
+id: KV-DE-040
+guid: 44444444-4444-5444-8444-000000000040
+name: Azure SQL Server Auditing Policy Disabled
+version: 1.0.0
+status: production
+description: Azure SQL Server Auditing Policy Disabled. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.SQL/SERVERS/AUDITINGSETTINGS/WRITE", "MICROSOFT.SQL/SERVERS/DATABASES/AUDITINGSETTINGS/WRITE", "MICROSOFT.SQL/SERVERS/AUDITINGSETTINGS/DELETE", "MICROSOFT.SQL/SERVERS/DATABASES/AUDITINGSETTINGS/DELETE")
+  | where OperationNameValue has "DELETE" or tostring(Properties) has_any ("Disabled", "false", "Off", "state")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Azure SQL auditing must remain enabled; approved maintenance changes require database-owner and security approval.
+response:
+  triage_steps:
+  - Compare the azure sql server auditing policy disabled control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to azure sql server auditing policy disabled, then verify logging and alerts remain enabled.

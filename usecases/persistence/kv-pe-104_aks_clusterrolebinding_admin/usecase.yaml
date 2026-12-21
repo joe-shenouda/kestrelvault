@@ -1,0 +1,45 @@
+id: KV-PE-104
+guid: 33333333-3333-5333-8333-000000000104
+name: Kubernetes Cluster Admin Role Binding Created for New Subject
+version: 1.0.0
+status: production
+description: Alerts when an AKS audit log records a ClusterRoleBinding granting cluster-admin privileges.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Kubernetes Service
+tables:
+- AKSAudit
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AKSAudit
+  | where TimeGenerated > ago(1h) and Verb in~ ("create", "update", "patch")
+  | where ObjectRef.resource =~ "clusterrolebindings"
+  | where tostring(RequestObject) has "cluster-admin"
+  | extend Actor = tostring(User.username), SourceIP = tostring(SourceIps[0]), BindingName = tostring(ObjectRef.name)
+  | where Actor !startswith "system:"
+  | project TimeGenerated, Actor, SourceIP, BindingName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SourceIP
+tuning:
+  watchlists: []
+  exclusion_guidance: 'Exclude GitOps controller service accounts if managed outside system: namespace.'
+response:
+  triage_steps:
+  - Inspect the bound subject in RequestObject and verify cluster change approval.
+  containment_steps:
+  - Delete the unauthorized ClusterRoleBinding and rotate affected kubeconfig credentials.

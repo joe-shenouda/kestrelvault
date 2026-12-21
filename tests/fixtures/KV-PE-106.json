@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-106",
+  "table": "AKSAudit",
+  "schema": "(RequestObject:dynamic, RequestUri:string, ResponseStatus:dynamic, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, Verb:string)",
+  "positive_rows": [
+    "dynamic({\"metadata\":{\"name\":\"binding-01\"},\"roleRef\":{\"name\":\"cluster-admin\"},\"subjects\":[{\"name\":\"attacker\"}],\"spec\":{\"template\":{\"spec\":{\"hostPID\":true,\"hostNetwork\":true,\"containers\":[{\"securityContext\":{\"privileged\":true}}]}}}}), \"mutatingwebhookconfigurations\", dynamic({\"test\":true}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"create\""
+  ],
+  "negative_rows": [
+    "dynamic({\"metadata\":{\"name\":\"benign-binding\"},\"roleRef\":{\"name\":\"view\"},\"subjects\":[{\"name\":\"benign-user\"}]}), \"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"get\""
+  ]
+}

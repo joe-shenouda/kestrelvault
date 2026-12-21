@@ -1,0 +1,48 @@
+id: KV-CA-106
+guid: 22222222-2222-5222-8222-000000000106
+name: Cluster-Wide Kubernetes Secrets Enumeration by Non-System User
+version: 1.0.0
+status: production
+description: Cluster-Wide Kubernetes Secrets Enumeration by Non-System User. The rule analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure Kubernetes Service
+tables:
+- AKSAudit
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AKSAudit
+  | where TimeGenerated > ago(1h)
+  | where Verb =~ "list" and RequestUri has "secrets"
+  | extend Username = tostring(User.username), PrimarySourceIP = tostring(SourceIps[0]), Namespace = tostring(ObjectRef.namespace)
+  | where not(Username startswith "system:")
+  | summarize SecretListCalls = count(), DistinctURIs = dcount(RequestUri), Namespaces = dcount(Namespace) by Username, PrimarySourceIP
+  | where SecretListCalls >= 3
+  | project TimeGenerated = now(), Username, PrimarySourceIP, SecretListCalls, DistinctURIs, Namespaces
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Username
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimarySourceIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching cluster-wide kubernetes secrets enumeration by non-system user and record every approved exception in change control.
+response:
+  triage_steps:
+  - Compare the cluster-wide kubernetes secrets enumeration by non-system user control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to cluster-wide kubernetes secrets enumeration by non-system user, then verify logging and alerts remain enabled.

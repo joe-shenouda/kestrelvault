@@ -1,0 +1,40 @@
+id: KV-PE-066
+guid: 33333333-3333-5333-8333-000000000066
+name: Signed Binary Loading Unsigned Library From Non-System Folder
+version: 1.0.0
+status: production
+description: Signed Binary Loading Unsigned Library From Non-System Folder. The rule analyzes DeviceImageLoadEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceImageLoadEvents
+query: |
+  DeviceImageLoadEvents
+  | where FileName endswith ".dll"
+  | where FolderPath has_any ("\\Users\\", "\\ProgramData\\", "\\Temp\\", "\\Public\\")
+  | where InitiatingProcessFileName in~ ("Teams.exe", "OneDrive.exe", "OUTLOOK.EXE", "WINWORD.EXE", "EXCEL.EXE", "Code.exe", "Git.exe", "chrome.exe", "msedge.exe")
+  | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessFolderPath, SHA256
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved user-mode plugins and signed application updates should be allow-listed by DLL hash and folder.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the signed binary loading unsigned library from non-system folder alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the signed binary loading unsigned library from non-system folder event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to signed binary loading unsigned library from non-system folder, then rotate credentials used on the host.

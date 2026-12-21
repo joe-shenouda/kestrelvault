@@ -1,0 +1,48 @@
+id: KV-CA-006
+guid: 22222222-2222-5222-8222-000000000006
+name: Refresh Token Replay With Divergent OS Fingerprint
+version: 1.0.0
+status: production
+description: Refresh Token Replay With Divergent OS Fingerprint. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | extend OS = tostring(DeviceDetail.operatingSystem)
+  | where isnotempty(OS) and isnotempty(OriginalRequestId)
+  | summarize OSs = dcount(OS), OSList = make_set(OS, 5), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by UserPrincipalName, OriginalRequestId
+  | where OSs >= 2 and IPs >= 2
+  | extend PrimaryIP = tostring(IPList[0])
+  | project UserPrincipalName, OriginalRequestId, OSs, OSList, IPs, PrimaryIP
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching refresh token replay with divergent os fingerprint and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the refresh token replay with divergent os fingerprint activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to refresh token replay with divergent os fingerprint.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with refresh token replay with divergent os fingerprint, and block confirmed malicious infrastructure.

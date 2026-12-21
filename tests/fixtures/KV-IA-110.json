@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-110",
+  "table": "ApiManagementGatewayLogs",
+  "schema": "(ApimSubscriptionId:string, CallerIpAddress:string, OperationName:string, ResponseCode:int, TimeGenerated:datetime, Url:string)",
+  "positive_rows": [
+    "\"suspicious-apimsubscriptionid\", \"203.0.113.10\", \"Add member to role\", 401, datetime(2026-01-01T10:00:00Z), \"https://evil.example/payload\""
+  ],
+  "negative_rows": [
+    "\"benign-apimsubscriptionid\", \"192.0.2.20\", \"BenignOperation\", 99, datetime(2026-01-01T10:05:00Z), \"https://learn.microsoft.com/\""
+  ]
+}

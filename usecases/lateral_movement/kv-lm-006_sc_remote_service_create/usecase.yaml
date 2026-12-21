@@ -1,0 +1,39 @@
+id: KV-LM-006
+guid: 55555555-5555-5555-8555-000000000006
+name: Remote Windows Service Created via SC Utility
+version: 1.0.0
+status: production
+description: Remote Windows Service Created via SC Utility. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "sc.exe"
+  | where ProcessCommandLine has "create" and ProcessCommandLine has_any ("\\\\", "binPath", "start=")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching remote windows service created via sc utility and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the remote windows service created via sc utility alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the remote windows service created via sc utility event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to remote windows service created via sc utility, then rotate credentials used on the host.

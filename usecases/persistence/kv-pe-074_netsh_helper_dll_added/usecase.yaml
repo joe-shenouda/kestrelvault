@@ -1,0 +1,36 @@
+id: KV-PE-074
+guid: 33333333-3333-5333-8333-000000000074
+name: Custom Helper Library Registered With Network Shell Utility
+version: 1.0.0
+status: production
+description: Custom Helper Library Registered With Network Shell Utility. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where RegistryKey has "\\Microsoft\\NetSh"
+  | where RegistryValueData endswith ".dll"
+  | where not(RegistryValueData startswith "C:\\Windows\\System32\\") or RegistryValueData has_any ("\\Users\\", "\\Temp\\", "\\Public\\", "\\AppData\\")
+  | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved network helper DLLs must be signed and located under System32 with an inventoried helper name.
+response:
+  triage_steps:
+  - Review the custom helper library registered with network shell utility network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for custom helper library registered with network shell utility.

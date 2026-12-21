@@ -1,0 +1,47 @@
+id: KV-EX-004
+guid: 66666666-6666-5666-8666-000000000004
+name: Rapid Mass File Modification Indicative of Ransomware
+version: 1.0.0
+status: production
+description: Rapid Mass File Modification Indicative of Ransomware. Analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceFileEvents
+  | where Timestamp > ago(1h)
+  | where ActionType in~ ("FileModified", "FileRenamed", "FileCreated")
+  | where FileName matches regex @"(?i)\.(docx?|xlsx?|pptx?|pdf|jpe?g|png|zip|txt|csv|sql|bak)$"
+  | summarize ModifiedFiles = count(), DistinctNames = dcount(FileName), Folders = dcount(FolderPath) by DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName
+  | where ModifiedFiles >= 100 and Folders >= 5
+  | project Timestamp = now(), DeviceName, AccountName, InitiatingProcessFileName, ModifiedFiles, DistinctNames, Folders
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved bulk migration and backup software must be allow-listed by signed binary and change window.
+response:
+  triage_steps:
+  - Assess the scope of the rapid mass file modification indicative of ransomware event by identifying affected data, destinations, accounts, and recovery points.
+  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  containment_steps:
+  - Contain the source and destination of rapid mass file modification indicative of ransomware, disable compromised accounts, and block external transfer endpoints.
+  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.

@@ -1,0 +1,49 @@
+id: KV-IA-058
+guid: 11111111-1111-5111-8111-000000000058
+name: Inbound Phishing Hosted on Public Form or Note SaaS Platforms
+version: 1.0.0
+status: production
+description: Inbound Phishing Hosted on Public Form or Note SaaS Platforms. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+- EmailUrlInfo
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let InboundMail = EmailEvents
+  | where Timestamp > ago(1h) and EmailDirection =~ "Inbound"
+  | project EmailTime = Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, Subject;
+  EmailUrlInfo
+  | where Timestamp > ago(1h)
+  | where UrlDomain has_any ("forms.office.com", "forms.gle", "docs.google.com", "typeform.com", "jotform.com", "notion.site", "airtable.com", "smartsheet.com", "canva.com")
+  | join kind=inner (InboundMail) on NetworkMessageId
+  | project TimeGenerated = Timestamp, RecipientEmailAddress, SenderFromAddress, Subject, Url, UrlDomain, UrlLocation
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: RecipientEmailAddress
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching inbound phishing hosted on public form or note saas platforms and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the delivered message or click tied to inbound phishing hosted on public form or note saas platforms for sender authentication, URL chain, and recipient scope.
+  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  containment_steps:
+  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
+  - Revoke sessions and reset credentials for any user who interacted with the inbound phishing hosted on public form or note saas platforms lure.

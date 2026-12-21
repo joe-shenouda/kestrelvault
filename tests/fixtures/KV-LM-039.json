@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-039",
+  "table": "DeviceLogonEvents",
+  "schema": "(AccountName:string, ActionType:string, DeviceName:string, Protocol:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"attacker\", \"LogonSuccess\", \"wkst-01\", \"Ssh\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", \"Kerberos\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

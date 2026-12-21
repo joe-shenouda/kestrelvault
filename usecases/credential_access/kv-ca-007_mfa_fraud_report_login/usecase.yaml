@@ -1,0 +1,45 @@
+id: KV-CA-007
+guid: 22222222-2222-5222-8222-000000000007
+name: User Reported MFA Fraud Followed by Token Activity
+version: 1.0.0
+status: production
+description: User Reported MFA Fraud Followed by Token Activity. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where RiskDetail =~ "userReportedSuspiciousActivity"
+  | where RiskState in~ ("atRisk", "confirmedCompromised") or RiskLevelDuringSignIn in~ ("medium", "high")
+  | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, RiskDetail, RiskState, RiskLevelDuringSignIn, SessionId
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching user reported mfa fraud followed by token activity and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the user reported mfa fraud followed by token activity network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for user reported mfa fraud followed by token activity.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-032",
+  "table": "SQLSecurityAuditEvents",
+  "schema": "(ActionName:string, ClientIp:string, DatabaseName:string, ServerPrincipalName:string, Statement:string, Succeeded:bool, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"XP_CMDSHELL\", \"203.0.113.10\", \"suspicious-databasename\", \"suspicious-serverprincipalname\", \"xp_cmdshell\", true, datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-actionname\", \"192.0.2.20\", \"benign-databasename\", \"benign-serverprincipalname\", \"benign-statement\", false, datetime(2026-01-01T10:05:00Z)"
+  ]
+}

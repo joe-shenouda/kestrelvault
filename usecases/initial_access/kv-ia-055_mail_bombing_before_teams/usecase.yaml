@@ -1,0 +1,42 @@
+id: KV-IA-055
+guid: 11111111-1111-5111-8111-000000000055
+name: Subscription Mail Bombing Followed by External Support Call
+version: 1.0.0
+status: production
+description: Subscription Mail Bombing Followed by External Support Call. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  EmailEvents
+  | where Timestamp > ago(15m)
+  | where EmailDirection =~ "Inbound"
+  | summarize Messages = count(), Senders = dcount(SenderFromAddress), Subjects = dcount(Subject), SenderList = make_set(SenderFromAddress, 5) by RecipientEmailAddress
+  | where Messages >= 20 and Senders >= 5
+  | project TimeGenerated = now(), RecipientEmailAddress, Messages, Senders, Subjects, SenderList
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: RecipientEmailAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching subscription mail bombing followed by external support call and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the subscription mail bombing followed by external support call alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the subscription mail bombing followed by external support call event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to subscription mail bombing followed by external support call, then rotate credentials used on the host.

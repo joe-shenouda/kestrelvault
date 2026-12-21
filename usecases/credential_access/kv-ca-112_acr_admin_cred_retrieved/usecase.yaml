@@ -1,0 +1,45 @@
+id: KV-CA-112
+guid: 22222222-2222-5222-8222-000000000112
+name: Azure Container Registry Admin Credentials Listed by Unusual Caller
+version: 1.0.0
+status: production
+description: Azure Container Registry Admin Credentials Listed by Unusual Caller. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue =~ "MICROSOFT.CONTAINERREGISTRY/REGISTRIES/LISTCREDENTIALS/ACTION"
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, ActivityStatusValue
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Registry admin credentials should be disabled; approved emergency callers need a time-bound exception.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the azure container registry admin credentials listed by unusual caller alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the azure container registry admin credentials listed by unusual caller event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to azure container registry admin credentials listed by unusual caller, then rotate credentials used on the host.

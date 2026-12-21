@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-069",
+  "table": "DeviceImageLoadEvents",
+  "schema": "(DeviceName:string, FileName:string, FolderPath:string, InitiatingProcessAccountName:string, InitiatingProcessFileName:string, SHA256:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"wkst-01\", \".sys\", \"\\\\\\\\Temp\\\\\\\\\", \"attacker\", \"explorer.exe\", \"suspicious-sha256\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"wkst-benign\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"benign.user\", \"explorer.exe\", \"benign-sha256\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

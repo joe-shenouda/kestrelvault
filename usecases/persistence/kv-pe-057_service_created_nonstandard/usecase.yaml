@@ -1,0 +1,40 @@
+id: KV-PE-057
+guid: 33333333-3333-5333-8333-000000000057
+name: New System Service Configured With Binary in Temp or User Path
+version: 1.0.0
+status: production
+description: New System Service Configured With Binary in Temp or User Path. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("sc.exe", "powershell.exe", "pwsh.exe", "cmd.exe")
+  | where ProcessCommandLine has_any ("sc create", "sc.exe create", "New-Service")
+  | where ProcessCommandLine has_any ("\\Temp\\", "\\Users\\", "\\AppData\\", "\\ProgramData\\", "\\Public\\")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching new system service configured with binary in temp or user path and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the new system service configured with binary in temp or user path alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the new system service configured with binary in temp or user path event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to new system service configured with binary in temp or user path, then rotate credentials used on the host.

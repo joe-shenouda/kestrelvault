@@ -1,0 +1,50 @@
+id: KV-IA-052
+guid: 11111111-1111-5111-8111-000000000052
+name: External Calendar Invitation Embedding Credential Harvest URL
+version: 1.0.0
+status: production
+description: External Calendar Invitation Embedding Credential Harvest URL. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+- EmailUrlInfo
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let CalendarInvites = EmailEvents
+  | where Timestamp > ago(1h) and EmailDirection =~ "Inbound"
+  | where Subject has_any ("Invitation:", "Updated invitation:", "Accepted:", "Tentative:", "Canceled:", "New time proposed:")
+  | where UrlCount > 0
+  | project EmailTime = Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, Subject;
+  EmailUrlInfo
+  | where Timestamp > ago(1h)
+  | join kind=inner (CalendarInvites) on NetworkMessageId
+  | project TimeGenerated = Timestamp, RecipientEmailAddress, SenderFromAddress, Subject, Url, UrlDomain, UrlLocation
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: RecipientEmailAddress
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching external calendar invitation embedding credential harvest url and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the external calendar invitation embedding credential harvest url activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to external calendar invitation embedding credential harvest url.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with external calendar invitation embedding credential harvest url, and block confirmed malicious infrastructure.

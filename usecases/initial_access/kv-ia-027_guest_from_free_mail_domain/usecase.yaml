@@ -1,0 +1,46 @@
+id: KV-IA-027
+guid: 11111111-1111-5111-8111-000000000027
+name: B2B Guest Invitation Redeemed From Consumer Mail Provider
+version: 1.0.0
+status: production
+description: B2B Guest Invitation Redeemed From Consumer Mail Provider. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Redeem external user invite", "Redeem invitation", "Accept external user invitation", "Invite redemption")
+  | extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress)
+  | where UserPrincipalName has_any ("@gmail.com", "@outlook.com", "@hotmail.com", "@yahoo.com", "@proton.me", "@protonmail.com", "@live.com", "@icloud.com")
+  | project TimeGenerated, UserPrincipalName, ActorIP, OperationName, TargetApp = tostring(TargetResources[0].displayName)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Allow-list approved contractor domains through a separate B2B allow-list rather than suppressing consumer domains.
+response:
+  triage_steps:
+  - Verify with the account owner whether the b2b guest invitation redeemed from consumer mail provider activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to b2b guest invitation redeemed from consumer mail provider.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with b2b guest invitation redeemed from consumer mail provider, and block confirmed malicious infrastructure.

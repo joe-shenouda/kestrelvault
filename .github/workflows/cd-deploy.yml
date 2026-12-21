@@ -1,0 +1,168 @@
+name: KestrelVault CD
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - sentinel
+          - defender_xdr
+      dry_run:
+        description: Validate and preview without changing the tenant
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            tools/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Validate manifests and catalog contract offline
+        run: |
+          python3 tools/kv_check_manifests.py
+          python3 tools/kv_verify.py --strict
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Compile deployment payloads and documentation
+        run: |
+          python3 tools/compile_sentinel.py
+          python3 tools/compile_defender_xdr.py
+          python3 tools/build_docs.py
+
+      - name: Check generated documentation is committed
+        run: |
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            git status --short -- docs
+            echo "Generated documentation is out of date. Run 'make docs' and commit the result." >&2
+            exit 1
+          fi
+
+      - name: Upload deployment bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kestrelvault-deploy-bundle
+          path: deploy/compiled
+          if-no-files-found: error
+
+  deploy-sentinel:
+    needs: build
+    if: ${{ github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'sentinel' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download deployment bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: kestrelvault-deploy-bundle
+          path: deploy/compiled
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Sentinel Analytics Bundle
+        env:
+          RESOURCE_GROUP: ${{ vars.SENTINEL_RG }}
+          WORKSPACE_NAME: ${{ vars.SENTINEL_WORKSPACE }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ -z "$RESOURCE_GROUP" ] || [ -z "$WORKSPACE_NAME" ]; then
+            echo "Set repository variables SENTINEL_RG and SENTINEL_WORKSPACE." >&2
+            exit 1
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            az deployment group what-if \
+              --resource-group "$RESOURCE_GROUP" \
+              --template-file deploy/compiled/sentinel_arm/kestrelvault_sentinel_bundle.json \
+              --parameters workspaceName="$WORKSPACE_NAME" \
+              --only-show-errors
+          else
+            az deployment group create \
+              --resource-group "$RESOURCE_GROUP" \
+              --name "kestrelvault-${GITHUB_RUN_ID}" \
+              --template-file deploy/compiled/sentinel_arm/kestrelvault_sentinel_bundle.json \
+              --parameters workspaceName="$WORKSPACE_NAME" \
+              --only-show-errors
+          fi
+
+  deploy-defender:
+    needs: build
+    if: ${{ github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'defender_xdr' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download deployment bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: kestrelvault-deploy-bundle
+          path: deploy/compiled
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Defender XDR custom detections
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/kv_deploy_defender.py --dry-run
+          else
+            TOKEN="$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)"
+            if [ -z "$TOKEN" ]; then
+              echo "Failed to acquire a Microsoft Graph token for the federated application." >&2
+              exit 1
+            fi
+            KV_GRAPH_TOKEN="$TOKEN" python3 tools/kv_deploy_defender.py
+            unset TOKEN KV_GRAPH_TOKEN
+          fi

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-010",
+  "table": "AADNonInteractiveUserSignInLogs",
+  "schema": "(AppDisplayName:string, IPAddress:string, ResultType:string, TimeGenerated:datetime, UserPrincipalName:string)",
+  "positive_rows": [
+    "\"Microsoft Office\", \"203.0.113.10\", \"0\", datetime(2026-01-01T10:00:00Z), \"attacker@contoso.com\""
+  ],
+  "negative_rows": [
+    "\"Microsoft Excel\", \"192.0.2.20\", \"0\", datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\""
+  ]
+}

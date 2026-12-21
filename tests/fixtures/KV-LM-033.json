@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-033",
+  "table": "SQLSecurityAuditEvents",
+  "schema": "(ActionName:string, ClientIp:string, DatabaseName:string, ServerPrincipalName:string, Statement:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"LINKED\", \"203.0.113.10\", \"suspicious-databasename\", \"suspicious-serverprincipalname\", \"OPENQUERY\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-actionname\", \"192.0.2.20\", \"benign-databasename\", \"benign-serverprincipalname\", \"benign-statement\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

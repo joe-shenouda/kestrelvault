@@ -1,0 +1,39 @@
+id: KV-CA-066
+guid: 22222222-2222-5222-8222-000000000066
+name: Unauthorized Read of Shell Command History Across Profiles
+version: 1.0.0
+status: production
+description: Unauthorized Read of Shell Command History Across Profiles. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where FileName =~ "ConsoleHost_history.txt" or FolderPath has "PSReadLine"
+  | where InitiatingProcessFileName !in~ ("powershell.exe", "pwsh.exe", "code.exe", "WindowsTerminal.exe", "wt.exe", "MpCmdRun.exe")
+  | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: InitiatingProcessAccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching unauthorized read of shell command history across profiles and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the unauthorized read of shell command history across profiles alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate unauthorized read of shell command history across profiles and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with unauthorized read of shell command history across profiles using the least disruptive control and preserve evidence.
+  - Remediate the root cause for unauthorized read of shell command history across profiles, rotate exposed credentials, and document the validation outcome.

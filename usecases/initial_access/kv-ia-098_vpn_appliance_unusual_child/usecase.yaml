@@ -1,0 +1,39 @@
+id: KV-IA-098
+guid: 11111111-1111-5111-8111-000000000098
+name: Remote Access Gateway Spawning Unexpected System Shell
+version: 1.0.0
+status: production
+description: Remote Access Gateway Spawning Unexpected System Shell. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where InitiatingProcessFileName in~ ("vpnui.exe", "vpnagent.exe", "openvpn.exe", "openvpn-gui.exe", "wireguard.exe", "tailscaled.exe", "GlobalProtect.exe", "PanGPS.exe", "vpncli.exe")
+  | where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "certutil.exe", "curl.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude signed VPN posture-check plugins by hash and documented child-process lineage.
+response:
+  triage_steps:
+  - Review the remote access gateway spawning unexpected system shell network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for remote access gateway spawning unexpected system shell.

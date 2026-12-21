@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-039",
+  "table": "OfficeActivity",
+  "schema": "(TimeGenerated:datetime, OfficeWorkload:string, Operation:string, UserId:string, ClientIP:string, ObjectId:string, Parameters:string, Event_Data:string, OfficeObjectId:string, Site_Url:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"SharePoint\", \"SharingSet\", \"attacker@contoso.com\", \"203.0.113.10\", \"obj-001\", \"External\", \"suspicious-event-data\", \"obj-001\", \"suspicious-site-url\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign-officeworkload\", \"BenignOperation\", \"benign.user@contoso.com\", \"192.0.2.20\", \"obj-900\", \"[{\\\"Name\\\":\\\"Identity\\\",\\\"Value\\\":\\\"benign.user\\\"}]\", \"benign-event-data\", \"obj-900\", \"benign-site-url\""
+  ]
+}

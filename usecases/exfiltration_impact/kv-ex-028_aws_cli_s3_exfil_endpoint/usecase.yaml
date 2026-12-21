@@ -1,0 +1,40 @@
+id: KV-EX-028
+guid: 66666666-6666-5666-8666-000000000028
+name: AWS CLI Syncing Corporate Files to External S3 Bucket
+version: 1.0.0
+status: production
+description: AWS CLI Syncing Corporate Files to External S3 Bucket. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("aws.exe", "aws")
+  | where ProcessCommandLine has_any ("s3 cp", "s3 sync", "s3 mv")
+  | where ProcessCommandLine has_any ("s3://", "--endpoint-url", "--recursive")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved AWS data pipelines should run from dedicated build hosts and documented destination buckets.
+response:
+  triage_steps:
+  - Review the aws cli syncing corporate files to external s3 bucket alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate aws cli syncing corporate files to external s3 bucket and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with aws cli syncing corporate files to external s3 bucket using the least disruptive control and preserve evidence.
+  - Remediate the root cause for aws cli syncing corporate files to external s3 bucket, rotate exposed credentials, and document the validation outcome.

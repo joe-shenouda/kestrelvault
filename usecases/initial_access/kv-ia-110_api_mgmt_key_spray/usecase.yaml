@@ -1,0 +1,42 @@
+id: KV-IA-110
+guid: 11111111-1111-5111-8111-000000000110
+name: Azure API Management Subscription Key Enumeration Burst
+version: 1.0.0
+status: production
+description: Azure API Management Subscription Key Enumeration Burst. The rule analyzes ApiManagementGatewayLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Azure API Management
+tables:
+- ApiManagementGatewayLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  ApiManagementGatewayLogs
+  | where TimeGenerated > ago(1h)
+  | where ResponseCode in (401, 403)
+  | summarize Failures = count(), SubscriptionKeys = dcount(tostring(ApimSubscriptionId)), Operations = dcount(OperationName), Urls = dcount(Url) by CallerIpAddress
+  | where Failures >= 20 and SubscriptionKeys >= 5
+  | project TimeGenerated = now(), CallerIpAddress, Failures, SubscriptionKeys, Operations, Urls
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Penetration tests against API Management must be scheduled and allow-listed by source IP.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the azure api management subscription key enumeration burst alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the azure api management subscription key enumeration burst event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to azure api management subscription key enumeration burst, then rotate credentials used on the host.

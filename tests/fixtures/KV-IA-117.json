@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-117",
+  "table": "CommonSecurityLog",
+  "schema": "(Activity:string, DestinationIP:string, DeviceAction:string, DeviceEventCategory:string, DeviceEventClassID:string, DeviceName:string, DeviceProduct:string, DeviceVendor:string, Message:string, SourceIP:string, ThreatSeverity:int, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-activity\", \"suspicious-destinationip\", \"allow\", \"intrusion\", \"suspicious-deviceeventclassid\", \"wkst-01\", \"suspicious-deviceproduct\", \"suspicious-devicevendor\", \"suspicious-message\", \"203.0.113.10\", 1, datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-activity\", \"benign-destinationip\", \"benign-deviceaction\", \"benign-deviceeventcategory\", \"benign-deviceeventclassid\", \"wkst-benign\", \"benign-deviceproduct\", \"benign-devicevendor\", \"benign-message\", \"192.0.2.20\", 99, datetime(2026-01-01T10:05:00Z)"
+  ]
+}

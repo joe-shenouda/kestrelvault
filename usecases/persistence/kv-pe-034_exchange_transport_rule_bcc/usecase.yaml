@@ -1,0 +1,45 @@
+id: KV-PE-034
+guid: 33333333-3333-5333-8333-000000000034
+name: Org-Wide Exchange Transport Rule Copying Mail Externally
+version: 1.0.0
+status: production
+description: Org-Wide Exchange Transport Rule Copying Mail Externally. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h) and OfficeWorkload == "Exchange"
+  | where Operation has_any ("New-TransportRule", "Set-TransportRule")
+  | where Parameters has_any ("BlindCopyTo", "Bcc", "CopyTo", "RedirectMessageTo", "ForwardAsAttachmentTo", "SendTo")
+  | project TimeGenerated, UserId, ClientIP, Operation, Parameters, MailboxOwnerUPN
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved journaling and compliance transport rules need an Exchange change record and an internal destination.
+response:
+  triage_steps:
+  - Compare the org-wide exchange transport rule copying mail externally change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

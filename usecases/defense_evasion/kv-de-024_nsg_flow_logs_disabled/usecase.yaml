@@ -1,0 +1,45 @@
+id: KV-DE-024
+guid: 44444444-4444-5444-8444-000000000024
+name: Azure Network Security Group Flow Logs Disabled
+version: 1.0.0
+status: production
+description: Azure Network Security Group Flow Logs Disabled. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.NETWORK/NETWORKWATCHERS/FLOWLOGS/WRITE", "MICROSOFT.NETWORK/NETWORKWATCHERS/FLOWLOGS/DELETE")
+  | where OperationNameValue has "DELETE" or tostring(Properties) has_any ("\"enabled\":false", "Disabled", "disabled", "enabled")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching azure network security group flow logs disabled and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the azure network security group flow logs disabled network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure network security group flow logs disabled.

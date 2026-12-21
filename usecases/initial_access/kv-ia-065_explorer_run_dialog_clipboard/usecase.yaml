@@ -1,0 +1,40 @@
+id: KV-IA-065
+guid: 11111111-1111-5111-8111-000000000065
+name: Suspicious Command Executed via Run Dialog After Browser Activity
+version: 1.0.0
+status: production
+description: Suspicious Command Executed via Run Dialog After Browser Activity. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where InitiatingProcessFileName =~ "explorer.exe"
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "mshta.exe", "wscript.exe", "msiexec.exe")
+  | where ProcessCommandLine has_any ("http://", "https://", "\\Temp\\", "\\Downloads\\", "-enc", "FromBase64String", "DownloadString")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching suspicious command executed via run dialog after browser activity and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the suspicious command executed via run dialog after browser activity alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the suspicious command executed via run dialog after browser activity event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to suspicious command executed via run dialog after browser activity, then rotate credentials used on the host.

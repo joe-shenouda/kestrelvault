@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-043",
+  "table": "EmailPostDeliveryEvents",
+  "schema": "(ActionResult:string, ActionType:string, NetworkMessageId:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"suspicious-actionresult\", \"Phish ZAP\", \"suspicious-networkmessageid\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-actionresult\", \"LogonSuccess\", \"benign-networkmessageid\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

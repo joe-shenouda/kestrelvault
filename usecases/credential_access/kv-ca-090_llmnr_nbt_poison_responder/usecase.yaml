@@ -1,0 +1,52 @@
+id: KV-CA-090
+guid: 22222222-2222-5222-8222-000000000090
+name: Workstation Answering Broadcast Name Resolution to Capture Hashes
+version: 1.0.0
+status: production
+description: Workstation Answering Broadcast Name Resolution to Capture Hashes. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 4624 and LogonType == 3 and AuthenticationPackageName =~ "NTLM"
+  | where isnotempty(Workstation) and not(TargetUserName endswith "$")
+  | summarize Authentications = count(), Accounts = dcount(TargetUserName), AccountList = make_set(TargetUserName, 5) by IpAddress, Workstation
+  | where Accounts >= 3
+  | extend SampleUser = tostring(AccountList[0])
+  | project TimeGenerated = now(), IpAddress, Workstation, SampleUser, Authentications, Accounts
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Workstation
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved vulnerability scanners and print servers should authenticate from dedicated service accounts on allow-listed hosts.
+response:
+  triage_steps:
+  - Review the workstation answering broadcast name resolution to capture hashes alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate workstation answering broadcast name resolution to capture hashes and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with workstation answering broadcast name resolution to capture hashes using the least disruptive control and preserve evidence.
+  - Remediate the root cause for workstation answering broadcast name resolution to capture hashes, rotate exposed credentials, and document the validation outcome.

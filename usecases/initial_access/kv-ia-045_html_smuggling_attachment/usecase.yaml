@@ -1,0 +1,45 @@
+id: KV-IA-045
+guid: 11111111-1111-5111-8111-000000000045
+name: Inbound HTML or SVG Attachment Delivered From First-Time Sender
+version: 1.0.0
+status: production
+description: Inbound HTML or SVG Attachment Delivered From First-Time Sender. The rule analyzes EmailAttachmentInfo telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailAttachmentInfo
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  EmailAttachmentInfo
+  | where Timestamp > ago(1h)
+  | where FileName endswith ".html" or FileName endswith ".htm" or FileName endswith ".svg"
+  | where isnotempty(SenderFromAddress)
+  | project Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, FileName, FileType, SHA256
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: RecipientEmailAddress
+- entity_type: FileHash
+  field_mappings:
+  - identifier: SHA256
+    column_name: SHA256
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching inbound html or svg attachment delivered from first-time sender and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the delivered message or click tied to inbound html or svg attachment delivered from first-time sender for sender authentication, URL chain, and recipient scope.
+  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  containment_steps:
+  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
+  - Revoke sessions and reset credentials for any user who interacted with the inbound html or svg attachment delivered from first-time sender lure.

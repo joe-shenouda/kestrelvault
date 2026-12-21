@@ -1,0 +1,36 @@
+id: KV-IA-081
+guid: 11111111-1111-5111-8111-000000000081
+name: Execution of Unapproved Remote Monitoring and Management Tool
+version: 1.0.0
+status: production
+description: Near-real-time detection of common third-party RMM binaries executed outside authorized management scope.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("AnyDesk.exe", "ScreenConnect.ClientService.exe", "RustDesk.exe", "AteraAgent.exe", "MeshAgent.exe", "Splashtop.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Remove your organization's sanctioned RMM binary from the FileName list.
+response:
+  triage_steps:
+  - Confirm with the user whether IT support requested remote access.
+  containment_steps:
+  - Isolate endpoint and block the RMM binary hash via Defender indicators.

@@ -1,0 +1,45 @@
+id: KV-PE-114
+guid: 33333333-3333-5333-8333-000000000114
+name: Long-Lived Personal Access Token Created in Azure DevOps
+version: 1.0.0
+status: production
+description: Long-Lived Personal Access Token Created in Azure DevOps. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Azure DevOps
+tables:
+- AzureDevOpsAuditing
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureDevOpsAuditing
+  | where TimeGenerated > ago(1h)
+  | where OperationName has_any ("PersonalAccessToken", "PAT", "SshKey", "SSH key", "Token") or Area has_any ("Token", "Authentication", "SSH")
+  | where Details has_any ("pat", "token", "expiration", "lifetime", "ssh", "key")
+  | project TimeGenerated, ActorUPN, IpAddress, ProjectName, OperationName, Details
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: ActorUPN
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Long-lived PATs are prohibited; service accounts must use short-lived tokens or workload identity federation.
+response:
+  triage_steps:
+  - Compare the long-lived personal access token created in azure devops control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to long-lived personal access token created in azure devops, then verify logging and alerts remain enabled.

@@ -1,0 +1,44 @@
+id: KV-CA-046
+guid: 22222222-2222-5222-8222-000000000046
+name: Anomalous Self-Service Password Reset Verification Failures
+version: 1.0.0
+status: production
+description: Anomalous Self-Service Password Reset Verification Failures. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where ResultType != "0"
+  | where AppDisplayName has_any ("Self-Service Password Reset", "Self-service password reset", "Password Reset")
+  | summarize Failures = count(), Users = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), IPs = dcount(IPAddress) by AppDisplayName
+  | where Failures >= 10
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), AppDisplayName, SampleUser, Failures, Users, IPs
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching anomalous self-service password reset verification failures and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the anomalous self-service password reset verification failures alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the anomalous self-service password reset verification failures event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to anomalous self-service password reset verification failures, then rotate credentials used on the host.

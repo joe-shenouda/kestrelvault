@@ -1,0 +1,49 @@
+id: KV-CA-009
+guid: 22222222-2222-5222-8222-000000000009
+name: Delegated OAuth Token Consumed From Rare Country
+version: 1.0.0
+status: production
+description: Delegated OAuth Token Consumed From Rare Country. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where RiskEventTypes_V2 has_any ("newCountry", "unfamiliarFeatures")
+  | where isnotempty(SessionId)
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | project TimeGenerated, UserPrincipalName, IPAddress, ASN, Location, AppDisplayName, SessionId, RiskEventTypes_V2
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching delegated oauth token consumed from rare country and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the delegated oauth token consumed from rare country activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to delegated oauth token consumed from rare country.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with delegated oauth token consumed from rare country, and block confirmed malicious infrastructure.

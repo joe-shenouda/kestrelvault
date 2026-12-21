@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-090",
+  "table": "DeviceLogonEvents",
+  "schema": "(AccountName:string, ActionType:string, DeviceName:string, InitiatingProcessFileName:string, LogonType:string, Protocol:string, RemoteIP:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"attacker\", \"LogonSuccess\", \"wkst-01\", \"explorer.exe\", \"RemoteInteractive\", \"Kerberos\", \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", \"explorer.exe\", \"Interactive\", \"Kerberos\", \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-063",
+  "table": "DeviceRegistryEvents",
+  "schema": "(ActionType:string, DeviceName:string, InitiatingProcessAccountName:string, InitiatingProcessFileName:string, RegistryKey:string, RegistryValueData:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"RegistryValueSet\", \"wkst-01\", \"attacker\", \"explorer.exe\", \"InprocServer32\", \"\\\\\\\\Users\\\\\\\\\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"LogonSuccess\", \"wkst-benign\", \"benign.user\", \"explorer.exe\", \"HKLM\\\\Software\\\\Vendor\\\\App\", \"enabled\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

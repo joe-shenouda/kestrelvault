@@ -1,0 +1,46 @@
+id: KV-PE-040
+guid: 33333333-3333-5333-8333-000000000040
+name: Unauthorized User Assigned Purview eDiscovery Manager Role
+version: 1.0.0
+status: production
+description: Unauthorized User Assigned Purview eDiscovery Manager Role. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName has_any ("Add member to role", "Add eligible member to role", "Add eDiscovery")
+  | where tostring(TargetResources) has_any ("eDiscovery Manager", "eDiscovery Administrator", "eDiscovery")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetUser = tostring(TargetResources[0].userPrincipalName)
+  | project TimeGenerated, Actor, ActorIP, TargetUser, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: eDiscovery role assignments require legal or compliance case approval and must be time-bound.
+response:
+  triage_steps:
+  - Verify with the account owner whether the unauthorized user assigned purview ediscovery manager role activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unauthorized user assigned purview ediscovery manager role.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with unauthorized user assigned purview ediscovery manager role, and block confirmed malicious infrastructure.

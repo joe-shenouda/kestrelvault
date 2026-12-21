@@ -1,0 +1,47 @@
+id: KV-CA-076
+guid: 22222222-2222-5222-8222-000000000076
+name: Anomalous Volume of Kerberos Service Ticket Requests
+version: 1.0.0
+status: production
+description: Flags accounts requesting an unusually high number of distinct Kerberos service tickets within 30 minutes.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- IdentityLogonEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedScanners = _GetWatchlist('kv_approved_automation') | project AccountName = tostring(PrincipalName);
+  IdentityLogonEvents
+  | where Timestamp > ago(1h) and Protocol =~ "Kerberos"
+  | where AccountName !in~ (ApprovedScanners) and not(AccountName endswith "$")
+  | summarize DistinctTargets = dcount(DestinationDeviceName), TicketCount = count(), SourceIPs = make_set(IPAddress, 5) by AccountName, DeviceName
+  | where DistinctTargets >= 15 or TicketCount >= 40
+  | extend SourceIP = tostring(SourceIPs[0])
+  | project AccountName, DeviceName, SourceIP, DistinctTargets, TicketCount
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Add vulnerability scanners and service accounts to kv_approved_automation.
+response:
+  triage_steps:
+  - Review originating host process tree for ticket enumeration activity.
+  containment_steps:
+  - Isolate source host and rotate affected service account credentials.

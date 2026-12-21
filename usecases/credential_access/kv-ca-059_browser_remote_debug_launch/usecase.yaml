@@ -1,0 +1,39 @@
+id: KV-CA-059
+guid: 22222222-2222-5222-8222-000000000059
+name: Browser Launched With Remote Debugging Port for Cookie Access
+version: 1.0.0
+status: production
+description: Browser Launched With Remote Debugging Port for Cookie Access. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("chrome.exe", "msedge.exe", "brave.exe", "opera.exe", "vivaldi.exe")
+  | where ProcessCommandLine has_any ("--remote-debugging-port", "--remote-debugging-pipe")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Allow only approved browser automation accounts that launch Chrome or Edge with remote debugging enabled.
+response:
+  triage_steps:
+  - Review the browser launched with remote debugging port for cookie access network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for browser launched with remote debugging port for cookie access.

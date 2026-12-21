@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-046",
+  "table": "UrlClickEvents",
+  "schema": "(Timestamp:datetime, AccountUpn:string, Workload:string, Url:string, ThreatTypes:string, ActionType:string, IPAddress:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"attacker@contoso.com\", \"Teams\", \"https://evil.example/payload\", \"Phish\", \"ClickBlocked\", \"203.0.113.10\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\", \"Email\", \"https://learn.microsoft.com/\", \"\", \"LogonSuccess\", \"192.0.2.20\""
+  ]
+}

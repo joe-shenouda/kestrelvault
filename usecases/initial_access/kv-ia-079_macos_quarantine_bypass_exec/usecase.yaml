@@ -1,0 +1,37 @@
+id: KV-IA-079
+guid: 11111111-1111-5111-8111-000000000079
+name: macOS Quarantine Attribute Stripped Prior to Execution
+version: 1.0.0
+status: production
+description: Near-real-time detection of xattr invoked to remove the macOS Gatekeeper quarantine flag.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "xattr"
+  | where ProcessCommandLine has_any ("-d", "-c", "-r") and ProcessCommandLine has "com.apple.quarantine"
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified MDM package installers by initiating process path.
+response:
+  triage_steps:
+  - Inspect the target file path in ProcessCommandLine and check its code signature.
+  containment_steps:
+  - Isolate the macOS endpoint and quarantine the unverified binary.

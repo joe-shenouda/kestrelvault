@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-108",
+  "table": "AKSAudit",
+  "schema": "(RequestUri:string, ResponseStatus:dynamic, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, UserAgent:string, Verb:string)",
+  "positive_rows": [
+    "\"kubernetes-dashboard\", dynamic({\"test\":true}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"suspicious-useragent\", \"create\""
+  ],
+  "negative_rows": [
+    "\"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"benign-useragent\", \"get\""
+  ]
+}

@@ -1,0 +1,35 @@
+id: KV-CA-070
+guid: 22222222-2222-5222-8222-000000000070
+name: Authentication Policy Modified to Cache Cleartext Passwords
+version: 1.0.0
+status: production
+description: Authentication Policy Modified to Cache Cleartext Passwords. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where RegistryKey has "\\Control\\SecurityProviders\\WDigest"
+  | where RegistryValueName =~ "UseLogonCredential"
+  | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching authentication policy modified to cache cleartext passwords and record every approved exception in change control.
+response:
+  triage_steps:
+  - Compare the authentication policy modified to cache cleartext passwords control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to authentication policy modified to cache cleartext passwords, then verify logging and alerts remain enabled.

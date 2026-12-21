@@ -1,0 +1,45 @@
+id: KV-CA-093
+guid: 22222222-2222-5222-8222-000000000093
+name: Enterprise Certificate Authority Private Key Backup or Export
+version: 1.0.0
+status: production
+description: Enterprise Certificate Authority Private Key Backup or Export. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where FileName =~ "certutil.exe"
+  | where ProcessCommandLine has_any ("-backupKey", "-restoreKey", "-exportPFX", "-importPFX", "-backupDB")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved CA backup and restore windows must be change-controlled and tied to the certificate services owner.
+response:
+  triage_steps:
+  - Validate the enterprise certificate authority private key backup or export directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

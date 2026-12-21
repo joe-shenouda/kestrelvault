@@ -1,0 +1,57 @@
+id: KV-LM-037
+guid: 55555555-5555-5555-8555-000000000037
+name: Directory Host Enumeration Followed by SMB Admin Mount
+version: 1.0.0
+status: production
+description: Directory Host Enumeration Followed by SMB Admin Mount. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+- Windows Security Events via AMA
+tables:
+- DeviceProcessEvents
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let LDAPEnum = SecurityEvent
+  | where TimeGenerated > ago(2h)
+  | where EventID in (1644, 4662)
+  | where Properties has_any ("objectClass", "member", "servicePrincipalName", "user", "group")
+  | summarize EnumTime = max(TimeGenerated) by SubjectUserName = tolower(SubjectUserName)
+  | where isnotempty(SubjectUserName);
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where FileName in~ ("net.exe", "net1.exe", "cmd.exe", "powershell.exe", "pwsh.exe")
+  | where ProcessCommandLine has_any ("net use", "net view", "C$", "ADMIN$", "IPC$")
+  | where ProcessCommandLine has_any ("\\\\", "net use", "net view")
+  | extend Actor = tolower(AccountName)
+  | join kind=inner (LDAPEnum) on $left.Actor == $right.SubjectUserName
+  | where Timestamp between (EnumTime .. (EnumTime + 2h)) and Timestamp >= EnumTime
+  | project Timestamp, DeviceName, AccountName, ProcessCommandLine, EnumTime
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Directory inventory and backup products that enumerate LDAP before SMB access need a named service-account exception.
+response:
+  triage_steps:
+  - Validate the directory host enumeration followed by smb admin mount directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

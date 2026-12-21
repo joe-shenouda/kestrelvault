@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-DE-031",
+  "table": "SecurityAlert",
+  "schema": "(AlertName:string, AlertSeverity:string, CompromisedEntity:string, ProductName:string, Status:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-alertname\", \"High\", \"suspicious-compromisedentity\", \"Microsoft Defender XDR\", \"Dismissed\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-alertname\", \"Low\", \"benign-compromisedentity\", \"Microsoft Sentinel\", \"New\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

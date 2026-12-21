@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-018",
+  "table": "SecurityEvent",
+  "schema": "(AccountName:string, Activity:string, CommandLine:string, Computer:string, EventID:int, SubjectUserName:string, TargetSid:string, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"AZUREADSSOACC\", \"suspicious-activity\", \"powershell.exe -nop -w hidden -enc SQBFAFgA\", \"DC01\", 4724, \"suspicious-subjectusername\", \"suspicious-targetsid\", \"AZUREADSSOACC\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", \"benign-activity\", \"notepad.exe readme.txt\", \"APP01\", 99, \"benign-subjectusername\", \"benign-targetsid\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

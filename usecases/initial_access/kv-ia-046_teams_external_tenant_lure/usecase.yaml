@@ -1,0 +1,42 @@
+id: KV-IA-046
+guid: 11111111-1111-5111-8111-000000000046
+name: External Teams Message Containing High-Risk URL or File Share
+version: 1.0.0
+status: production
+description: Correlates Safe Links URL clicks inside Microsoft Teams with external or suspicious destinations.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- UrlClickEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  UrlClickEvents
+  | where Timestamp > ago(1h) and Workload =~ "Teams"
+  | where ActionType in~ ("ClickBlocked", "ClickAllowed") and isnotempty(ThreatTypes)
+  | project Timestamp, AccountUpn, Url, ThreatTypes, ActionType, IPAddress
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountUpn
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude internal security awareness simulation domains.
+response:
+  triage_steps:
+  - Inspect Url and review the user's SigninLogs for anomalous logins after the click.
+  containment_steps:
+  - Revoke active sessions if credential entry is suspected and block the external tenant domain.

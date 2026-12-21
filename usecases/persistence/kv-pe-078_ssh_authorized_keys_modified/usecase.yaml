@@ -1,0 +1,41 @@
+id: KV-PE-078
+guid: 33333333-3333-5333-8333-000000000078
+name: SSH Authorized Keys File Modified by Unexpected Process
+version: 1.0.0
+status: production
+description: SSH Authorized Keys File Modified by Unexpected Process. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where ActionType in~ ("FileCreated", "FileModified", "FileRenamed")
+  | where FolderPath has_any ("\\.ssh\\", "/.ssh/")
+  | where FileName in~ ("authorized_keys", "authorized_keys2")
+  | where InitiatingProcessFileName !in~ ("sshd", "sshd-session", "ssh-keygen", "sshd-keygen", "code.exe", "git.exe", "scp.exe")
+  | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: InitiatingProcessAccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching ssh authorized keys file modified by unexpected process and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the ssh authorized keys file modified by unexpected process alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the ssh authorized keys file modified by unexpected process event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to ssh authorized keys file modified by unexpected process, then rotate credentials used on the host.

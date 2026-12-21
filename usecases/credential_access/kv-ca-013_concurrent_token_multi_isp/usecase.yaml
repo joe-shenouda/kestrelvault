@@ -1,0 +1,51 @@
+id: KV-CA-013
+guid: 22222222-2222-5222-8222-000000000013
+name: Identical Token Identifier Active Across Multiple ISPs
+version: 1.0.0
+status: production
+description: Identical Token Identifier Active Across Multiple ISPs. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where isnotempty(UniqueTokenIdentifier)
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | summarize ASNs = dcount(ASN), ASNList = make_set(ASN, 5), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by UserPrincipalName, UniqueTokenIdentifier
+  | where ASNs >= 2 and IPs >= 2
+  | extend PrimaryIP = tostring(IPList[0])
+  | project UserPrincipalName, UniqueTokenIdentifier, PrimaryIP, ASNs, ASNList, IPs
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching identical token identifier active across multiple isps and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the identical token identifier active across multiple isps activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to identical token identifier active across multiple isps.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with identical token identifier active across multiple isps, and block confirmed malicious infrastructure.

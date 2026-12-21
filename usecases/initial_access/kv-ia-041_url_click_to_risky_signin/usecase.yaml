@@ -1,0 +1,53 @@
+id: KV-IA-041
+guid: 11111111-1111-5111-8111-000000000041
+name: Suspicious Email URL Click Followed by Anomalous Sign-In
+version: 1.0.0
+status: production
+description: Correlates Safe Links URL clicks with risky or unfamiliar Entra ID sign-ins within 30 minutes.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+- Microsoft Entra ID
+tables:
+- SigninLogs
+- UrlClickEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let Clicks = UrlClickEvents
+      | where Timestamp > ago(1h) and ActionType in~ ("ClickAllowed", "ClickBlocked")
+      | extend UserPrincipalName = tolower(AccountUpn)
+      | project ClickTime = Timestamp, UserPrincipalName, ClickedUrl = Url;
+  let RiskyLogins = SigninLogs
+      | where TimeGenerated > ago(1h) and ResultType == "0"
+      | where RiskLevelDuringSignIn in~ ("medium", "high")
+      | extend UserPrincipalName = tolower(UserPrincipalName)
+      | project LoginTime = TimeGenerated, UserPrincipalName, IPAddress, RiskLevelDuringSignIn;
+  Clicks
+  | join kind=inner (RiskyLogins) on UserPrincipalName
+  | where LoginTime between (ClickTime .. (ClickTime + 30m))
+  | project ClickTime, LoginTime, UserPrincipalName, ClickedUrl, IPAddress, RiskLevelDuringSignIn
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude internal phishing simulation domains.
+response:
+  triage_steps:
+  - Inspect ClickedUrl reputation and review sign-in device attributes.
+  containment_steps:
+  - Revoke active tokens and purge the lure message tenant-wide.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-046",
+  "table": "W3CIISLog",
+  "schema": "(Computer:string, TimeGenerated:datetime, cIP:string, csMethod:string, csUriStem:string, csUserName:string)",
+  "positive_rows": [
+    "\"DC01\", datetime(2026-01-01T10:00:00Z), \"203.0.113.10\", \"POST\", \"/powershell\", \"suspicious-csusername\""
+  ],
+  "negative_rows": [
+    "\"APP01\", datetime(2026-01-01T10:05:00Z), \"192.0.2.20\", \"benign-csmethod\", \"benign-csuristem\", \"benign-csusername\""
+  ]
+}

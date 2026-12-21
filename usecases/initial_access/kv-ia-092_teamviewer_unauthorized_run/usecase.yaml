@@ -1,0 +1,39 @@
+id: KV-IA-092
+guid: 11111111-1111-5111-8111-000000000092
+name: Unauthorized TeamViewer Session Initiated on Endpoint
+version: 1.0.0
+status: production
+description: Unauthorized TeamViewer Session Initiated on Endpoint. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("TeamViewer.exe", "TeamViewer_Service.exe", "TeamViewer_Desktop.exe")
+  | where InitiatingProcessFileName !in~ ("TeamViewer.exe", "TeamViewer_Service.exe") or FolderPath has_any ("\\Users\\Public\\", "\\Temp\\", "\\Downloads\\", "\\ProgramData\\")
+  | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching unauthorized teamviewer session initiated on endpoint and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the unauthorized teamviewer session initiated on endpoint activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unauthorized teamviewer session initiated on endpoint.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with unauthorized teamviewer session initiated on endpoint, and block confirmed malicious infrastructure.

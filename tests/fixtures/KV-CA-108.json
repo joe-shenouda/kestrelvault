@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-108",
+  "table": "AzureDevOpsAuditing",
+  "schema": "(ActorUPN:string, Area:string, Details:string, IpAddress:string, OperationName:string, ProjectName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"admin@contoso.com\", \"Library\", \"secret\", \"203.0.113.10\", \"Library\", \"suspicious-projectname\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.admin@contoso.com\", \"Git\", \"routine change approved\", \"192.0.2.20\", \"BenignOperation\", \"benign-projectname\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

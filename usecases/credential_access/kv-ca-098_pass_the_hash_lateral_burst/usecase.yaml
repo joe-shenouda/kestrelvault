@@ -1,0 +1,47 @@
+id: KV-CA-098
+guid: 22222222-2222-5222-8222-000000000098
+name: NTLM Network Logon Burst Across Hosts Using Stolen Hash
+version: 1.0.0
+status: production
+description: NTLM Network Logon Burst Across Hosts Using Stolen Hash. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 4624 and LogonType == 3 and AuthenticationPackageName =~ "NTLM"
+  | where not(TargetUserName endswith "$")
+  | summarize Logons = count(), Hosts = dcount(Computer), HostList = make_set(Computer, 5) by TargetUserName, IpAddress
+  | where Hosts >= 3
+  | project TimeGenerated = now(), TargetUserName, IpAddress, Logons, Hosts, HostList
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: TargetUserName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching ntlm network logon burst across hosts using stolen hash and record every approved exception in change control.
+response:
+  triage_steps:
+  - Validate the ntlm network logon burst across hosts using stolen hash directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

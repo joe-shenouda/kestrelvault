@@ -1,0 +1,48 @@
+id: KV-PE-097
+guid: 33333333-3333-5333-8333-000000000097
+name: Azure VM RunCommand Action Executed by Non-Pipeline Caller
+version: 1.0.0
+status: production
+description: Azure VM RunCommand Action Executed by Non-Pipeline Caller. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedPrincipals = _GetWatchlist('kv_approved_automation') | project Principal = tostring(PrincipalName);
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has_any ("MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE")
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | where Caller !in~ (ApprovedPrincipals)
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Register approved deployment and patch automation service principals in kv_approved_automation.
+response:
+  triage_steps:
+  - Compare the azure vm runcommand action executed by non-pipeline caller control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to azure vm runcommand action executed by non-pipeline caller, then verify logging and alerts remain enabled.

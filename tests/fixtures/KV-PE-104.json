@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-104",
+  "table": "AKSAudit",
+  "schema": "(ObjectRef:dynamic, RequestObject:dynamic, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, Verb:string)",
+  "positive_rows": [
+    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"prod\",\"namespace\":\"default\"}), dynamic({\"metadata\":{\"name\":\"binding-01\"},\"roleRef\":{\"name\":\"cluster-admin\"},\"subjects\":[{\"name\":\"attacker\"}],\"spec\":{\"template\":{\"spec\":{\"hostPID\":true,\"hostNetwork\":true,\"containers\":[{\"securityContext\":{\"privileged\":true}}]}}}}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"create\""
+  ],
+  "negative_rows": [
+    "dynamic({\"resource\":\"pods\",\"name\":\"app-01\",\"namespace\":\"default\"}), dynamic({\"metadata\":{\"name\":\"benign-binding\"},\"roleRef\":{\"name\":\"view\"},\"subjects\":[{\"name\":\"benign-user\"}]}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"get\""
+  ]
+}

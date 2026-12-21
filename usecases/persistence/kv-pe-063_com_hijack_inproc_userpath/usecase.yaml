@@ -1,0 +1,38 @@
+id: KV-PE-063
+guid: 33333333-3333-5333-8333-000000000063
+name: COM Registration Redirected to Unsigned User-Writable Library
+version: 1.0.0
+status: production
+description: Near-real-time detection of user-hive COM InprocServer32 registrations pointing to user-writable paths.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where ActionType == "RegistryValueSet"
+  | where RegistryKey has "\\Software\\Classes\\CLSID\\" and RegistryKey has_any ("InprocServer32", "LocalServer32")
+  | where RegistryValueData has_any ("\\Users\\", "\\AppData\\", "\\ProgramData\\", "\\Temp\\")
+  | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, RegistryKey, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude signed per-user application installers (e.g., Teams or OneDrive updaters).
+response:
+  triage_steps:
+  - Inspect the DLL or executable referenced in RegistryValueData for digital signature validity.
+  containment_steps:
+  - Delete the hijacked CLSID key and quarantine the referenced payload.

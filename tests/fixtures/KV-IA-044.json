@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-044",
+  "table": "EmailEvents",
+  "schema": "(AttachmentCount:int, EmailDirection:string, RecipientEmailAddress:string, SenderFromAddress:string, Subject:string, Timestamp:datetime)",
+  "positive_rows": [
+    "1, \"Inbound\", \"victim@contoso.com\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "99, \"benign-emaildirection\", \"benign.user@contoso.com\", \"newsletter@contoso.com\", \"Weekly status update\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

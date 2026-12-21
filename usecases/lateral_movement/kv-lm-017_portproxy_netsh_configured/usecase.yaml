@@ -1,0 +1,39 @@
+id: KV-LM-017
+guid: 55555555-5555-5555-8555-000000000017
+name: Netsh Portproxy Rule Added for Internal Forwarding
+version: 1.0.0
+status: production
+description: Netsh Portproxy Rule Added for Internal Forwarding. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "netsh.exe"
+  | where ProcessCommandLine has_any ("portproxy", "v4tov4", "v6tov4", "interface portproxy")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching netsh portproxy rule added for internal forwarding and record every approved exception in change control.
+response:
+  triage_steps:
+  - Compare the netsh portproxy rule added for internal forwarding change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workbookDisplayName": {
+      "type": "string",
+      "defaultValue": "KestrelVault SOC Health & Tuning"
+    },
+    "workspaceResourceId": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    }
+  },
+  "variables": {
+    "workbookId": "[guid(parameters('workspaceResourceId'), parameters('workbookDisplayName'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Insights/workbooks",
+      "apiVersion": "2022-04-01",
+      "name": "[variables('workbookId')]",
+      "location": "[parameters('location')]",
+      "kind": "shared",
+      "properties": {
+        "displayName": "[parameters('workbookDisplayName')]",
+        "category": "sentinel",
+        "sourceId": "[parameters('workspaceResourceId')]",
+        "serializedData": "{\"version\":\"Notebook/1.0\",\"items\":[{\"type\":1,\"content\":{\"json\":\"# KestrelVault SOC Health & Tuning\\nTrack alert volume, noisy entities, and connector health across all KV-* detections.\"}},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityAlert\\n| where TimeGenerated > ago(30d) and AlertName startswith \\\"[KV-\\\"\\n| extend RuleId = extract(@\\\"^\\\\[(KV-[A-Z0-9-]+)\\\\]\\\", 1, AlertName)\\n| summarize AlertCount = count(), DistinctEntities = dcount(CompromisedEntity), LastSeen = max(TimeGenerated) by RuleId, AlertName, AlertSeverity\\n| order by AlertCount desc\",\"size\":0,\"title\":\"Alert Volume by KV-* Rule (30d)\",\"queryType\":0}},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityAlert\\n| where TimeGenerated > ago(14d) and AlertName startswith \\\"[KV-\\\"\\n| where isnotempty(CompromisedEntity)\\n| summarize Hits = count(), RulesTriggered = make_set(extract(@\\\"^\\\\[(KV-[A-Z0-9-]+)\\\\]\\\", 1, AlertName), 10) by CompromisedEntity\\n| where Hits >= 5\\n| order by Hits desc\",\"size\":0,\"title\":\"Top Noisy Entities (14d)\",\"queryType\":0}},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"union withsource=TableName\\n  (SigninLogs | where TimeGenerated > ago(24h) | summarize Events=count(), LastEvent=max(TimeGenerated)),\\n  (AuditLogs | where TimeGenerated > ago(24h) | summarize Events=count(), LastEvent=max(TimeGenerated)),\\n  (OfficeActivity | where TimeGenerated > ago(24h) | summarize Events=count(), LastEvent=max(TimeGenerated)),\\n  (AzureActivity | where TimeGenerated > ago(24h) | summarize Events=count(), LastEvent=max(TimeGenerated)),\\n  (DeviceProcessEvents | where Timestamp > ago(24h) | summarize Events=count(), LastEvent=max(Timestamp))\\n| extend HealthStatus = iff(Events > 0 and LastEvent > ago(2h), \\\"Healthy\\\", \\\"Ingestion Gap\\\")\\n| project TableName, Events, LastEvent, HealthStatus\",\"size\":0,\"title\":\"Connector Ingestion Health (24h)\",\"queryType\":0}}]}"
+      }
+    }
+  ]
+}

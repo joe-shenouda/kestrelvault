@@ -1,0 +1,53 @@
+id: KV-CA-025
+guid: 22222222-2222-5222-8222-000000000025
+name: Continued Token Usage After Session Revocation Event
+version: 1.0.0
+status: production
+description: Continued Token Usage After Session Revocation Event. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let Revocations = AuditLogs
+  | where TimeGenerated > ago(2h) and Result =~ "success"
+  | where OperationName has_any ("Revoke user sessions", "Revoke sign-in sessions", "Invalidate all refresh tokens", "User revoked all refresh tokens")
+  | extend UserPrincipalName = tolower(tostring(TargetResources[0].userPrincipalName))
+  | where isnotempty(UserPrincipalName)
+  | project RevokeTime = TimeGenerated, UserPrincipalName;
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | extend UserPrincipalName = tolower(UserPrincipalName)
+  | join kind=inner (Revocations) on UserPrincipalName
+  | where TimeGenerated > RevokeTime
+  | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, SessionId, RevokeTime
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Allow a documented propagation delay of up to five minutes for session revocation before suppressing a source.
+response:
+  triage_steps:
+  - Verify with the account owner whether the continued token usage after session revocation event activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to continued token usage after session revocation event.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with continued token usage after session revocation event, and block confirmed malicious infrastructure.

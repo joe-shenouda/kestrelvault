@@ -1,0 +1,45 @@
+id: KV-PE-117
+guid: 33333333-3333-5333-8333-000000000117
+name: Virtual Network Peering Created to Unrecognized Subscription
+version: 1.0.0
+status: production
+description: Virtual Network Peering Created to Unrecognized Subscription. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue =~ "MICROSOFT.NETWORK/VIRTUALNETWORKS/VIRTUALNETWORKPEERINGS/WRITE"
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: VNet peerings to external subscriptions are prohibited unless approved through network architecture and security review.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the virtual network peering created to unrecognized subscription alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the virtual network peering created to unrecognized subscription event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to virtual network peering created to unrecognized subscription, then rotate credentials used on the host.

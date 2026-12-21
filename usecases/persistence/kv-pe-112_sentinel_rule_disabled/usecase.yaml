@@ -1,0 +1,45 @@
+id: KV-PE-112
+guid: 33333333-3333-5333-8333-000000000112
+name: Microsoft Sentinel Analytics Rule Disabled or Deleted
+version: 1.0.0
+status: production
+description: Detects deletion or unauthorized modification of Sentinel alert rules outside approved CI/CD pipelines.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedCallers = _GetWatchlist('kv_approved_automation') | project Caller = tostring(PrincipalName);
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue =~ "Microsoft.SecurityInsights/alertRules/delete"
+  | where Caller !in~ (ApprovedCallers)
+  | project TimeGenerated, Caller, CallerIpAddress, SubscriptionId, ResourceGroup, Resource
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Register the KestrelVault CD service principal in kv_approved_automation.
+response:
+  triage_steps:
+  - Verify with SOC engineering whether the rule removal was planned.
+  containment_steps:
+  - Re-deploy the Sentinel rule bundle and audit the caller's recent AzureActivity.

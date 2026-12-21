@@ -1,0 +1,47 @@
+id: KV-CA-101
+guid: 22222222-2222-5222-8222-000000000101
+name: Anomalous Bulk Secret Retrieval From Azure Key Vault
+version: 1.0.0
+status: production
+description: Identifies principals retrieving an unusually high volume of distinct secrets from a Key Vault.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure Monitor Diagnostic Logs
+tables:
+- AzureDiagnostics
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedPrincipals = _GetWatchlist('kv_approved_automation') | project Principal = tostring(PrincipalName);
+  AzureDiagnostics
+  | where TimeGenerated > ago(1h) and ResourceProvider == "MICROSOFT.KEYVAULT"
+  | where OperationName == "SecretGet" and ResultType == "Success"
+  | where identity_claim_upn_s !in~ (ApprovedPrincipals)
+  | summarize SecretCount = dcount(id_s), Vaults = make_set(Resource, 5) by CallerIPAddress, identity_claim_upn_s
+  | where SecretCount >= 15
+  | project identity_claim_upn_s, CallerIPAddress, SecretCount, Vaults
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: identity_claim_upn_s
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIPAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Register authorized secret-sync service principals in kv_approved_automation.
+response:
+  triage_steps:
+  - Verify whether the caller belongs to an authorized deployment pipeline.
+  containment_steps:
+  - Revoke Key Vault access policies and rotate accessed secrets.

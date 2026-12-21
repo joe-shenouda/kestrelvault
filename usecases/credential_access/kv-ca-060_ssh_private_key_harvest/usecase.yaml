@@ -1,0 +1,43 @@
+id: KV-CA-060
+guid: 22222222-2222-5222-8222-000000000060
+name: Non-SSH Process Bulk Reading User Private Key Files
+version: 1.0.0
+status: production
+description: Non-SSH Process Bulk Reading User Private Key Files. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where FolderPath has_any ("\\.ssh\\", "/.ssh/")
+  | where FileName in~ ("id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")
+  | where not(FileName endswith ".pub")
+  | where InitiatingProcessFileName !in~ ("ssh.exe", "sshd", "ssh-agent", "git.exe", "code.exe", "scp.exe")
+  | summarize Files = dcount(FileName), FileList = make_set(FileName, 5) by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName
+  | where Files >= 2
+  | project Timestamp = now(), DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName, Files, FileList
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching non-ssh process bulk reading user private key files and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the non-ssh process bulk reading user private key files alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the non-ssh process bulk reading user private key files event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to non-ssh process bulk reading user private key files, then rotate credentials used on the host.

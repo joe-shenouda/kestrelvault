@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-085",
+  "table": "SecurityEvent",
+  "schema": "(EventID:int, ObjectName:string, Properties:string, SubjectUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "4662, \"CN=Global Admin,CN=Users,DC=contoso,DC=com\", \"ms-Mcs-AdmPwd\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "99, \"CN=Benign Group,CN=Users,DC=contoso,DC=com\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

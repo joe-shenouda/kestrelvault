@@ -1,0 +1,49 @@
+id: KV-PE-041
+guid: 33333333-3333-5333-8333-000000000041
+name: External or Unexpected User Added as SharePoint Site Admin
+version: 1.0.0
+status: production
+description: External or Unexpected User Added as SharePoint Site Admin. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h) and OfficeWorkload == "SharePoint"
+  | where Operation has_any ("SiteCollectionAdmin", "SiteCollectionAdminAdded", "SetSiteCollectionAdmin")
+  | where Parameters has_any ("Admin", "Site Admin", "External", "Guest", "#EXT#@")
+  | project TimeGenerated, UserId, ClientIP, Operation, Site_Url, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Site_Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Site collection administration must be granted to named employees through the SharePoint governance process.
+response:
+  triage_steps:
+  - Compare the external or unexpected user added as sharepoint site admin change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

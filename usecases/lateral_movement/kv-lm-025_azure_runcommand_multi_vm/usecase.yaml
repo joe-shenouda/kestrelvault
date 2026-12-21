@@ -1,0 +1,46 @@
+id: KV-LM-025
+guid: 55555555-5555-5555-8555-000000000025
+name: Single Caller Executing VM RunCommand Across Multiple VMs
+version: 1.0.0
+status: production
+description: Single Caller Executing VM RunCommand Across Multiple VMs. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE")
+  | summarize VMs = dcount(Resource), Operations = count(), VmList = make_set(Resource, 5) by Caller, CallerIpAddress
+  | where VMs >= 3
+  | project TimeGenerated = now(), Caller, CallerIpAddress, VMs, Operations, VmList
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Register approved deployment and patch automation callers in kv_approved_automation.
+response:
+  triage_steps:
+  - Compare the single caller executing vm runcommand across multiple vms control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to single caller executing vm runcommand across multiple vms, then verify logging and alerts remain enabled.

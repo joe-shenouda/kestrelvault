@@ -1,0 +1,47 @@
+id: KV-EX-050
+guid: 66666666-6666-5666-8666-000000000050
+name: Sudden Provisioning of High-Core GPU VMs in Unusual Region
+version: 1.0.0
+status: production
+description: Sudden Provisioning of High-Core GPU VMs in Unusual Region. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue =~ "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE"
+  | where tostring(Properties) has_any ("Standard_NC", "Standard_ND", "Standard_NV", "Standard_HB", "Standard_HC", "GPU", "NVIDIA") or Resource has_any ("GPU", "gpu", "NC", "NV")
+  | summarize VMs = count(), ResourceGroups = dcount(ResourceGroup) by Caller, CallerIpAddress
+  | where VMs >= 3
+  | project TimeGenerated = now(), Caller, CallerIpAddress, VMs, ResourceGroups
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved AI and rendering workloads must use a documented landing zone and registered deployment service principal.
+response:
+  triage_steps:
+  - Review the sudden provisioning of high-core gpu vms in unusual region alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate sudden provisioning of high-core gpu vms in unusual region and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with sudden provisioning of high-core gpu vms in unusual region using the least disruptive control and preserve evidence.
+  - Remediate the root cause for sudden provisioning of high-core gpu vms in unusual region, rotate exposed credentials, and document the validation outcome.

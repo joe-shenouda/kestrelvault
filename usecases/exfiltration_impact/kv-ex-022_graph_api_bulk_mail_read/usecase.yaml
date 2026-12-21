@@ -1,0 +1,48 @@
+id: KV-EX-022
+guid: 66666666-6666-5666-8666-000000000022
+name: Enterprise App Reading High Volume of Mailboxes via Graph
+version: 1.0.0
+status: production
+description: Enterprise App Reading High Volume of Mailboxes via Graph. Analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Graph Activity Logs
+tables:
+- MicrosoftGraphActivityLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  MicrosoftGraphActivityLogs
+  | where TimeGenerated > ago(1h)
+  | where RequestMethod =~ "GET"
+  | where RequestUri has_any ("/users/", "/messages", "/mailFolders", "/mail")
+  | where Scopes has_any ("Mail.Read", "Mail.ReadWrite")
+  | summarize Requests = count(), Mailboxes = dcount(UserId), URIs = dcount(RequestUri) by AppId, IPAddress
+  | where Requests >= 500
+  | project TimeGenerated = now(), AppId, IPAddress, Requests, Mailboxes, URIs
+entity_mappings:
+- entity_type: CloudApplication
+  field_mappings:
+  - identifier: AppId
+    column_name: AppId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved backup and compliance applications need application-owner approval and least-privilege Mail.Read scope.
+response:
+  triage_steps:
+  - Compare the enterprise app reading high volume of mailboxes via graph change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

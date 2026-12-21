@@ -1,0 +1,44 @@
+id: KV-PE-002
+guid: 33333333-3333-5333-8333-000000000002
+name: Privileged Directory Role Assigned Outside Approved Process
+version: 1.0.0
+status: production
+description: Alerts when a high-privilege Entra ID directory role is granted directly outside PIM.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let SensitiveRoles = dynamic(["Global Administrator", "Privileged Role Administrator", "Application Administrator", "Cloud Application Administrator", "Exchange Administrator", "Hybrid Identity Administrator"]);
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName in~ ("Add member to role", "Add member to role outside of PIM (permanent)")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), TargetUser = tostring(TargetResources[0].userPrincipalName)
+  | mv-expand Prop = TargetResources[0].modifiedProperties
+  | where tostring(Prop.displayName) == "Role.DisplayName"
+  | extend RoleName = trim('"', tostring(Prop.newValue))
+  | where RoleName in~ (SensitiveRoles)
+  | project TimeGenerated, Actor, TargetUser, RoleName, OperationName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+tuning:
+  watchlists: []
+  exclusion_guidance: Suppress verified break-glass drills documented in change management.
+response:
+  triage_steps:
+  - Confirm ticket approval with Actor and verify recent sign-in risk for both accounts.
+  containment_steps:
+  - Revoke the unauthorized role assignment and invalidate active sessions.

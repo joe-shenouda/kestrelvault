@@ -1,0 +1,44 @@
+id: KV-EX-012
+guid: 66666666-6666-5666-8666-000000000012
+name: Azure SQL Database Exported to External Storage Account
+version: 1.0.0
+status: production
+description: Azure SQL Database Exported to External Storage Account. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.SQL/SERVERS/DATABASES/EXPORT/ACTION", "MICROSOFT.SQL/SERVERS/DATABASES/EXPORTSTATUS/ACTION")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved database exports must target an internal storage account and be registered by the data platform team.
+response:
+  triage_steps:
+  - Review the azure sql database exported to external storage account network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure sql database exported to external storage account.

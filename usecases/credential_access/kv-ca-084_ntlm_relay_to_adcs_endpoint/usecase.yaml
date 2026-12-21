@@ -1,0 +1,49 @@
+id: KV-CA-084
+guid: 22222222-2222-5222-8222-000000000084
+name: Machine Account Authenticating Over NTLM to Certificate Web Endpoint
+version: 1.0.0
+status: production
+description: Machine Account Authenticating Over NTLM to Certificate Web Endpoint. The rule analyzes W3CIISLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows IIS Logs via AMA
+tables:
+- W3CIISLog
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  W3CIISLog
+  | where TimeGenerated > ago(1h)
+  | where csUriStem has_any ("/certsrv/", "/CertSrv/", "/certsrv/mscep", "/CertSrv/mscep_admin")
+  | where csUserName endswith "$"
+  | project TimeGenerated, Computer, cIP, csUserName, csMethod, csUriStem, scStatus
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: csUserName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: cIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching machine account authenticating over ntlm to certificate web endpoint and record every approved exception in change control.
+response:
+  triage_steps:
+  - Validate the machine account authenticating over ntlm to certificate web endpoint directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

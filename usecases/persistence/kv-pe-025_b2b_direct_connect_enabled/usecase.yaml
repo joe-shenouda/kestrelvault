@@ -1,0 +1,46 @@
+id: KV-PE-025
+guid: 33333333-3333-5333-8333-000000000025
+name: External B2B Direct Connect Trust Enabled Without Approval
+version: 1.0.0
+status: production
+description: External B2B Direct Connect Trust Enabled Without Approval. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("cross-tenant", "Cross-tenant", "B2B", "Direct Connect")
+  | where tostring(TargetResources[0].modifiedProperties) has_any ("b2bDirectConnect", "B2B", "DirectConnect", "inboundTrust")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetName = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, TargetName, OperationName, ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: B2B direct connect is disabled by default; approved partner tenants need a signed trust record and review date.
+response:
+  triage_steps:
+  - Review the external b2b direct connect trust enabled without approval alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate external b2b direct connect trust enabled without approval and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with external b2b direct connect trust enabled without approval using the least disruptive control and preserve evidence.
+  - Remediate the root cause for external b2b direct connect trust enabled without approval, rotate exposed credentials, and document the validation outcome.

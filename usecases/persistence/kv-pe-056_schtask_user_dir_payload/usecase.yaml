@@ -1,0 +1,37 @@
+id: KV-PE-056
+guid: 33333333-3333-5333-8333-000000000056
+name: Scheduled Task Created Executing Payload in User Directory
+version: 1.0.0
+status: production
+description: Near-real-time detection of scheduled task creation referencing scripts or user-writable folders.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "schtasks.exe" and ProcessCommandLine has "/create"
+  | where ProcessCommandLine has_any ("\\Users\\", "\\ProgramData\\", "\\Temp\\", "powershell", "wscript", "mshta", "cmd.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified software updater tasks by signed initiating process.
+response:
+  triage_steps:
+  - Inspect the task action target and review parent process lineage.
+  containment_steps:
+  - Delete the malicious scheduled task and isolate the endpoint.

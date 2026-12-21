@@ -1,0 +1,51 @@
+id,domain,slug,name,platform,kind
+KV-LM-001,lateral_movement,psexec_remote_service_exec,PsExec or Remote Service Execution Across Endpoints,m365,NRT
+KV-LM-002,lateral_movement,wmi_remote_process_create,WMI Invoked to Spawn Process on Remote Host,m365,NRT
+KV-LM-003,lateral_movement,winrm_remote_ps_session,PowerShell Remoting Initiated From Non-Admin Workstation,m365,NRT
+KV-LM-004,lateral_movement,smb_admin_share_copy,Executable Written to Remote Administrative SMB Share,m365,NRT
+KV-LM-005,lateral_movement,schtask_remote_host_create,Scheduled Task Created Remotely via Schtasks,m365,NRT
+KV-LM-006,lateral_movement,sc_remote_service_create,Remote Windows Service Created via SC Utility,m365,NRT
+KV-LM-007,lateral_movement,dcom_mmc_remote_exec,DCOM Application Spawning Shell on Remote Endpoint,m365,NRT
+KV-LM-008,lateral_movement,rdp_workstation_to_workstation,Workstation Initiating RDP Connections to Multiple Peers,m365_with_sentinel,Scheduled
+KV-LM-009,lateral_movement,rdp_session_hijack_tscon,Terminal Services Session Hijack via Tscon Utility,m365,NRT
+KV-LM-010,lateral_movement,ssh_internal_host_sweep,Single Internal Host Sweeping SSH Across Subnet,m365_with_sentinel,Scheduled
+KV-LM-011,lateral_movement,net_use_multi_host_mount,Rapid Mounting of Multiple Remote Network Shares,m365,NRT
+KV-LM-012,lateral_movement,impacket_smbexec_pattern,Command Pattern Matching Remote SMB Shell Execution,m365,NRT
+KV-LM-013,lateral_movement,impacket_wmiexec_pattern,WMI Provider Host Spawning Encoded Command Output,m365,NRT
+KV-LM-014,lateral_movement,winrs_remote_command_exec,WinRS Utility Invoked to Execute Remote Command,m365,NRT
+KV-LM-015,lateral_movement,rdp_shadow_session_start,Remote Desktop Shadowing Initiated Without Consent,m365,NRT
+KV-LM-016,lateral_movement,socks_proxy_internal_pivot,Endpoint Running Internal SOCKS Proxy Listener,m365,NRT
+KV-LM-017,lateral_movement,portproxy_netsh_configured,Netsh Portproxy Rule Added for Internal Forwarding,m365,NRT
+KV-LM-018,lateral_movement,ssh_local_port_forward,SSH Client Establishing Local Port Forward to Server,m365,NRT
+KV-LM-019,lateral_movement,evil_winrm_ruby_pattern,WinRM Session Originating From Non-Windows Host,m365_with_sentinel,Scheduled
+KV-LM-020,lateral_movement,kerberos_multi_host_pivot,Single Account Authenticating to Unusual Host Count,m365_with_sentinel,Scheduled
+KV-LM-021,lateral_movement,ntlm_admin_logon_burst,Single Source Triggering NTLM Admin Logons Across Fleet,m365_with_sentinel,Scheduled
+KV-LM-022,lateral_movement,sccm_script_mass_deploy,Unapproved Configuration Manager Script Pushed Broadly,m365_with_sentinel,Scheduled
+KV-LM-023,lateral_movement,gpo_immediate_task_push,Group Policy Modified to Push Immediate Scheduled Task,m365_with_sentinel,Scheduled
+KV-LM-024,lateral_movement,intune_script_mass_push,Unauthorized Intune PowerShell Script Deployed Broadly,sentinel,Scheduled
+KV-LM-025,lateral_movement,azure_runcommand_multi_vm,Single Caller Executing VM RunCommand Across Multiple VMs,sentinel,Scheduled
+KV-LM-026,lateral_movement,azure_serial_console_access,Azure VM Serial Console Accessed by Unusual Principal,sentinel,Scheduled
+KV-LM-027,lateral_movement,bastion_multi_host_pivot,Single User Pivoting Across Multiple VMs via Bastion,sentinel,Scheduled
+KV-LM-028,lateral_movement,aks_pod_exec_interactive,Interactive Shell Exec Invoked Across Multiple AKS Pods,sentinel,Scheduled
+KV-LM-029,lateral_movement,aks_privileged_pod_deploy,Privileged Host-Namespace Pod Deployed in AKS Cluster,sentinel,Scheduled
+KV-LM-030,lateral_movement,cloud_sub_pivot_new_role,Caller Accessing New Azure Subscription Immediately Post-Grant,sentinel,Scheduled
+KV-LM-031,lateral_movement,hybrid_cloud_to_onprem_pivot,Cloud Admin Account Triggering On-Premises Arc Command,sentinel,Scheduled
+KV-LM-032,lateral_movement,sql_xp_cmdshell_enabled,SQL Server xp_cmdshell Enabled for Remote Execution,m365_with_sentinel,Scheduled
+KV-LM-033,lateral_movement,sql_linked_server_pivot,Anomalous Cross-Server Query via SQL Linked Server,m365_with_sentinel,Scheduled
+KV-LM-034,lateral_movement,vnc_internal_lateral_conn,Unapproved VNC Connection Between Internal Endpoints,m365,NRT
+KV-LM-035,lateral_movement,rmm_internal_fleet_pivot,RMM Tool Launching Shells Across Multiple Internal Hosts,m365_with_sentinel,Scheduled
+KV-LM-036,lateral_movement,smb_named_pipe_lateral,Suspicious Remote Named Pipe Execution Pattern,m365,NRT
+KV-LM-037,lateral_movement,ldap_server_enum_before_smb,Directory Host Enumeration Followed by SMB Admin Mount,m365_with_sentinel,Scheduled
+KV-LM-038,lateral_movement,rdp_restricted_admin_abuse,RDP Logon Using Restricted Admin Mode From Workstation,m365_with_sentinel,Scheduled
+KV-LM-039,lateral_movement,ssh_key_reuse_multi_server,Single SSH Key Authenticating Across Unrelated Linux VMs,m365_with_sentinel,Scheduled
+KV-LM-040,lateral_movement,ansible_unapproved_playbook,Unauthorized Ansible Execution Targeting Production Fleet,m365,NRT
+KV-LM-041,lateral_movement,psremoting_encoded_target,PowerShell Invoke-Command Targeting Remote Subnet,m365,NRT
+KV-LM-042,lateral_movement,mmc_snapin_remote_launch,MMC Launching Remote Management Session From Temp,m365,NRT
+KV-LM-043,lateral_movement,robocopy_admin_share_stage,Robocopy Staging Binaries to Remote C$ or ADMIN$ Share,m365,NRT
+KV-LM-044,lateral_movement,cert_auth_new_server_pivot,Certificate Authentication Used on First-Time Server,m365_with_sentinel,Scheduled
+KV-LM-045,lateral_movement,devops_agent_lateral_job,Build Agent Executing Commands Against Internal Network,m365_with_sentinel,Scheduled
+KV-LM-046,lateral_movement,exchange_server_lateral_ps,Remote PowerShell Session Opened to Exchange Server,m365_with_sentinel,Scheduled
+KV-LM-047,lateral_movement,dc_non_admin_smb_access,Non-Admin Workstation Accessing Domain Controller Admin Share,m365_with_sentinel,Scheduled
+KV-LM-048,lateral_movement,backup_server_anomalous_rdp,Unusual Interactive Logon to Enterprise Backup Server,m365_with_sentinel,Scheduled
+KV-LM-049,lateral_movement,hypervisor_mgmt_access_anom,Workstation Accessing Hypervisor Management Interface,m365_with_sentinel,Scheduled
+KV-LM-050,lateral_movement,jumpbox_bypass_direct_rdp,Direct Server RDP Connection Bypassing Approved Jumpbox,m365_with_sentinel,Scheduled

@@ -1,0 +1,43 @@
+id: KV-CA-095
+guid: 22222222-2222-5222-8222-000000000095
+name: Resource-Based Constrained Delegation Added to Server Object
+version: 1.0.0
+status: production
+description: Detects modifications to the AllowedToActOnBehalfOfOtherIdentity attribute on directory computer objects.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+- Persistence
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- IdentityDirectoryEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  IdentityDirectoryEvents
+  | where Timestamp > ago(1h) and ActionType == "Account Constrained Delegation changed"
+  | where tostring(AdditionalFields) has "msDS-AllowedToActOnBehalfOfOtherIdentity"
+  | project Timestamp, AccountName, TargetAccountDisplayName, DeviceName, AdditionalFields
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude sanctioned server provisioning workflows by initiating service account.
+response:
+  triage_steps:
+  - Review the delegated principal added in AdditionalFields.
+  containment_steps:
+  - Revert the delegation attribute and audit recent S4U2Proxy logons to TargetAccountDisplayName.

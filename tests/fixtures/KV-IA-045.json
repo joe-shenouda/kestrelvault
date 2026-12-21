@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-045",
+  "table": "EmailAttachmentInfo",
+  "schema": "(FileName:string, FileType:string, NetworkMessageId:string, RecipientEmailAddress:string, SHA256:string, SenderFromAddress:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\".html\", \"suspicious-filetype\", \"suspicious-networkmessageid\", \"victim@contoso.com\", \"suspicious-sha256\", \"attacker@external.example\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"notepad.exe\", \"benign-filetype\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"benign-sha256\", \"newsletter@contoso.com\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

@@ -1,0 +1,46 @@
+id: KV-EX-023
+guid: 66666666-6666-5666-8666-000000000023
+name: Anomalous Bulk Export of Sensitive Power BI Reports
+version: 1.0.0
+status: production
+description: Anomalous Bulk Export of Sensitive Power BI Reports. Analyzes PowerBIActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- PowerBIActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  PowerBIActivity
+  | where TimeGenerated > ago(1h)
+  | where Activity has_any ("ExportReport", "ExportData", "Export", "Download") or EventOriginalType has_any ("ExportReport", "ExportData")
+  | summarize Exports = count(), Reports = dcount(ReportName), Datasets = dcount(DatasetName) by ActorName, SrcIpAddr
+  | where Exports >= 20
+  | project TimeGenerated = now(), ActorName, SrcIpAddr, Exports, Reports, Datasets
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: ActorName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SrcIpAddr
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved reporting service accounts and scheduled subscriptions need a named user and IP exception.
+response:
+  triage_steps:
+  - Review the anomalous bulk export of sensitive power bi reports network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for anomalous bulk export of sensitive power bi reports.

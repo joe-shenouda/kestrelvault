@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-021",
+  "table": "DeviceLogonEvents",
+  "schema": "(AccountName:string, ActionType:string, DeviceName:string, IsLocalAdmin:boolean, Protocol:string, RemoteIP:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"attacker\", \"LogonSuccess\", \"wkst-01\", true, \"NTLM\", \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", false, \"Kerberos\", \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

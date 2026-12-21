@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-PE-030",
+  "table": "SecurityEvent",
+  "schema": "(Activity:string, Computer:string, EventID:int, MemberName:string, MemberSid:string, SubjectUserName:string, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-activity\", \"DC01\", 4728, \"attacker\", \"suspicious-membersid\", \"suspicious-subjectusername\", \"Domain Admins\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-activity\", \"APP01\", 99, \"benign.user\", \"benign-membersid\", \"benign-subjectusername\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

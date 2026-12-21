@@ -1,0 +1,39 @@
+id: KV-DE-009
+guid: 44444444-4444-5444-8444-000000000009
+name: Certutil Invoked to Download or Decode Payload
+version: 1.0.0
+status: production
+description: Certutil Invoked to Download or Decode Payload. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "certutil.exe"
+  | where ProcessCommandLine has_any ("-urlcache", "-split", "-decode", "-decodehex", "-verifyctl", "http://", "https://")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching certutil invoked to download or decode payload and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the certutil invoked to download or decode payload alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate certutil invoked to download or decode payload and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with certutil invoked to download or decode payload using the least disruptive control and preserve evidence.
+  - Remediate the root cause for certutil invoked to download or decode payload, rotate exposed credentials, and document the validation outcome.

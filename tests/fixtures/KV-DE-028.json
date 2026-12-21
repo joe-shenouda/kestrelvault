@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-DE-028",
+  "table": "CloudAppEvents",
+  "schema": "(AccountObjectId:string, ActionType:string, Application:string, IPAddress:string, ObjectId:string, ObjectType:string, Timestamp:datetime)",
+  "positive_rows": [
+    "\"suspicious-accountobjectid\", \"DeleteIndicator\", \"suspicious-application\", \"203.0.113.10\", \"obj-001\", \"User\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-accountobjectid\", \"LogonSuccess\", \"benign-application\", \"192.0.2.20\", \"obj-900\", \"Group\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

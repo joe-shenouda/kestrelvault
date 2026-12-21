@@ -1,0 +1,46 @@
+id: KV-PE-106
+guid: 33333333-3333-5333-8333-000000000106
+name: Kubernetes Admission Webhook Registered Pointing Externally
+version: 1.0.0
+status: production
+description: Kubernetes Admission Webhook Registered Pointing Externally. The rule analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Kubernetes Service
+tables:
+- AKSAudit
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AKSAudit
+  | where TimeGenerated > ago(1h)
+  | where Verb in~ ("create", "update", "patch") and RequestUri has "mutatingwebhookconfigurations"
+  | where tostring(RequestObject) has_any ("url", "https://", "http://", "clientConfig", "service")
+  | extend Username = tostring(User.username), PrimarySourceIP = tostring(SourceIps[0])
+  | project TimeGenerated, Username, PrimarySourceIP, Verb, RequestUri, RequestObject = tostring(RequestObject), StatusCode = tostring(ResponseStatus.code)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Username
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimarySourceIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Admission webhooks must be signed by the platform team and point to approved in-cluster services rather than external URLs.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the kubernetes admission webhook registered pointing externally alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the kubernetes admission webhook registered pointing externally event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to kubernetes admission webhook registered pointing externally, then rotate credentials used on the host.

@@ -1,0 +1,46 @@
+id: KV-PE-108
+guid: 33333333-3333-5333-8333-000000000108
+name: Storage Account Access Policy Created With Long-Lived SAS
+version: 1.0.0
+status: production
+description: Storage Account Access Policy Created With Long-Lived SAS. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has_any ("MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE", "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION")
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | where tostring(Properties) has_any ("accessPolicies", "signedIdentifier", "sas", "StoredAccessPolicy")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Stored access policies must be limited to least privilege and short lifetimes, and managed through approved deployment automation.
+response:
+  triage_steps:
+  - Compare the storage account access policy created with long-lived sas control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to storage account access policy created with long-lived sas, then verify logging and alerts remain enabled.

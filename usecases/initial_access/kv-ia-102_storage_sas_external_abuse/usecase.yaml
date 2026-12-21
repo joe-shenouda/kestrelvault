@@ -1,0 +1,45 @@
+id: KV-IA-102
+guid: 11111111-1111-5111-8111-000000000102
+name: Shared Access Signature Token Used From Untrusted External IP
+version: 1.0.0
+status: production
+description: Shared Access Signature Token Used From Untrusted External IP. The rule analyzes StorageBlobLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Azure Storage
+tables:
+- StorageBlobLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  StorageBlobLogs
+  | where TimeGenerated > ago(1h)
+  | where AuthenticationType =~ "SAS"
+  | where isnotempty(CallerIpAddress) and CallerIpAddress !in (TrustedIPs)
+  | summarize Requests = count(), Accounts = dcount(AccountName), AccountList = make_set(AccountName, 5), Operations = dcount(OperationName) by CallerIpAddress
+  | where Requests >= 10
+  | project TimeGenerated = now(), CallerIpAddress, Requests, Accounts, AccountList, Operations
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Add approved partner and automation egress addresses to kv_trusted_ips and shorten SAS lifetimes at issuance.
+response:
+  triage_steps:
+  - Verify with the account owner whether the shared access signature token used from untrusted external ip activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to shared access signature token used from untrusted external ip.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with shared access signature token used from untrusted external ip, and block confirmed malicious infrastructure.

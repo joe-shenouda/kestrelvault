@@ -1,0 +1,40 @@
+id: KV-CA-072
+guid: 22222222-2222-5222-8222-000000000072
+name: Unauthorized Process Accessing Kubernetes Client Credentials
+version: 1.0.0
+status: production
+description: Unauthorized Process Accessing Kubernetes Client Credentials. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where FolderPath has_any ("\\.kube\\", "/.kube/")
+  | where FileName in~ ("config", "kubeconfig")
+  | where InitiatingProcessFileName !in~ ("kubectl.exe", "kubectl", "helm.exe", "helm", "oc.exe", "code.exe", "docker.exe", "k9s.exe")
+  | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: InitiatingProcessAccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching unauthorized process accessing kubernetes client credentials and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the unauthorized process accessing kubernetes client credentials alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the unauthorized process accessing kubernetes client credentials event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to unauthorized process accessing kubernetes client credentials, then rotate credentials used on the host.

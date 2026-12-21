@@ -1,0 +1,39 @@
+id: KV-DE-005
+guid: 44444444-4444-5444-8444-000000000005
+name: PowerShell AMSI Bypass Pattern Observed in Command Line
+version: 1.0.0
+status: production
+description: PowerShell AMSI Bypass Pattern Observed in Command Line. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe")
+  | where ProcessCommandLine has_any ("amsiInitFailed", "AmsiScanBuffer", "AmsiUtils", "amsi.dll", "amsiContext", "AmsiProvider", "amsiSession")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Allow only approved security-testing scripts on dedicated lab hosts with signed parent processes.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the powershell amsi bypass pattern observed in command line alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the powershell amsi bypass pattern observed in command line event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to powershell amsi bypass pattern observed in command line, then rotate credentials used on the host.

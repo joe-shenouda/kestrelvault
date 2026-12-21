@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-080",
+  "table": "SecurityEvent",
+  "schema": "(Attributes:string, Computer:string, EventID:int, IpAddress:string, Requester:string, TargetUserName:string, TemplateInternalName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"SAN=administrator subjectAltName,dNSName=dc01\", \"DC01\", 4886, \"203.0.113.10\", \"attacker@contoso.com\", \"attacker\", \"DomainController\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"dNSName=app.contoso.com\", \"APP01\", 99, \"192.0.2.20\", \"benign.admin@contoso.com\", \"benign.user\", \"User\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

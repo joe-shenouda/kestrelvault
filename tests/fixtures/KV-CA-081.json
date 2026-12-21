@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-081",
+  "table": "SecurityEvent",
+  "schema": "(Computer:string, EventID:int, ObjectName:string, ObjectType:string, OperationType:string, Properties:string, SubjectUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"DC01\", 5136, \"Certificate Templates\", \"pKICertificateTemplate\", \"suspicious-operationtype\", \"ENROLLEE_SUPPLIES_SUBJECT\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"APP01\", 99, \"CN=Benign Group,CN=Users,DC=contoso,DC=com\", \"Group\", \"benign-operationtype\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

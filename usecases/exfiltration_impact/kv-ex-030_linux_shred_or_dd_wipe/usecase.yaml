@@ -1,0 +1,40 @@
+id: KV-EX-030
+guid: 66666666-6666-5666-8666-000000000030
+name: Linux Shred or DD Invoked on Critical System Volumes
+version: 1.0.0
+status: production
+description: Linux Shred or DD Invoked on Critical System Volumes. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("shred", "shred.exe", "dd", "wipe", "srm")
+  | where ProcessCommandLine has_any ("/dev/sd", "/dev/nvme", "/dev/vd", "/boot", "/etc", "/var/lib", "/home", "/mnt", "/data")
+  | where ProcessCommandLine has_any ("shred", "dd if=", "wipe", "of=/dev/")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved disk retirement and lab resets must run from dedicated build systems without production data mounts.
+response:
+  triage_steps:
+  - Review the linux shred or dd invoked on critical system volumes alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate linux shred or dd invoked on critical system volumes and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with linux shred or dd invoked on critical system volumes using the least disruptive control and preserve evidence.
+  - Remediate the root cause for linux shred or dd invoked on critical system volumes, rotate exposed credentials, and document the validation outcome.

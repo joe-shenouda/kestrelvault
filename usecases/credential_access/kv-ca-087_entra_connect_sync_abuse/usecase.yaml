@@ -1,0 +1,44 @@
+id: KV-CA-087
+guid: 22222222-2222-5222-8222-000000000087
+name: Hybrid Identity Sync Account Used Outside Designated Server
+version: 1.0.0
+status: production
+description: Hybrid Identity Sync Account Used Outside Designated Server. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where UserPrincipalName matches regex @"(?i)^(sync_|msol_|adconnect)"
+  | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, Location, ResultType, AutonomousSystemNumber
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Pin the Entra Connect sync account to designated servers and exclude only those source IPs after validation.
+response:
+  triage_steps:
+  - Verify with the account owner whether the hybrid identity sync account used outside designated server activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to hybrid identity sync account used outside designated server.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with hybrid identity sync account used outside designated server, and block confirmed malicious infrastructure.

@@ -1,0 +1,48 @@
+id: KV-CA-011
+guid: 22222222-2222-5222-8222-000000000011
+name: Session Continuity From Compliant to Non-Compliant Host
+version: 1.0.0
+status: production
+description: Session Continuity From Compliant to Non-Compliant Host. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | extend ComplianceState = tostring(DeviceDetail.isCompliant)
+  | where isnotempty(SessionId)
+  | summarize States = dcount(ComplianceState), StateList = make_set(ComplianceState, 3), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by UserPrincipalName, SessionId
+  | where States >= 2 and IPs >= 2
+  | extend PrimaryIP = tostring(IPList[0])
+  | project UserPrincipalName, SessionId, States, StateList, IPs, PrimaryIP
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching session continuity from compliant to non-compliant host and record every approved exception in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the session continuity from compliant to non-compliant host activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to session continuity from compliant to non-compliant host.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with session continuity from compliant to non-compliant host, and block confirmed malicious infrastructure.

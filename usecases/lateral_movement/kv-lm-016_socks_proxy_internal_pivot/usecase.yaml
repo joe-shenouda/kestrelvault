@@ -1,0 +1,40 @@
+id: KV-LM-016
+guid: 55555555-5555-5555-8555-000000000016
+name: Endpoint Running Internal SOCKS Proxy Listener
+version: 1.0.0
+status: production
+description: Endpoint Running Internal SOCKS Proxy Listener. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("chisel.exe", "socat.exe", "plink.exe", "ssh.exe", "python.exe", "python3", "gost.exe", "3proxy.exe")
+  | where ProcessCommandLine has_any ("socks", "-D ", "socks5", "proxy", "-L ", "tunnel")
+  | where ProcessCommandLine has_any ("listener", "-l ", "bind", "0.0.0.0", "127.0.0.1")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Developer tunnels and approved proxy clients require a signed binary and named user exception.
+response:
+  triage_steps:
+  - Review the endpoint running internal socks proxy listener network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for endpoint running internal socks proxy listener.

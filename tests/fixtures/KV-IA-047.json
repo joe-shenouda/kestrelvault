@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-047",
+  "table": "MessageEvents",
+  "schema": "(IsExternalThread:boolean, IsOwnedThread:boolean, RecipientDetails:dynamic, SenderEmailAddress:string, ThreadId:string, Timestamp:datetime)",
+  "positive_rows": [
+    "true, false, dynamic({\"test\":true}), \"suspicious-senderemailaddress\", \"suspicious-threadid\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "false, false, dynamic({\"benign\":\"test\"}), \"benign-senderemailaddress\", \"benign-threadid\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

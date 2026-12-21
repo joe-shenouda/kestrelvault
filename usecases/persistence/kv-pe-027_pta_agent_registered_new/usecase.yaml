@@ -1,0 +1,46 @@
+id: KV-PE-027
+guid: 33333333-3333-5333-8333-000000000027
+name: New Pass-Through Authentication Agent Registered in Tenant
+version: 1.0.0
+status: production
+description: New Pass-Through Authentication Agent Registered in Tenant. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Pass-through authentication", "PTA", "Add agent", "Register agent", "Update agent", "Authentication Agent")
+      or tostring(TargetResources) has_any ("Pass-through", "PassThrough", "PTA", "Authentication Agent", "OnPremises")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetName = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, TargetName, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Only the Entra Connect administrator may register PTA agents, and every agent host must be inventoried.
+response:
+  triage_steps:
+  - Review the new pass-through authentication agent registered in tenant alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate new pass-through authentication agent registered in tenant and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with new pass-through authentication agent registered in tenant using the least disruptive control and preserve evidence.
+  - Remediate the root cause for new pass-through authentication agent registered in tenant, rotate exposed credentials, and document the validation outcome.

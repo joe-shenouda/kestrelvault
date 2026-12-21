@@ -1,0 +1,40 @@
+id: KV-DE-006
+guid: 44444444-4444-5444-8444-000000000006
+name: Potential ETW Telemetry Tampering by Non-System Binary
+version: 1.0.0
+status: production
+description: Potential ETW Telemetry Tampering by Non-System Binary. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "rundll32.exe", "python.exe", "python3")
+  | where ProcessCommandLine has_any ("EtwEventWrite", "EtwpCreateEtwThread", "EventWrite", "ntdll.dll", "ETW")
+  | where ProcessCommandLine has_any ("VirtualProtect", "WriteProcessMemory", "Marshal", "patch", "ret", "NtProtectVirtualMemory")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: EDR and approved profiling agents must be allow-listed by signed binary and parent process.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the potential etw telemetry tampering by non-system binary alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the potential etw telemetry tampering by non-system binary event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to potential etw telemetry tampering by non-system binary, then rotate credentials used on the host.

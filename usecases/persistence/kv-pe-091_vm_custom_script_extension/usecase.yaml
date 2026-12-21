@@ -1,0 +1,45 @@
+id: KV-PE-091
+guid: 33333333-3333-5333-8333-000000000091
+name: Azure VM Custom Script Extension Deployed Outside Pipeline
+version: 1.0.0
+status: production
+description: Flags Azure VM extension installations initiated by callers absent from approved automation watchlists.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedCallers = _GetWatchlist('kv_approved_automation') | project Caller = tostring(PrincipalName);
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue =~ "Microsoft.Compute/virtualMachines/extensions/write"
+  | where Caller !in~ (ApprovedCallers)
+  | project TimeGenerated, Caller, CallerIpAddress, SubscriptionId, ResourceGroup, Resource
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Register CI/CD deployment service principals in kv_approved_automation.
+response:
+  triage_steps:
+  - Inspect extension properties and script payload deployed to the target VM.
+  containment_steps:
+  - Remove the unauthorized VM extension and isolate the workload.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-098",
+  "table": "SecurityEvent",
+  "schema": "(AuthenticationPackageName:string, Computer:string, EventID:int, IpAddress:string, LogonType:int, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"NTLM\", \"DC01\", 4624, \"203.0.113.10\", 3, \"$\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-authenticationpackagename\", \"APP01\", 99, \"192.0.2.20\", 99, \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

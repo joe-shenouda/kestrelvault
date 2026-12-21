@@ -1,0 +1,44 @@
+id: KV-IA-044
+guid: 11111111-1111-5111-8111-000000000044
+name: Multi-Recipient Inbound Campaign With Embedded Image Lures
+version: 1.0.0
+status: production
+description: Multi-Recipient Inbound Campaign With Embedded Image Lures. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  EmailEvents
+  | where Timestamp > ago(1h)
+  | where EmailDirection =~ "Inbound"
+  | where AttachmentCount > 0
+  | where isnotempty(SenderFromAddress)
+  | summarize Recipients = dcount(RecipientEmailAddress), Attachments = max(AttachmentCount), SampleSubject = any(Subject), SampleUser = any(RecipientEmailAddress) by SenderFromAddress
+  | where Recipients >= 10
+  | project TimeGenerated = now(), SenderFromAddress, SampleUser, SampleSubject, Recipients, Attachments
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude approved bulk-sender domains and internal marketing platforms after confirming sender ownership.
+response:
+  triage_steps:
+  - Review the multi-recipient inbound campaign with embedded image lures alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate multi-recipient inbound campaign with embedded image lures and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with multi-recipient inbound campaign with embedded image lures using the least disruptive control and preserve evidence.
+  - Remediate the root cause for multi-recipient inbound campaign with embedded image lures, rotate exposed credentials, and document the validation outcome.

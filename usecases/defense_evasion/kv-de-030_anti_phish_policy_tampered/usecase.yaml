@@ -1,0 +1,45 @@
+id: KV-DE-030
+guid: 44444444-4444-5444-8444-000000000030
+name: Exchange Anti-Phishing Policy Weakened or Bypassed
+version: 1.0.0
+status: production
+description: Exchange Anti-Phishing Policy Weakened or Bypassed. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where Operation has_any ("Set-AntiPhishPolicy", "New-AntiPhishPolicy", "Set-AntiPhishRule", "Set-HostedContentFilterPolicy", "Set-MalwareFilterPolicy")
+  | where Parameters has_any ("false", "$false", "Disabled", "Bypass", "PhishThresholdLevel", "Off", "\"0\"")
+  | project TimeGenerated, UserId, ClientIP, Operation, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Anti-phishing policy changes require messaging-security approval and must not disable impersonation or mailbox intelligence protections.
+response:
+  triage_steps:
+  - Review the delivered message or click tied to exchange anti-phishing policy weakened or bypassed for sender authentication, URL chain, and recipient scope.
+  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  containment_steps:
+  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
+  - Revoke sessions and reset credentials for any user who interacted with the exchange anti-phishing policy weakened or bypassed lure.

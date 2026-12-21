@@ -1,0 +1,41 @@
+id: KV-PE-051
+guid: 33333333-3333-5333-8333-000000000051
+name: Unapproved AI Agent Published With Broad Data Connectors
+version: 1.0.0
+status: production
+description: Unapproved AI Agent Published With Broad Data Connectors. The rule analyzes PowerPlatformAdminActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Power Platform
+tables:
+- PowerPlatformAdminActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  PowerPlatformAdminActivity
+  | where TimeGenerated > ago(1h)
+  | where EventOriginalType has_any ("Bot", "Copilot", "Agent", "Publish", "CreateBot", "PublishBot")
+  | where tostring(PropertyCollection) has_any ("DirectLine", "WebChat", "Teams", "SharePoint", "Dataverse", "OAuth")
+  | project TimeGenerated, ActorName, EnvironmentId, EventOriginalType, EventResult, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: ActorName
+tuning:
+  watchlists: []
+  exclusion_guidance: Copilot Studio agents require data-loss-prevention review and an approved connector allow-list before publication.
+response:
+  triage_steps:
+  - Review the unapproved ai agent published with broad data connectors alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate unapproved ai agent published with broad data connectors and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with unapproved ai agent published with broad data connectors using the least disruptive control and preserve evidence.
+  - Remediate the root cause for unapproved ai agent published with broad data connectors, rotate exposed credentials, and document the validation outcome.

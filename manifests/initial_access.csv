@@ -1,0 +1,121 @@
+id,domain,slug,name,platform,kind
+KV-IA-001,initial_access,device_code_untrusted_asn,Device Code Authentication From Untrusted Network,sentinel,Scheduled
+KV-IA-002,initial_access,impossible_travel_interactive,Impossible Travel Between Successful Interactive Sign-Ins,sentinel,Scheduled
+KV-IA-003,initial_access,residential_proxy_ingress,Sign-In From Known Residential Proxy or Anonymizer ASN,sentinel,Scheduled
+KV-IA-004,initial_access,legacy_auth_success,Successful Legacy Authentication Protocol Sign-In,sentinel,Scheduled
+KV-IA-005,initial_access,first_time_country_admin,Privileged Account Sign-In From First-Time Country,sentinel,Scheduled
+KV-IA-006,initial_access,tor_exit_signin,Entra ID Authentication via Tor Exit Infrastructure,sentinel,Scheduled
+KV-IA-007,initial_access,unmanaged_device_admin_login,Tier-0 Account Sign-In From Unmanaged Endpoint,sentinel,Scheduled
+KV-IA-008,initial_access,dormant_account_reactivation,Dormant User Account Sudden Interactive Sign-In,sentinel,Scheduled
+KV-IA-009,initial_access,headless_browser_useragent,Automated Headless Browser User-Agent Authentication,sentinel,Scheduled
+KV-IA-010,initial_access,python_requests_signin,Scripted HTTP Client Library Sign-In by Human Account,sentinel,Scheduled
+KV-IA-011,initial_access,ca_policy_not_applied_admin,Admin Sign-In Completing Without Conditional Access Policy,sentinel,Scheduled
+KV-IA-012,initial_access,single_factor_cloud_portal,Single-Factor Sign-In to Azure Management Portal,sentinel,Scheduled
+KV-IA-013,initial_access,off_hours_executive_login,Executive Account Sign-In From Rare ISP Outside Baseline,sentinel,Scheduled
+KV-IA-014,initial_access,cloud_hosting_vps_signin,Interactive User Sign-In Originating From Bulletproof VPS,sentinel,Scheduled
+KV-IA-015,initial_access,failure_burst_then_success,Multiple Failed Sign-Ins Followed by Success From New IP,sentinel,Scheduled
+KV-IA-016,initial_access,os_spoof_mismatch_signin,Device OS Mismatch Against User-Agent String at Login,sentinel,Scheduled
+KV-IA-017,initial_access,high_risk_signin_not_blocked,Entra ID High-Risk Sign-In Allowed Without Remediation,sentinel,Scheduled
+KV-IA-018,initial_access,service_account_interactive,Non-Interactive Service Account Performing Interactive Login,sentinel,Scheduled
+KV-IA-019,initial_access,breakglass_account_used,Emergency Break-Glass Account Sign-In Activity,sentinel,Scheduled
+KV-IA-020,initial_access,concurrent_multi_geo_login,Simultaneous Sign-Ins From Three or More Geographies,sentinel,Scheduled
+KV-IA-021,initial_access,unverified_oauth_mail_consent,Unverified OAuth App Granted Mailbox Permissions,sentinel,Scheduled
+KV-IA-022,initial_access,unverified_oauth_files_consent,Unverified OAuth App Granted SharePoint or OneDrive Access,sentinel,Scheduled
+KV-IA-023,initial_access,offline_access_suspicious_app,Multi-Tenant App Requesting Offline Access and Directory Read,sentinel,Scheduled
+KV-IA-024,initial_access,device_code_burst_tenant,Tenant-Wide Spike in Device Code Authentication Attempts,sentinel,Scheduled
+KV-IA-025,initial_access,ropc_grant_flow_used,Resource Owner Password Credentials Flow Authentication,sentinel,Scheduled
+KV-IA-026,initial_access,external_guest_high_access,Newly Redeemed B2B Guest Accessing Sensitive Apps Immediately,sentinel,Scheduled
+KV-IA-027,initial_access,guest_from_free_mail_domain,B2B Guest Invitation Redeemed From Consumer Mail Provider,sentinel,Scheduled
+KV-IA-028,initial_access,cross_tenant_app_first_seen,First-Time External Enterprise App Sign-In Across Multiple Users,sentinel,Scheduled
+KV-IA-029,initial_access,graph_explorer_unusual_user,Microsoft Graph Explorer Sign-In by Non-IT User,sentinel,Scheduled
+KV-IA-030,initial_access,azure_cli_first_time_user,First-Time Azure CLI or PowerShell Authentication by Standard User,sentinel,Scheduled
+KV-IA-031,initial_access,foci_client_switch_anomaly,Cross-App Token Pivot Across First-Party Client Family,sentinel,Scheduled
+KV-IA-032,initial_access,sp_signin_untrusted_ip,Service Principal Sign-In From Untrusted External IP,sentinel,Scheduled
+KV-IA-033,initial_access,sp_signin_rare_resource,Service Principal Authenticating to Unusual Target Resource,sentinel,Scheduled
+KV-IA-034,initial_access,managed_identity_external_ip,Managed Identity Sign-In Originating Outside Azure Ranges,sentinel,Scheduled
+KV-IA-035,initial_access,sso_saml_unusual_issuer,Federated Sign-In With Anomalous Token Issuer Metadata,sentinel,Scheduled
+KV-IA-036,initial_access,bulk_consent_single_app,Multiple Users Consenting to Identical New App Within 1 Hour,sentinel,Scheduled
+KV-IA-037,initial_access,admin_consent_request_spike,Sudden Surge in Admin Consent Requests for Unknown App,sentinel,Scheduled
+KV-IA-038,initial_access,workload_identity_risky_login,Workload Identity Flagged for Risky Sign-In Behavior,sentinel,Scheduled
+KV-IA-039,initial_access,external_tenant_user_enum,External IP Probing Multiple Invalid Tenant Accounts,sentinel,Scheduled
+KV-IA-040,initial_access,unfamiliar_signin_then_app_add,Unfamiliar Sign-In Immediately Preceding App Registration,sentinel,Scheduled
+KV-IA-041,initial_access,url_click_to_risky_signin,Suspicious Email URL Click Followed by Anomalous Sign-In,m365_with_sentinel,Scheduled
+KV-IA-042,initial_access,url_click_blocked_override,User Clicked Through Safe Links Warning Page,m365_with_sentinel,Scheduled
+KV-IA-043,initial_access,post_delivery_zap_click,URL Clicked Before Post-Delivery Phishing Removal,m365_with_sentinel,Scheduled
+KV-IA-044,initial_access,qr_image_attachment_campaign,Multi-Recipient Inbound Campaign With Embedded Image Lures,m365_with_sentinel,Scheduled
+KV-IA-045,initial_access,html_smuggling_attachment,Inbound HTML or SVG Attachment Delivered From First-Time Sender,m365_with_sentinel,Scheduled
+KV-IA-046,initial_access,teams_external_tenant_lure,External Teams Message Containing High-Risk URL or File Share,m365_with_sentinel,Scheduled
+KV-IA-047,initial_access,teams_mass_external_chat,External Federated Account Messaging Multiple Internal Users,m365_with_sentinel,Scheduled
+KV-IA-048,initial_access,sharepoint_anonymous_link_lure,Inbound Email Linking to External Anonymous Cloud Storage,m365_with_sentinel,Scheduled
+KV-IA-049,initial_access,newly_registered_domain_click,Email Link Click Leading to Newly Observed External Domain,m365_with_sentinel,Scheduled
+KV-IA-050,initial_access,reply_chain_hijack_external,Thread Hijacking Reply From Compromised Partner Domain,m365_with_sentinel,Scheduled
+KV-IA-051,initial_access,vip_display_name_spoof,External Sender Spoofing Executive Display Name,m365_with_sentinel,Scheduled
+KV-IA-052,initial_access,calendar_invite_phish_url,External Calendar Invitation Embedding Credential Harvest URL,m365_with_sentinel,Scheduled
+KV-IA-053,initial_access,onedrive_shared_archive_exec,External OneDrive Share Download Correlated With Endpoint Launch,m365_with_sentinel,Scheduled
+KV-IA-054,initial_access,docusign_brand_impersonation,E-Signature Impersonation Mail Delivering Non-Standard Domain,m365_with_sentinel,Scheduled
+KV-IA-055,initial_access,mail_bombing_before_teams,Subscription Mail Bombing Followed by External Support Call,m365_with_sentinel,Scheduled
+KV-IA-056,initial_access,password_protected_archive_mail,Password-Protected Archive Attachment From Rare Sender,m365_with_sentinel,Scheduled
+KV-IA-057,initial_access,open_redirect_abuse_email,Inbound Email Abusing Trusted Domain Open Redirect,m365_with_sentinel,Scheduled
+KV-IA-058,initial_access,abuse_cloud_form_phish,Inbound Phishing Hosted on Public Form or Note SaaS Platforms,m365_with_sentinel,Scheduled
+KV-IA-059,initial_access,internal_phish_compromised_box,Internal Mailbox Sending Burst of Identical External URLs,m365_with_sentinel,Scheduled
+KV-IA-060,initial_access,callback_phish_invoice_lure,Callback Phishing Invoice Lure Delivered to Finance Users,m365_with_sentinel,Scheduled
+KV-IA-061,initial_access,browser_spawning_script,Web Browser Spawning Script or Command Interpreter,m365,NRT
+KV-IA-062,initial_access,office_spawning_shell,Office Application Spawning Command or Script Host,m365,NRT
+KV-IA-063,initial_access,mounted_container_script_exec,Script Execution Originating From Mounted Disk Image,m365,NRT
+KV-IA-064,initial_access,archive_utility_spawns_script,Archive Extractor Launching Script or Living-off-the-Land Binary,m365,NRT
+KV-IA-065,initial_access,explorer_run_dialog_clipboard,Suspicious Command Executed via Run Dialog After Browser Activity,m365,NRT
+KV-IA-066,initial_access,shortcut_file_remote_payload,Shortcut File Executing Remote Script or Network Binary,m365,NRT
+KV-IA-067,initial_access,mshta_remote_url_exec,HTML Application Host Fetching Remote Payload,m365,NRT
+KV-IA-068,initial_access,msiexec_remote_package,Windows Installer Executing Remote Package Silently,m365,NRT
+KV-IA-069,initial_access,onenote_embedded_exec,OneNote Spawning Embedded Script or Binary Payload,m365,NRT
+KV-IA-070,initial_access,pdf_reader_spawns_shell,PDF Reader Launching Command Interpreter or Downloader,m365,NRT
+KV-IA-071,initial_access,outlook_temp_binary_launch,Executable Launched Directly From Mail Attachment Cache,m365,NRT
+KV-IA-072,initial_access,teams_client_spawns_shell,Teams Desktop Client Spawning Script Host,m365,NRT
+KV-IA-073,initial_access,unsigned_installer_downloads,Unsigned Executable Launched From Downloads With Network Beaconing,m365,NRT
+KV-IA-074,initial_access,fake_browser_update_script,Script Execution Mimicking Browser Update Filename,m365,NRT
+KV-IA-075,initial_access,usb_removable_media_exec,Script or Unsigned Binary Launched From Removable Media,m365,NRT
+KV-IA-076,initial_access,search_ms_protocol_abuse,Windows Search Protocol Invoked Pointing to Remote Share,m365,NRT
+KV-IA-077,initial_access,webdav_remote_script_exec,Execution of Remote Payload Over WebDAV Mount,m365,NRT
+KV-IA-078,initial_access,chm_help_file_exec,Compiled HTML Help Process Spawning External Binary,m365,NRT
+KV-IA-079,initial_access,macos_quarantine_bypass_exec,macOS Quarantine Attribute Stripped Prior to Execution,m365,NRT
+KV-IA-080,initial_access,linux_curl_pipe_shell,Linux Remote Download Piped Directly Into Shell,m365,NRT
+KV-IA-081,initial_access,unapproved_rmm_execution,Execution of Unapproved Remote Monitoring and Management Tool,m365,NRT
+KV-IA-082,initial_access,quick_assist_unusual_user,Windows Quick Assist Launched by Non-Support User,m365,NRT
+KV-IA-083,initial_access,anydesk_portable_launch,Portable AnyDesk Executed From User Profile Directory,m365,NRT
+KV-IA-084,initial_access,screenconnect_unmanaged_relay,ScreenConnect Client Connecting to Unrecognized Relay Domain,m365,NRT
+KV-IA-085,initial_access,ngrok_tunnel_ingress,Unauthorized Ngrok Reverse Tunnel Established on Endpoint,m365,NRT
+KV-IA-086,initial_access,cloudflared_quick_tunnel,Unauthorized Cloudflared Tunnel Launched Outside Approved Hosts,m365,NRT
+KV-IA-087,initial_access,vscode_devtunnel_abuse,VS Code Dev Tunnel Started on Non-Developer Workstation,m365,NRT
+KV-IA-088,initial_access,tailscale_unmanaged_node,Unauthorized Mesh VPN Client Installed on Corporate Endpoint,m365,NRT
+KV-IA-089,initial_access,ssh_reverse_port_forward,Outbound SSH Connection Configuring Remote Port Forwarding,m365,NRT
+KV-IA-090,initial_access,external_rdp_logon_host,Successful Remote Desktop Logon From Public Internet IP,m365,NRT
+KV-IA-091,initial_access,external_rdp_file_launch,RDP Client Launching Downloaded Connection File to External Host,m365,NRT
+KV-IA-092,initial_access,teamviewer_unauthorized_run,Unauthorized TeamViewer Session Initiated on Endpoint,m365,NRT
+KV-IA-093,initial_access,rustdesk_unauthorized_run,Unauthorized RustDesk Remote Control Binary Detected,m365,NRT
+KV-IA-094,initial_access,splashtop_unapproved_run,Unapproved Splashtop Streamer Execution on Endpoint,m365,NRT
+KV-IA-095,initial_access,ateragent_unapproved_install,Unapproved Atera or TacticalRMM Agent Deployment,m365,NRT
+KV-IA-096,initial_access,rmm_installed_via_msiexec,Silent Installation of Remote Support MSI From Temp Path,m365,NRT
+KV-IA-097,initial_access,chisel_or_ligolo_proxy_exec,Suspicious User-Space Tunneling Proxy Execution,m365,NRT
+KV-IA-098,initial_access,vpn_appliance_unusual_child,Remote Access Gateway Spawning Unexpected System Shell,m365,NRT
+KV-IA-099,initial_access,winrm_public_inbound_session,Inbound WinRM Management Session From External Network,m365,NRT
+KV-IA-100,initial_access,zoho_assist_unapproved_run,Unapproved Zoho Assist Remote Support Connection,m365,NRT
+KV-IA-101,initial_access,storage_anonymous_public_read,High-Volume Anonymous Read Against Public Azure Blob Storage,sentinel,Scheduled
+KV-IA-102,initial_access,storage_sas_external_abuse,Shared Access Signature Token Used From Untrusted External IP,sentinel,Scheduled
+KV-IA-103,initial_access,waf_rce_pattern_then_200,WAF Exploit Probe Followed by Successful HTTP 200 Response,sentinel,Scheduled
+KV-IA-104,initial_access,azure_sql_external_bruteforce,Azure SQL Firewall Brute-Force Followed by Successful Logon,sentinel,Scheduled
+KV-IA-105,initial_access,nsg_any_rdp_ssh_opened,Network Security Group Opened Management Ports to Internet,sentinel,Scheduled
+KV-IA-106,initial_access,app_service_scm_external_login,Azure App Service Kudu SCM Access From Untrusted IP,sentinel,Scheduled
+KV-IA-107,initial_access,aks_anonymous_api_access,Kubernetes API Server Accessed by Anonymous Principal,sentinel,Scheduled
+KV-IA-108,initial_access,aks_dashboard_public_access,External Access to Exposed Kubernetes Dashboard Endpoint,sentinel,Scheduled
+KV-IA-109,initial_access,container_registry_anon_pull,Unauthenticated Container Registry Pull From External IP,sentinel,Scheduled
+KV-IA-110,initial_access,api_mgmt_key_spray,Azure API Management Subscription Key Enumeration Burst,sentinel,Scheduled
+KV-IA-111,initial_access,function_app_unusual_trigger,Azure Function Admin Key Invocation From Unknown Network,sentinel,Scheduled
+KV-IA-112,initial_access,iis_w3wp_spawning_shell,Web Server Worker Process Launching System Command Shell,sentinel,Scheduled
+KV-IA-113,initial_access,exchange_owa_webshell_drop,Unexpected Script File Written to Web Application Root,sentinel,Scheduled
+KV-IA-114,initial_access,devops_pat_untrusted_use,Azure DevOps Personal Access Token Used From New Geography,sentinel,Scheduled
+KV-IA-115,initial_access,github_runner_external_trigger,Self-Hosted CI Runner Triggered by External Fork Pull Request,sentinel,Scheduled
+KV-IA-116,initial_access,vpn_gateway_password_spray,Perimeter VPN Gateway Distributed Authentication Spray,sentinel,Scheduled
+KV-IA-117,initial_access,firewall_cve_signature_hit,Perimeter IPS Critical Exploit Hit With Outbound Follow-On,sentinel,Scheduled
+KV-IA-118,initial_access,public_ssh_brute_then_login,Linux Cloud VM SSH Brute-Force Followed by Root or Sudo Login,sentinel,Scheduled
+KV-IA-119,initial_access,bastion_unusual_source_login,Azure Bastion Session Established From Unrecognized Network,sentinel,Scheduled
+KV-IA-120,initial_access,frontdoor_sqli_lfi_success,Azure Front Door Injection Probe Returning Non-Blocked Payload,sentinel,Scheduled

@@ -1,0 +1,46 @@
+id: KV-PE-042
+guid: 33333333-3333-5333-8333-000000000042
+name: Legacy SharePoint App-Only Principal Registered
+version: 1.0.0
+status: production
+description: Legacy SharePoint App-Only Principal Registered. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName has_any ("Add service principal", "Add application", "Add app role assignment", "Add delegated permission grant")
+  | where tostring(TargetResources) has_any ("Sites.FullControl.All", "Sites.Manage.All", "Sites.ReadWrite.All", "AppOnly", "SharePoint")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetApp = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, TargetApp, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Legacy SharePoint app-only principals are deprecated; approved migrations must use certificate-backed Entra applications.
+response:
+  triage_steps:
+  - Compare the legacy sharepoint app-only principal registered change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

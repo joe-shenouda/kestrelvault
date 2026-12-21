@@ -1,0 +1,39 @@
+id: KV-DE-044
+guid: 44444444-4444-5444-8444-000000000044
+name: InstallUtil Invoked Against Unsigned Local Assembly
+version: 1.0.0
+status: production
+description: InstallUtil Invoked Against Unsigned Local Assembly. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "installutil.exe"
+  | where ProcessCommandLine has_any ("/logfile=", "/LogToConsole", "/U", "/u", ".dll", "\\Temp\\", "\\Users\\Public\\", "\\Downloads\\")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching installutil invoked against unsigned local assembly and record every approved exception in change control.
+response:
+  triage_steps:
+  - Confirm whether the installutil invoked against unsigned local assembly change was approved and verify which security control, sensor, or policy was altered.
+  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  containment_steps:
+  - Restore the tampered protection, logging, or policy setting tied to installutil invoked against unsigned local assembly and verify enforcement from the management plane.
+  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.

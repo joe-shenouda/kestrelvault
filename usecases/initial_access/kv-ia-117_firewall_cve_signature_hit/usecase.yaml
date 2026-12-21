@@ -1,0 +1,45 @@
+id: KV-IA-117
+guid: 11111111-1111-5111-8111-000000000117
+name: Perimeter IPS Critical Exploit Hit With Outbound Follow-On
+version: 1.0.0
+status: production
+description: Perimeter IPS Critical Exploit Hit With Outbound Follow-On. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Common Event Format (CEF)
+tables:
+- CommonSecurityLog
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  CommonSecurityLog
+  | where TimeGenerated > ago(1h)
+  | where ThreatSeverity >= 7 or DeviceEventCategory has_any ("intrusion", "exploit", "ips", "vulnerability")
+  | where DeviceAction !in~ ("allow", "allowed", "accept")
+  | project TimeGenerated, DeviceVendor, DeviceProduct, DeviceName, SourceIP, DestinationIP, DeviceEventClassID, Activity, DeviceAction, ThreatSeverity, Message
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SourceIP
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: DestinationIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Tune known scanner signatures only after validating the excluded source addresses and signature IDs.
+response:
+  triage_steps:
+  - Review the perimeter ips critical exploit hit with outbound follow-on network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for perimeter ips critical exploit hit with outbound follow-on.

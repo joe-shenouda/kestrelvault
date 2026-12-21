@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-008",
+  "table": "IdentityInfo",
+  "schema": "(AccountUPN:string, LastSeenDate:datetime, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"attacker@contoso.com\", datetime(2026-01-01T10:00:00Z), datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user@contoso.com\", datetime(2026-01-01T10:05:00Z), datetime(2026-01-01T10:05:00Z)"
+  ]
+}

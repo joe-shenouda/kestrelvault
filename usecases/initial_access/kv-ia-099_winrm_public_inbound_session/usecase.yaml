@@ -1,0 +1,40 @@
+id: KV-IA-099
+guid: 11111111-1111-5111-8111-000000000099
+name: Inbound WinRM Management Session From External Network
+version: 1.0.0
+status: production
+description: Inbound WinRM Management Session From External Network. The rule analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceNetworkEvents
+query: |
+  DeviceNetworkEvents
+  | where ActionType =~ "InboundConnectionAccepted"
+  | where LocalPort in (5985, 5986)
+  | where isnotempty(RemoteIP) and ipv4_is_private(RemoteIP) == false
+  | project Timestamp, DeviceName, RemoteIP, RemotePort = LocalPort, LocalIP, Protocol, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: RemoteIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Publish approved WinRM relay addresses to a scoped allow-list and block 5985/5986 at the perimeter by default.
+response:
+  triage_steps:
+  - Review the inbound winrm management session from external network network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for inbound winrm management session from external network.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-111",
+  "table": "FunctionAppLogs",
+  "schema": "(AppName:string, FunctionName:string, HostInstanceId:string, Level:string, Message:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-appname\", \"benign-functionname\", \"benign-hostinstanceid\", \"benign-level\", \"benign-message\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

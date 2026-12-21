@@ -1,0 +1,45 @@
+id: KV-DE-039
+guid: 44444444-4444-5444-8444-000000000039
+name: Mailbox or SharePoint Retention Policy Shortened
+version: 1.0.0
+status: production
+description: Mailbox or SharePoint Retention Policy Shortened. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where Operation has_any ("RetentionCompliancePolicy", "RetentionComplianceRule", "RetentionPolicy", "Set-RetentionPolicy", "Set-Mailbox")
+  | where Parameters has_any ("RetentionDuration", "RetentionPeriod", "RetentionDays", "ageLimit", "RetentionAction", "Delete", "Remove-Retention")
+  | project TimeGenerated, UserId, ClientIP, Operation, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Retention changes require legal-hold review and must not shorten retention below the compliance baseline.
+response:
+  triage_steps:
+  - Compare the mailbox or sharepoint retention policy shortened change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

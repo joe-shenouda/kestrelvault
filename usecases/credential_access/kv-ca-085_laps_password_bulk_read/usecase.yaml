@@ -1,0 +1,43 @@
+id: KV-CA-085
+guid: 22222222-2222-5222-8222-000000000085
+name: Single Principal Reading Bulk LAPS Local Administrator Passwords
+version: 1.0.0
+status: production
+description: Single Principal Reading Bulk LAPS Local Administrator Passwords. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 4662
+  | where Properties has_any ("ms-Mcs-AdmPwd", "msLAPS-Password", "msLAPS-EncryptedPassword")
+  | summarize Reads = count(), Targets = dcount(ObjectName), TargetList = make_set(ObjectName, 5) by SubjectUserName
+  | where Targets >= 3
+  | project TimeGenerated = now(), SubjectUserName, Reads, Targets, TargetList
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SubjectUserName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved LAPS management tools must be identified by service account and scoped to their managed OU.
+response:
+  triage_steps:
+  - Validate the single principal reading bulk laps local administrator passwords directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

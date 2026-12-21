@@ -1,0 +1,48 @@
+id: KV-DE-022
+guid: 44444444-4444-5444-8444-000000000022
+name: Azure Activity Log Alert Deleted by Non-Admin Pipeline
+version: 1.0.0
+status: production
+description: Azure Activity Log Alert Deleted by Non-Admin Pipeline. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedPrincipals = _GetWatchlist('kv_approved_automation') | project Principal = tostring(PrincipalName);
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.INSIGHTS/ACTIVITYLOGALERTS/DELETE", "MICROSOFT.INSIGHTS/ACTIVITYLOGALERTS/WRITE")
+  | where Caller !in~ (ApprovedPrincipals)
+  | where OperationNameValue has "DELETE" or tostring(Properties) has_any ("\"enabled\":false", "Disabled", "disabled", "enabled")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Exclude verified administrative workflows matching azure activity log alert deleted by non-admin pipeline and record every approved exception in change control.
+response:
+  triage_steps:
+  - Compare the azure activity log alert deleted by non-admin pipeline control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to azure activity log alert deleted by non-admin pipeline, then verify logging and alerts remain enabled.

@@ -1,0 +1,46 @@
+id: KV-PE-048
+guid: 33333333-3333-5333-8333-000000000048
+name: Mailbox Audit Logging Disabled or Bypassed for User
+version: 1.0.0
+status: production
+description: Mailbox Audit Logging Disabled or Bypassed for User. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h) and OfficeWorkload == "Exchange"
+  | where Operation =~ "Set-Mailbox"
+  | where Parameters has_any ("AuditEnabled", "AuditBypassEnabled", "BypassAudit")
+  | where Parameters has_any ("false", "False", "$false", "Disabled", "0")
+  | project TimeGenerated, UserId, ClientIP, Operation, MailboxOwnerUPN, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Mailbox audit bypass is prohibited; only Microsoft support with documented approval may temporarily change audit settings.
+response:
+  triage_steps:
+  - Compare the mailbox audit logging disabled or bypassed for user change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

@@ -1,0 +1,46 @@
+id: KV-PE-024
+guid: 33333333-3333-5333-8333-000000000024
+name: Custom Directory Role Created With Credential Write Rights
+version: 1.0.0
+status: production
+description: Custom Directory Role Created With Credential Write Rights. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Create role", "Add role", "Create custom role", "Add custom directory role")
+  | where tostring(TargetResources[0].modifiedProperties) has_any ("Application.ReadWrite.All", "Directory.ReadWrite.All", "Credential", "microsoft.directory/applications/credentials", "RoleManagement")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), RoleName = tostring(TargetResources[0].displayName)
+  | project TimeGenerated, Actor, ActorIP, RoleName, OperationName, ModifiedProperties = tostring(TargetResources[0].modifiedProperties)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Custom directory roles require governance approval and must follow least privilege with a defined permission inventory.
+response:
+  triage_steps:
+  - Validate the custom directory role created with credential write rights directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

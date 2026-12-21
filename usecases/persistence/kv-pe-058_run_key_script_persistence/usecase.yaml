@@ -1,0 +1,35 @@
+id: KV-PE-058
+guid: 33333333-3333-5333-8333-000000000058
+name: Startup Run Entry Pointing to Script Host or Encoded Command
+version: 1.0.0
+status: production
+description: Startup Run Entry Pointing to Script Host or Encoded Command. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where RegistryKey has_any ("\\CurrentVersion\\Run", "\\CurrentVersion\\RunOnce")
+  | where RegistryValueData has_any ("wscript", "cscript", "mshta", "powershell", "-enc", "EncodedCommand", "cmd.exe /c", "\\Temp\\", "\\AppData\\")
+  | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching startup run entry pointing to script host or encoded command and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the startup run entry pointing to script host or encoded command alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the startup run entry pointing to script host or encoded command event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to startup run entry pointing to script host or encoded command, then rotate credentials used on the host.

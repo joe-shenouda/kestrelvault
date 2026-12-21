@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-033",
+  "table": "StorageBlobLogs",
+  "schema": "(TimeGenerated:datetime, AuthenticationType:string, OperationName:string, AccountName:string, CallerIpAddress:string, ObjectKey:string, StatusCode:string, Uri:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"suspicious-authenticationtype\", \"DeleteBlob\", \"attacker\", \"203.0.113.10\", \"suspicious-objectkey\", \"200\", \"suspicious-uri\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign-authenticationtype\", \"BenignOperation\", \"benign.user\", \"192.0.2.20\", \"benign-objectkey\", \"200\", \"benign-uri\""
+  ]
+}

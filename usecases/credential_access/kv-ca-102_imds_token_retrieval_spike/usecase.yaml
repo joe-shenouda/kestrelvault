@@ -1,0 +1,43 @@
+id: KV-CA-102
+guid: 22222222-2222-5222-8222-000000000102
+name: Cloud Instance Metadata Endpoint Token Extraction Anomaly
+version: 1.0.0
+status: production
+description: Detects interactive shell or script utilities querying the cloud instance metadata service for identity tokens.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where ProcessCommandLine has "169.254.169.254" and ProcessCommandLine has_any ("identity", "oauth2", "token")
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "curl.exe", "curl", "wget", "python.exe", "python3")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified deployment bootstrap scripts running under system maintenance accounts.
+response:
+  triage_steps:
+  - Inspect managed identity sign-in logs for subsequent control-plane API calls.
+  containment_steps:
+  - Isolate the workload and restrict or detach the compromised managed identity.

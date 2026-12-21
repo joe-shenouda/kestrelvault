@@ -1,0 +1,11 @@
+services:
+  kql-analyzer:
+    build:
+      context: ./vendor/KQLAnalyzer
+    image: kestrelvault/kql-analyzer:local
+    container_name: kv-kql-analyzer
+    ports:
+      - "8000:8000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: unless-stopped

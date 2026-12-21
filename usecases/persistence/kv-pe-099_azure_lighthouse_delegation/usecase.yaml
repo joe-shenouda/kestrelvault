@@ -1,0 +1,45 @@
+id: KV-PE-099
+guid: 33333333-3333-5333-8333-000000000099
+name: External Azure Lighthouse Managed Services Delegation Created
+version: 1.0.0
+status: production
+description: External Azure Lighthouse Managed Services Delegation Created. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has_any ("MICROSOFT.MANAGEDSERVICES/REGISTRATIONDEFINITIONS/WRITE", "MICROSOFT.MANAGEDSERVICES/REGISTRATIONASSIGNMENTS/WRITE", "MICROSOFT.MANAGEDSERVICES/REGISTRATIONS/WRITE")
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Azure Lighthouse delegations require executive approval and a defined external managed-services partner tenant.
+response:
+  triage_steps:
+  - Compare the external azure lighthouse managed services delegation created change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

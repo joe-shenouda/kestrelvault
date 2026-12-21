@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-079",
+  "table": "IdentityDirectoryEvents",
+  "schema": "(Timestamp:datetime, AccountName:string, TargetAccountDisplayName:string, DeviceName:string, DestinationDeviceName:string, IPAddress:string, ActionType:string, AdditionalFields:dynamic)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"$\", \"suspicious-targetaccountdisplayname\", \"wkst-01\", \"suspicious-destinationdevicename\", \"203.0.113.10\", \"Directory Services replication\", dynamic({\"msDS-AllowedToActOnBehalfOfOtherIdentity\":\"CN=attacker\",\"desiredAccess\":\"0x1fffff\",\"benign\":\"test\"})"
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign.user\", \"benign-targetaccountdisplayname\", \"wkst-benign\", \"benign-destinationdevicename\", \"192.0.2.20\", \"LogonSuccess\", dynamic({\"benign\":true})"
+  ]
+}

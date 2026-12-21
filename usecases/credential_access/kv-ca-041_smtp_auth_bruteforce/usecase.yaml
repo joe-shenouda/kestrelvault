@@ -1,0 +1,51 @@
+id: KV-CA-041
+guid: 22222222-2222-5222-8222-000000000041
+name: Repeated SMTP Submission Authentication Failures
+version: 1.0.0
+status: production
+description: Repeated SMTP Submission Authentication Failures. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedIPs = _GetWatchlist('kv_trusted_ips') | project IPAddress = tostring(IPAddress);
+  SigninLogs
+  | where TimeGenerated > ago(1h)
+  | where ResultType in ("50126", "50053")
+  | where ClientAppUsed in~ ("Authenticated SMTP", "SMTP")
+  | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
+  | summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+  | where Targets >= 6 and Failures >= 10
+  | extend SampleUser = tostring(UserList[0])
+  | project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleUser
+tuning:
+  watchlists:
+  - kv_trusted_ips
+  exclusion_guidance: Exclude verified administrative workflows matching repeated smtp submission authentication failures and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the repeated smtp submission authentication failures alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate repeated smtp submission authentication failures and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with repeated smtp submission authentication failures using the least disruptive control and preserve evidence.
+  - Remediate the root cause for repeated smtp submission authentication failures, rotate exposed credentials, and document the validation outcome.

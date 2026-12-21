@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-120",
+  "table": "AGWAccessLogs",
+  "schema": "(ClientIp:string, Host:string, HttpMethod:string, HttpStatus:int, RequestQuery:string, RequestUri:string, TimeGenerated:datetime, WafMode:string)",
+  "positive_rows": [
+    "\"203.0.113.10\", \"suspicious-host\", \"suspicious-httpmethod\", 1, \"suspicious-requestquery\", \"union select\", datetime(2026-01-01T10:00:00Z), \"suspicious-wafmode\""
+  ],
+  "negative_rows": [
+    "\"192.0.2.20\", \"benign-host\", \"benign-httpmethod\", 99, \"benign-requestquery\", \"/api/v1/namespaces/default/pods\", datetime(2026-01-01T10:05:00Z), \"benign-wafmode\""
+  ]
+}

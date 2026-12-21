@@ -1,0 +1,56 @@
+id: KV-CA-103
+guid: 22222222-2222-5222-8222-000000000103
+name: Key Vault Access Policy Modified Prior to Immediate Secret Read
+version: 1.0.0
+status: production
+description: Correlates Key Vault access policy updates with secret retrievals by the same caller within 30 minutes.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+- Persistence
+required_data_connectors:
+- Azure Activity
+- Azure Monitor Diagnostic Logs
+tables:
+- AzureActivity
+- AzureDiagnostics
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedCallers = _GetWatchlist('kv_approved_automation') | project Caller = tostring(PrincipalName);
+  let PolicyChanges = AzureActivity
+      | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+      | where OperationNameValue =~ "Microsoft.KeyVault/vaults/accessPolicies/write"
+      | where Caller !in~ (ApprovedCallers)
+      | project ChangeTime = TimeGenerated, Caller = tolower(Caller), Vault = tostring(Resource), CallerIpAddress;
+  let SecretReads = AzureDiagnostics
+      | where TimeGenerated > ago(1h) and ResourceProvider == "MICROSOFT.KEYVAULT"
+      | where OperationName == "SecretGet" and ResultType == "Success"
+      | project ReadTime = TimeGenerated, Caller = tolower(identity_claim_upn_s), Vault = tostring(Resource);
+  PolicyChanges
+  | join kind=inner (SecretReads) on Caller, Vault
+  | where ReadTime between (ChangeTime .. (ChangeTime + 30m))
+  | project ChangeTime, ReadTime, Caller, Vault, CallerIpAddress
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Add Terraform and CI/CD deployment principals to kv_approved_automation.
+response:
+  triage_steps:
+  - Confirm change authorization for the Key Vault policy modification.
+  containment_steps:
+  - Revert the access policy and rotate accessed secrets.

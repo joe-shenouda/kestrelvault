@@ -1,0 +1,35 @@
+id: KV-PE-086
+guid: 33333333-3333-5333-8333-000000000086
+name: Local Account Configured to Hide From Interactive Logon Screen
+version: 1.0.0
+status: production
+description: Local Account Configured to Hide From Interactive Logon Screen. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where RegistryKey has "\\SpecialAccounts\\UserList"
+  | where RegistryValueData == "0"
+  | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: No local account should be hidden from the logon screen; any approved kiosk configuration needs a named account exception.
+response:
+  triage_steps:
+  - Verify with the account owner whether the local account configured to hide from interactive logon screen activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to local account configured to hide from interactive logon screen.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with local account configured to hide from interactive logon screen, and block confirmed malicious infrastructure.

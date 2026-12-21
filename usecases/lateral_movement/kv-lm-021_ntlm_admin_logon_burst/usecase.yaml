@@ -1,0 +1,46 @@
+id: KV-LM-021
+guid: 55555555-5555-5555-8555-000000000021
+name: Single Source Triggering NTLM Admin Logons Across Fleet
+version: 1.0.0
+status: production
+description: Single Source Triggering NTLM Admin Logons Across Fleet. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceLogonEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceLogonEvents
+  | where Timestamp > ago(1h)
+  | where ActionType =~ "LogonSuccess" and IsLocalAdmin == true and Protocol =~ "NTLM"
+  | summarize Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5), Logons = count() by RemoteIP, AccountName
+  | where Hosts >= 5
+  | project Timestamp = now(), RemoteIP, AccountName, Hosts, HostList, Logons
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: RemoteIP
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved vulnerability scanners and deployment accounts must be allow-listed by account and source host.
+response:
+  triage_steps:
+  - Validate the single source triggering ntlm admin logons across fleet directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

@@ -1,0 +1,56 @@
+id: KV-CA-110
+guid: 22222222-2222-5222-8222-000000000110
+name: Key Vault Network Restrictions Disabled Before Secret Access
+version: 1.0.0
+status: production
+description: Key Vault Network Restrictions Disabled Before Secret Access. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure Activity
+- Azure Monitor Diagnostic Logs
+tables:
+- AzureActivity
+- AzureDiagnostics
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let FirewallChanges = AzureActivity
+  | where TimeGenerated > ago(2h)
+  | where OperationNameValue in~ ("MICROSOFT.KEYVAULT/VAULTS/WRITE", "MICROSOFT.KEYVAULT/VAULTS/NETWORKACLS/WRITE", "MICROSOFT.KEYVAULT/MANAGEDHSMS/WRITE")
+  | where tostring(Properties) has_any ("defaultAction", "networkAcls", "publicNetworkAccess")
+  | project ChangeTime = TimeGenerated, VaultName = Resource, Caller, ChangeProperties = Properties
+  | where isnotempty(VaultName);
+  AzureDiagnostics
+  | where TimeGenerated > ago(1h)
+  | where ResourceProvider == "MICROSOFT.KEYVAULT"
+  | where OperationName in~ ("SecretGet", "KeyGet", "CertificateGet") and ResultType == "Success"
+  | extend VaultName = Resource
+  | join kind=inner (FirewallChanges) on VaultName
+  | where TimeGenerated between (ChangeTime .. (ChangeTime + 2h))
+  | project TimeGenerated, identity_claim_upn_s, CallerIPAddress, VaultName, OperationName, Caller, ChangeTime, ChangeProperties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: identity_claim_upn_s
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Planned network ACL changes must be correlated with the change ticket before suppressing a matching vault name.
+response:
+  triage_steps:
+  - Review the key vault network restrictions disabled before secret access network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for key vault network restrictions disabled before secret access.

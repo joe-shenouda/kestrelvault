@@ -1,0 +1,46 @@
+id: KV-PE-105
+guid: 33333333-3333-5333-8333-000000000105
+name: Privileged Kubernetes DaemonSet Deployed Outside Approved Repo
+version: 1.0.0
+status: production
+description: Privileged Kubernetes DaemonSet Deployed Outside Approved Repo. The rule analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Kubernetes Service
+tables:
+- AKSAudit
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AKSAudit
+  | where TimeGenerated > ago(1h)
+  | where Verb in~ ("create", "update", "patch") and RequestUri has "daemonsets"
+  | where tostring(RequestObject) has_any ("\"privileged\":true", "\"hostPID\":true", "\"hostNetwork\":true", "\"hostPath\"")
+  | extend Username = tostring(User.username), PrimarySourceIP = tostring(SourceIps[0])
+  | project TimeGenerated, Username, PrimarySourceIP, Verb, RequestUri, RequestObject = tostring(RequestObject), StatusCode = tostring(ResponseStatus.code)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Username
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimarySourceIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Privileged DaemonSets are deployed only from the approved platform repository and reviewed by the cluster security owner.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the privileged kubernetes daemonset deployed outside approved repo alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the privileged kubernetes daemonset deployed outside approved repo event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to privileged kubernetes daemonset deployed outside approved repo, then rotate credentials used on the host.

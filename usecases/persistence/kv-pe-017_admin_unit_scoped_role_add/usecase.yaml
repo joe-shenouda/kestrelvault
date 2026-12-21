@@ -1,0 +1,46 @@
+id: KV-PE-017
+guid: 33333333-3333-5333-8333-000000000017
+name: Administrative Unit Role Assigned to Unapproved Account
+version: 1.0.0
+status: production
+description: Administrative Unit Role Assigned to Unapproved Account. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Add member to role", "Add scoped role membership", "Add eligible member to role")
+  | where tostring(TargetResources) has_any ("administrativeUnit", "Administrative Unit", "Scoped Role", "scopedRoleMembership")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetName = tostring(TargetResources[0].displayName), TargetUser = tostring(TargetResources[0].userPrincipalName)
+  | project TimeGenerated, Actor, ActorIP, TargetName, TargetUser, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Administrative unit scoped roles are limited to approved regional administrators with documented role scope.
+response:
+  triage_steps:
+  - Verify with the account owner whether the administrative unit role assigned to unapproved account activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to administrative unit role assigned to unapproved account.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with administrative unit role assigned to unapproved account, and block confirmed malicious infrastructure.

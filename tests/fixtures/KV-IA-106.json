@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-106",
+  "table": "AppServiceHTTPLogs",
+  "schema": "(CIp:string, ComputerName:string, CsMethod:string, CsUriQuery:string, CsUriStem:string, ScStatus:int, TimeGenerated:datetime, UserAgent:string)",
+  "positive_rows": [
+    "\"203.0.113.10\", \"suspicious-computername\", \"suspicious-csmethod\", \"suspicious-csuriquery\", \"/scm\", 200, datetime(2026-01-01T10:00:00Z), \"suspicious-useragent\""
+  ],
+  "negative_rows": [
+    "\"192.0.2.20\", \"benign-computername\", \"benign-csmethod\", \"benign-csuriquery\", \"benign-csuristem\", 99, datetime(2026-01-01T10:05:00Z), \"benign-useragent\""
+  ]
+}

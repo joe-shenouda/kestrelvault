@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-100",
+  "table": "SecurityEvent",
+  "schema": "(Computer:string, EventID:int, ObjectName:string, ObjectType:string, OperationType:string, Properties:string, SubjectUserName:string, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"DC01\", 4662, \"krbtgt\", \"User\", \"suspicious-operationtype\", \"0x40810000 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 PreAuthType: 0 password\", \"suspicious-subjectusername\", \"krbtgt\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"APP01\", 99, \"CN=Benign Group,CN=Users,DC=contoso,DC=com\", \"Group\", \"benign-operationtype\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

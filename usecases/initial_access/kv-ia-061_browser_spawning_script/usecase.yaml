@@ -1,0 +1,37 @@
+id: KV-IA-061
+guid: 11111111-1111-5111-8111-000000000061
+name: Web Browser Spawning Script or Command Interpreter
+version: 1.0.0
+status: production
+description: Near-real-time detection of browser processes launching native command or script hosts.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where InitiatingProcessFileName in~ ("msedge.exe", "chrome.exe", "firefox.exe")
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified developer test runners by signed parent path.
+response:
+  triage_steps:
+  - Review ProcessCommandLine and recent downloads on DeviceName.
+  containment_steps:
+  - Isolate endpoint if execution is unverified.

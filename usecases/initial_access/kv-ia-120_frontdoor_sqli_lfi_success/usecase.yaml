@@ -1,0 +1,45 @@
+id: KV-IA-120
+guid: 11111111-1111-5111-8111-000000000120
+name: Azure Front Door Injection Probe Returning Non-Blocked Payload
+version: 1.0.0
+status: production
+description: Azure Front Door Injection Probe Returning Non-Blocked Payload. The rule analyzes AGWAccessLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Azure Application Gateway
+tables:
+- AGWAccessLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AGWAccessLogs
+  | where TimeGenerated > ago(1h)
+  | where RequestUri has_any ("union select", "../", "etc/passwd", "xp_cmdshell", "%2e%2e", "/bin/sh", "' or ")
+  | where HttpStatus !in (400, 403, 404, 406, 429)
+  | project TimeGenerated, ClientIp, Host, HttpMethod, RequestUri, RequestQuery, HttpStatus, WafMode
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIp
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Host
+tuning:
+  watchlists: []
+  exclusion_guidance: Tune false positives only after confirming the WAF rule remains in prevention mode for the affected path.
+response:
+  triage_steps:
+  - Compare the azure front door injection probe returning non-blocked payload control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to azure front door injection probe returning non-blocked payload, then verify logging and alerts remain enabled.

@@ -1,0 +1,49 @@
+id: KV-CA-001
+guid: 22222222-2222-5222-8222-000000000001
+name: Session Token Replay Across Divergent ASNs
+version: 1.0.0
+status: production
+description: Flags sessions reusing the same OriginalRequestId across multiple untrusted ASNs within 1 hour.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0" and isnotempty(OriginalRequestId)
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where ASN !in (TrustedASNs)
+  | summarize DistinctASNs = dcount(ASN), IPs = make_set(IPAddress, 5) by UserPrincipalName, OriginalRequestId
+  | where DistinctASNs > 1
+  | extend PrimaryIP = tostring(IPs[0])
+  | project UserPrincipalName, OriginalRequestId, DistinctASNs, PrimaryIP
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Populate corporate SASE and VPN ASNs in kv_trusted_asns.
+response:
+  triage_steps:
+  - Inspect ASN ownership and review post-login audit events for the user.
+  containment_steps:
+  - Revoke sessions and reset credentials immediately.

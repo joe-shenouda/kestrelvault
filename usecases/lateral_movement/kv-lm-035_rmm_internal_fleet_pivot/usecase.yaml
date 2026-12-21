@@ -1,0 +1,47 @@
+id: KV-LM-035
+guid: 55555555-5555-5555-8555-000000000035
+name: RMM Tool Launching Shells Across Multiple Internal Hosts
+version: 1.0.0
+status: production
+description: RMM Tool Launching Shells Across Multiple Internal Hosts. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where InitiatingProcessFileName in~ ("AnyDesk.exe", "ScreenConnect.ClientService.exe", "RustDesk.exe", "AteraAgent.exe", "MeshAgent.exe", "Splashtop.exe", "TeamViewer.exe")
+  | where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe")
+  | summarize Hosts = dcount(DeviceName), Executions = count(), SampleHost = any(DeviceName), SampleAccount = any(AccountName), SampleCommand = any(ProcessCommandLine) by InitiatingProcessFileName, FileName
+  | where Hosts >= 3
+  | project Timestamp = now(), InitiatingProcessFileName, FileName, Hosts, Executions, SampleHost, SampleAccount, SampleCommand
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: SampleHost
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SampleAccount
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved RMM tools may spawn shells only for documented support workflows and inventoried endpoints.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the rmm tool launching shells across multiple internal hosts alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the rmm tool launching shells across multiple internal hosts event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to rmm tool launching shells across multiple internal hosts, then rotate credentials used on the host.

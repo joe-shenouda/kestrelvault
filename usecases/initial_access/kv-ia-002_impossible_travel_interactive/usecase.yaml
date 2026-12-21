@@ -1,0 +1,48 @@
+id: KV-IA-002
+guid: 11111111-1111-5111-8111-000000000002
+name: Impossible Travel Between Successful Interactive Sign-Ins
+version: 1.0.0
+status: production
+description: Flags interactive sign-ins by the same user from two distinct countries within 45 minutes outside trusted ASNs.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | extend Country = tostring(LocationDetails.countryOrRegion), ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(Country) and ASN !in (TrustedASNs)
+  | summarize Countries = make_set(Country, 5), IPs = make_set(IPAddress, 5), MinTime = min(TimeGenerated), MaxTime = max(TimeGenerated) by UserPrincipalName
+  | where array_length(Countries) > 1 and (MaxTime - MinTime) <= 45m
+  | extend PrimaryIP = tostring(IPs[0])
+  | project UserPrincipalName, Countries, IPs, PrimaryIP, MinTime, MaxTime
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: PrimaryIP
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Add corporate VPN and SASE egress ASNs to kv_trusted_asns.
+response:
+  triage_steps:
+  - Confirm travel status and compare device compliance across both logins.
+  containment_steps:
+  - Revoke sessions and enforce password reset.

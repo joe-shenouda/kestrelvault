@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-035",
+  "table": "IntuneAuditLogs",
+  "schema": "(Identity:string, OperationName:string, ResultType:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"admin@contoso.com\", \"Wipe\", \"Success\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.admin@contoso.com\", \"BenignOperation\", \"0\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

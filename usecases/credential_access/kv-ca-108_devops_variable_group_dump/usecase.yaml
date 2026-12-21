@@ -1,0 +1,45 @@
+id: KV-CA-108
+guid: 22222222-2222-5222-8222-000000000108
+name: CI/CD Pipeline Modified to Export Secret Variable Groups
+version: 1.0.0
+status: production
+description: CI/CD Pipeline Modified to Export Secret Variable Groups. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure DevOps
+tables:
+- AzureDevOpsAuditing
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureDevOpsAuditing
+  | where TimeGenerated > ago(1h)
+  | where Area =~ "Library" or OperationName has_any ("Library", "VariableGroup")
+  | where Details has_any ("secret", "variable", "export", "pipeline") or OperationName has_any ("Library", "VariableGroup")
+  | project TimeGenerated, ActorUPN, IpAddress, ProjectName, Area, OperationName, Details
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: ActorUPN
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: CI/CD templates that legitimately read variable groups from pipelines require an approved service connection and project allow-list.
+response:
+  triage_steps:
+  - Review the ci/cd pipeline modified to export secret variable groups network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for ci/cd pipeline modified to export secret variable groups.

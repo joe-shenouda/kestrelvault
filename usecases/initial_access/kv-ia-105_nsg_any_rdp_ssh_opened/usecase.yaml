@@ -1,0 +1,46 @@
+id: KV-IA-105
+guid: 11111111-1111-5111-8111-000000000105
+name: Network Security Group Opened Management Ports to Internet
+version: 1.0.0
+status: production
+description: Network Security Group Opened Management Ports to Internet. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue =~ "MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE"
+  | where ActivityStatusValue in~ ("Succeeded", "Accepted")
+  | where tostring(Properties) has_any ("3389", "22", "0.0.0.0/0", "Internet", "Any")
+  | project TimeGenerated, Caller, CallerIpAddress, ResourceGroup, Resource, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude infrastructure-as-code service principals in kv_approved_automation after reviewing their NSG policy.
+response:
+  triage_steps:
+  - Review the network security group opened management ports to internet network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for network security group opened management ports to internet.

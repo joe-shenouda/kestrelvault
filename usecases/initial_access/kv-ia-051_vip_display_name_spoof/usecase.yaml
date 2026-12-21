@@ -1,0 +1,43 @@
+id: KV-IA-051
+guid: 11111111-1111-5111-8111-000000000051
+name: External Sender Spoofing Executive Display Name
+version: 1.0.0
+status: production
+description: External Sender Spoofing Executive Display Name. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Defender for Office 365
+tables:
+- EmailEvents
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let VipNames = _GetWatchlist('kv_vip_users') | project DisplayName = tostring(DisplayName);
+  EmailEvents
+  | where Timestamp > ago(1h)
+  | where EmailDirection =~ "Inbound"
+  | where SenderDisplayName in (VipNames)
+  | project Timestamp, NetworkMessageId, RecipientEmailAddress, SenderDisplayName, SenderFromAddress, SenderFromDomain, Subject, ThreatTypes
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: RecipientEmailAddress
+tuning:
+  watchlists:
+  - kv_vip_users
+  exclusion_guidance: Maintain kv_vip_users from the executive roster and suppress exact executive sender addresses through mail flow rules.
+response:
+  triage_steps:
+  - Review the delivered message or click tied to external sender spoofing executive display name for sender authentication, URL chain, and recipient scope.
+  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  containment_steps:
+  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
+  - Revoke sessions and reset credentials for any user who interacted with the external sender spoofing executive display name lure.

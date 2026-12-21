@@ -1,0 +1,44 @@
+id: KV-CA-079
+guid: 22222222-2222-5222-8222-000000000079
+name: Directory Replication Request From Non-Domain Controller Host
+version: 1.0.0
+status: production
+description: Detects directory replication calls initiated by accounts outside approved domain controllers and sync servers.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Sentinel
+tables:
+- IdentityDirectoryEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedSync = _GetWatchlist('kv_approved_automation') | project AccountName = tostring(PrincipalName);
+  IdentityDirectoryEvents
+  | where Timestamp > ago(1h) and ActionType == "Directory Services replication"
+  | where AccountName !in~ (ApprovedSync) and not(AccountName endswith "$")
+  | project Timestamp, AccountName, DeviceName, DestinationDeviceName, IPAddress
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Add Entra Connect sync accounts to kv_approved_automation.
+response:
+  triage_steps:
+  - Verify whether AccountName recently received replication permissions on the domain.
+  containment_steps:
+  - Isolate DeviceName, revoke account privileges, and plan KRBTGT double-rotation.

@@ -1,0 +1,49 @@
+id: KV-CA-012
+guid: 22222222-2222-5222-8222-000000000012
+name: Authentication Downgraded From FIDO2 to SMS Factor
+version: 1.0.0
+status: production
+description: Authentication Downgraded From FIDO2 to SMS Factor. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where AuthenticationDetails has_any ("SMS", "Text message", "OneWaySMS") or AuthenticationMethodsUsed has_any ("SMS", "Text message")
+  | where RiskLevelDuringSignIn in~ ("medium", "high")
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | project TimeGenerated, UserPrincipalName, IPAddress, ASN, AppDisplayName, AuthenticationMethodsUsed, AuthenticationDetails, RiskLevelDuringSignIn
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching authentication downgraded from fido2 to sms factor and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the authentication downgraded from fido2 to sms factor alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate authentication downgraded from fido2 to sms factor and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with authentication downgraded from fido2 to sms factor using the least disruptive control and preserve evidence.
+  - Remediate the root cause for authentication downgraded from fido2 to sms factor, rotate exposed credentials, and document the validation outcome.

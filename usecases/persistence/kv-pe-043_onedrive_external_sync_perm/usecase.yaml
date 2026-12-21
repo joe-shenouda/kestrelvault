@@ -1,0 +1,50 @@
+id: KV-PE-043
+guid: 33333333-3333-5333-8333-000000000043
+name: Persistent Anonymous Sharing Link Created on Sensitive Folder
+version: 1.0.0
+status: production
+description: Persistent Anonymous Sharing Link Created on Sensitive Folder. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where OfficeWorkload in~ ("SharePoint", "OneDrive")
+  | where Operation has_any ("AnonymousLinkCreated", "SharingLinkCreated", "AddedToSecureLink", "SharingSet")
+  | where Parameters has_any ("Anonymous", "Anyone", "External") or tostring(Event_Data) has_any ("Anonymous", "Anyone", "External")
+  | project TimeGenerated, UserId, ClientIP, Operation, OfficeObjectId, Site_Url, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+- entity_type: URL
+  field_mappings:
+  - identifier: Url
+    column_name: Site_Url
+tuning:
+  watchlists: []
+  exclusion_guidance: Anonymous links are disabled for sensitive sites; approved external sharing must use expiring, audited links.
+response:
+  triage_steps:
+  - Review the persistent anonymous sharing link created on sensitive folder alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate persistent anonymous sharing link created on sensitive folder and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with persistent anonymous sharing link created on sensitive folder using the least disruptive control and preserve evidence.
+  - Remediate the root cause for persistent anonymous sharing link created on sensitive folder, rotate exposed credentials, and document the validation outcome.

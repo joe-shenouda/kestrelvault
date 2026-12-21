@@ -1,0 +1,49 @@
+id: KV-LM-038
+guid: 55555555-5555-5555-8555-000000000038
+name: RDP Logon Using Restricted Admin Mode From Workstation
+version: 1.0.0
+status: production
+description: RDP Logon Using Restricted Admin Mode From Workstation. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 4624 and LogonType == 10
+  | where RestrictedAdminMode has_any ("1", "true", "True", "Yes", "yes")
+  | project TimeGenerated, Computer, TargetUserName, IpAddress, Workstation, LogonType, RestrictedAdminMode
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: TargetUserName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IpAddress
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Restricted Admin is disabled by policy unless a break-glass exception is approved for a specific jump host.
+response:
+  triage_steps:
+  - Review the rdp logon using restricted admin mode from workstation network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for rdp logon using restricted admin mode from workstation.

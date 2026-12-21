@@ -1,0 +1,37 @@
+id: KV-LM-002
+guid: 55555555-5555-5555-8555-000000000002
+name: WMI Invoked to Spawn Process on Remote Host
+version: 1.0.0
+status: production
+description: Near-real-time detection of WMIC or PowerShell WMI commands targeting remote hosts for process creation.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where (FileName =~ "wmic.exe" and ProcessCommandLine has "/node:" and ProcessCommandLine has "process call create")
+     or (FileName in~ ("powershell.exe", "pwsh.exe") and ProcessCommandLine has_any ("Invoke-WmiMethod", "Invoke-CimMethod") and ProcessCommandLine has "ComputerName")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude approved IT administration jump hosts by DeviceName.
+response:
+  triage_steps:
+  - Identify the target remote hostname from ProcessCommandLine and inspect both endpoints.
+  containment_steps:
+  - Isolate source and target hosts and revoke compromised credentials.

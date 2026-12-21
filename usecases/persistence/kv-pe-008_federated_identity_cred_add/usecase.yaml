@@ -1,0 +1,43 @@
+id: KV-PE-008
+guid: 33333333-3333-5333-8333-000000000008
+name: Federated Identity Credential Added to App Registration
+version: 1.0.0
+status: production
+description: Alerts when an external OIDC federated identity credential is attached to an Entra ID application.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedCallers = _GetWatchlist('kv_approved_automation') | project Actor = tostring(PrincipalName);
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName has "federated identity credential"
+  | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+  | extend TargetApp = tostring(TargetResources[0].displayName)
+  | where Actor !in~ (ApprovedCallers)
+  | project TimeGenerated, Actor, OperationName, TargetApp
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+tuning:
+  watchlists:
+  - kv_approved_automation
+  exclusion_guidance: Register authorized Terraform or IaC deployment principals in kv_approved_automation.
+response:
+  triage_steps:
+  - Inspect the added issuer URL and subject claim on TargetApp.
+  containment_steps:
+  - Remove the unauthorized federated credential and audit recent token issuance.

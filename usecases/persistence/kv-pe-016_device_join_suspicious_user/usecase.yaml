@@ -1,0 +1,52 @@
+id: KV-PE-016
+guid: 33333333-3333-5333-8333-000000000016
+name: Unmanaged Personal Device Registered After Risky Sign-In
+version: 1.0.0
+status: production
+description: Unmanaged Personal Device Registered After Risky Sign-In. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let RiskySignIns = SigninLogs
+  | where TimeGenerated > ago(2h) and ResultType == "0"
+  | where RiskLevelDuringSignIn in~ ("medium", "high") or RiskEventTypes_V2 has_any ("unfamiliarFeatures", "newCountry")
+  | project SignInTime = TimeGenerated, UserPrincipalName = tolower(UserPrincipalName), SignInIP = IPAddress;
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Register device", "Add registered device", "Add registered owner to device", "Register owner")
+  | extend Actor = tolower(tostring(InitiatedBy.user.userPrincipalName)), ActorIP = tostring(InitiatedBy.user.ipAddress), DeviceName = tostring(TargetResources[0].displayName)
+  | join kind=inner (RiskySignIns) on $left.Actor == $right.UserPrincipalName
+  | where TimeGenerated between (SignInTime .. (SignInTime + 1h))
+  | project TimeGenerated, Actor, ActorIP, DeviceName, OperationName, SignInTime, SignInIP
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved BYOD enrollment after a risky sign-in needs a documented conditional-access exception and device attestation.
+response:
+  triage_steps:
+  - Verify with the account owner whether the unmanaged personal device registered after risky sign-in activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unmanaged personal device registered after risky sign-in.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with unmanaged personal device registered after risky sign-in, and block confirmed malicious infrastructure.

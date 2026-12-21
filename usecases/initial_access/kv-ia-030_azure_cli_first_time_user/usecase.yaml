@@ -1,0 +1,49 @@
+id: KV-IA-030
+guid: 11111111-1111-5111-8111-000000000030
+name: First-Time Azure CLI or PowerShell Authentication by Standard User
+version: 1.0.0
+status: production
+description: First-Time Azure CLI or PowerShell Authentication by Standard User. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where AppDisplayName has_any ("Azure CLI", "Microsoft Azure PowerShell", "Azure PowerShell")
+  | where RiskLevelDuringSignIn in~ ("medium", "high") or RiskEventTypes_V2 has_any ("unfamiliarFeatures", "newCountry")
+  | extend ASN = tostring(AutonomousSystemNumber)
+  | where isnotempty(ASN) and ASN !in (TrustedASNs)
+  | project TimeGenerated, UserPrincipalName, IPAddress, ASN, AppDisplayName, UserAgent, Location
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists:
+  - kv_trusted_asns
+  exclusion_guidance: Exclude verified administrative workflows matching first-time azure cli or powershell authentication by standard user and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the first-time azure cli or powershell authentication by standard user alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the first-time azure cli or powershell authentication by standard user event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to first-time azure cli or powershell authentication by standard user, then rotate credentials used on the host.

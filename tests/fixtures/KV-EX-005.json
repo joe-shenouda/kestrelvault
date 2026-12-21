@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-005",
+  "table": "DeviceProcessEvents",
+  "schema": "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, FolderPath:string, ProcessCommandLine:string, InitiatingProcessFileName:string, InitiatingProcessCommandLine:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"rclone.exe\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"copy\", \"explorer.exe\", \"explorer.exe\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.user\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"notepad.exe readme.txt\", \"explorer.exe\", \"explorer.exe\""
+  ]
+}

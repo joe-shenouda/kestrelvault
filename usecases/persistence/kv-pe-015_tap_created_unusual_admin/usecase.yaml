@@ -1,0 +1,46 @@
+id: KV-PE-015
+guid: 33333333-3333-5333-8333-000000000015
+name: Temporary Access Pass Issued for Privileged Account
+version: 1.0.0
+status: production
+description: Temporary Access Pass Issued for Privileged Account. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Admin registered security info", "User registered security info", "User registered all security info")
+  | where tostring(TargetResources) has_any ("Temporary Access Pass", "TAP", "TemporaryAccessPass")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetUser = tostring(TargetResources[0].userPrincipalName)
+  | project TimeGenerated, Actor, ActorIP, TargetUser, OperationName, TargetDetails = tostring(TargetResources)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Helpdesk Temporary Access Pass issuance for privileged accounts requires manager approval and short TTL.
+response:
+  triage_steps:
+  - Verify with the account owner whether the temporary access pass issued for privileged account activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to temporary access pass issued for privileged account.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with temporary access pass issued for privileged account, and block confirmed malicious infrastructure.

@@ -1,0 +1,46 @@
+id: KV-LM-023
+guid: 55555555-5555-5555-8555-000000000023
+name: Group Policy Modified to Push Immediate Scheduled Task
+version: 1.0.0
+status: production
+description: Group Policy Modified to Push Immediate Scheduled Task. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID == 5136
+  | where ObjectType has_any ("groupPolicyContainer", "Group Policy Container")
+  | where Properties has_any ("Scheduled Tasks", "ImmediateTask", "ScheduledTask", "Task", "msFTA")
+  | project TimeGenerated, Computer, SubjectUserName, ObjectName, ObjectType, OperationType, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SubjectUserName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Group Policy changes must be linked to an approved GPO change ticket and originate from tier-0 administration hosts.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the group policy modified to push immediate scheduled task alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the group policy modified to push immediate scheduled task event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to group policy modified to push immediate scheduled task, then rotate credentials used on the host.

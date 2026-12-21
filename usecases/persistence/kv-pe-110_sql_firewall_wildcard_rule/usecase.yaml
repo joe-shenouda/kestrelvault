@@ -1,0 +1,46 @@
+id: KV-PE-110
+guid: 33333333-3333-5333-8333-000000000110
+name: Azure SQL Firewall Rule Added Allowing External IP Access
+version: 1.0.0
+status: production
+description: Azure SQL Firewall Rule Added Allowing External IP Access. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has "MICROSOFT.SQL/SERVERS/FIREWALLRULES/WRITE"
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | where tostring(Properties) has_any ("0.0.0.0", "255.255.255.255", "startIpAddress", "endIpAddress")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Azure SQL firewall rules must use narrow approved ranges; Allow Azure services or broad ranges require security exception.
+response:
+  triage_steps:
+  - Review the azure sql firewall rule added allowing external ip access network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure sql firewall rule added allowing external ip access.

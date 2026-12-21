@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-101",
+  "table": "AzureDiagnostics",
+  "schema": "(TimeGenerated:datetime, ResourceProvider:string, OperationName:string, ResultType:string, Resource:string, CallerIPAddress:string, identity_claim_upn_s:string, id_s:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign-resourceprovider\", \"BenignOperation\", \"0\", \"app-01\", \"benign-calleripaddress\", \"benign-identity-claim-upn-s\", \"benign-id-s\""
+  ]
+}

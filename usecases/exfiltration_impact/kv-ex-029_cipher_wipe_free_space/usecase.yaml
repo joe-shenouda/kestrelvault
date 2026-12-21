@@ -1,0 +1,39 @@
+id: KV-EX-029
+guid: 66666666-6666-5666-8666-000000000029
+name: Cipher Utility Invoked to Overwrite Deleted Disk Data
+version: 1.0.0
+status: production
+description: Cipher Utility Invoked to Overwrite Deleted Disk Data. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "cipher.exe"
+  | where ProcessCommandLine has_any ("/w", "/W")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Authorized disk sanitization must run from signed imaging media under a documented media-destruction procedure.
+response:
+  triage_steps:
+  - Review the cipher utility invoked to overwrite deleted disk data alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate cipher utility invoked to overwrite deleted disk data and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with cipher utility invoked to overwrite deleted disk data using the least disruptive control and preserve evidence.
+  - Remediate the root cause for cipher utility invoked to overwrite deleted disk data, rotate exposed credentials, and document the validation outcome.

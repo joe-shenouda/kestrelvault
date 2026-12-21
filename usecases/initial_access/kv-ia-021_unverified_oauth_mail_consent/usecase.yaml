@@ -1,0 +1,44 @@
+id: KV-IA-021
+guid: 11111111-1111-5111-8111-000000000021
+name: Unverified OAuth App Granted Mailbox Permissions
+version: 1.0.0
+status: production
+description: Alerts when a user consents to a non-approved application requesting mail read or send scopes.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- InitialAccess
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let ApprovedApps = _GetWatchlist('kv_approved_oauth_apps') | project AppDisplayName = tostring(AppDisplayName);
+  AuditLogs
+  | where TimeGenerated > ago(1h) and OperationName == "Consent to application" and Result == "success"
+  | extend UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName), AppName = tostring(TargetResources[0].displayName)
+  | where AppName !in~ (ApprovedApps)
+  | mv-expand Prop = TargetResources[0].modifiedProperties
+  | where tostring(Prop.displayName) == "ConsentAction.Permissions"
+  | where tostring(Prop.newValue) has_any ("Mail.Read", "Mail.ReadWrite", "Mail.Send")
+  | project TimeGenerated, UserPrincipalName, AppName, Permissions = tostring(Prop.newValue)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+tuning:
+  watchlists:
+  - kv_approved_oauth_apps
+  exclusion_guidance: Maintain sanctioned enterprise apps in kv_approved_oauth_apps.
+response:
+  triage_steps:
+  - Verify app publisher status and review recent mailbox access logs.
+  containment_steps:
+  - Revoke OAuth grant and disable the enterprise application.

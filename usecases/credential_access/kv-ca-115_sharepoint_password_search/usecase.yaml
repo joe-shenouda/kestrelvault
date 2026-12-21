@@ -1,0 +1,48 @@
+id: KV-CA-115
+guid: 22222222-2222-5222-8222-000000000115
+name: High-Volume SharePoint Search Queries for Credential Keywords
+version: 1.0.0
+status: production
+description: High-Volume SharePoint Search Queries for Credential Keywords. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where OfficeWorkload =~ "SharePoint"
+  | where Operation has_any ("Search", "SearchQuery")
+  | where Parameters has_any ("password", "passwd", "vpn", "secret", "credential", "token", "connection string")
+  | summarize Searches = count(), DistinctQueries = dcount(Parameters) by UserId, ClientIP
+  | where Searches >= 10
+  | project TimeGenerated = now(), UserId, ClientIP, Searches, DistinctQueries
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Data-loss investigations and eDiscovery queries must be approved and logged by the compliance team.
+response:
+  triage_steps:
+  - Compare the high-volume sharepoint search queries for credential keywords change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

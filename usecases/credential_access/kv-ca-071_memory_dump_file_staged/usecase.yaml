@@ -1,0 +1,40 @@
+id: KV-CA-071
+guid: 22222222-2222-5222-8222-000000000071
+name: Process Memory Dump File Written to Public or Temp Directory
+version: 1.0.0
+status: production
+description: Process Memory Dump File Written to Public or Temp Directory. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where ActionType =~ "FileCreated"
+  | where FileName endswith ".dmp" or FileName has_any ("lsass.dmp", "memory.dmp")
+  | where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\ProgramData\\", "\\AppData\\Local\\Temp\\")
+  | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, FileSize, SHA256
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: InitiatingProcessAccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching process memory dump file written to public or temp directory and record every approved exception in change control.
+response:
+  triage_steps:
+  - Validate the process memory dump file written to public or temp directory directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

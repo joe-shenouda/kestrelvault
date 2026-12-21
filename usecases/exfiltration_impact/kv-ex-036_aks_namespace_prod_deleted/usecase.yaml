@@ -1,0 +1,47 @@
+id: KV-EX-036
+guid: 66666666-6666-5666-8666-000000000036
+name: Production Kubernetes Namespace Deleted Unexpectedly
+version: 1.0.0
+status: production
+description: Production Kubernetes Namespace Deleted Unexpectedly. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Kubernetes Service
+tables:
+- AKSAudit
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AKSAudit
+  | where TimeGenerated > ago(1h)
+  | where Verb in~ ("delete", "deletecollection")
+  | where (tostring(ObjectRef.resource) =~ "namespaces" or RequestUri has "/namespaces/")
+  | extend Username = tostring(User.username), SourceIP = tostring(SourceIps[0]), Namespace = tostring(ObjectRef.name)
+  | where Namespace has_any ("prod", "production", "prd", "live")
+  | project TimeGenerated, Username, SourceIP, Namespace, Verb, RequestUri, StatusCode = tostring(ResponseStatus.code)
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Username
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: SourceIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Production namespace deletion is prohibited outside an approved incident command and GitOps rollback process.
+response:
+  triage_steps:
+  - Compare the production kubernetes namespace deleted unexpectedly control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to production kubernetes namespace deleted unexpectedly, then verify logging and alerts remain enabled.

@@ -1,0 +1,46 @@
+id: KV-PE-053
+guid: 33333333-3333-5333-8333-000000000053
+name: External Guest Added to Sensitive Private Teams Channel
+version: 1.0.0
+status: production
+description: External Guest Added to Sensitive Private Teams Channel. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where OfficeWorkload in~ ("MicrosoftTeams", "Teams")
+  | where Operation has_any ("MemberAdded", "AddMember", "ChannelMemberAdded", "AddedToChannel")
+  | where Parameters has_any ("#EXT#@", "Guest", "External") or tostring(Event_Data) has_any ("Guest", "#EXT#@")
+  | project TimeGenerated, UserId, ClientIP, Operation, TeamName, Parameters
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: External guests in private channels require team-owner approval and must be removed when the engagement ends.
+response:
+  triage_steps:
+  - Compare the external guest added to sensitive private teams channel change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

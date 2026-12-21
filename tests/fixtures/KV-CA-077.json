@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-077",
+  "table": "SecurityEvent",
+  "schema": "(Computer:string, EventID:int, IpAddress:string, Properties:string, ServiceName:string, Status:string, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"DC01\", 4769, \"203.0.113.10\", \"0x17\", \"krbtgt\", \"0x0\", \"attacker\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"APP01\", 99, \"192.0.2.20\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-servicename\", \"New\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

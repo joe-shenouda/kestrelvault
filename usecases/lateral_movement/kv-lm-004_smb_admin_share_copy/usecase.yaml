@@ -1,0 +1,40 @@
+id: KV-LM-004
+guid: 55555555-5555-5555-8555-000000000004
+name: Executable Written to Remote Administrative SMB Share
+version: 1.0.0
+status: production
+description: Executable Written to Remote Administrative SMB Share. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "robocopy.exe", "xcopy.exe")
+  | where ProcessCommandLine has_any ("C$", "ADMIN$", "IPC$")
+  | where ProcessCommandLine has_any ("copy ", "Copy-Item", ".exe", ".dll", ".ps1", ".bat", ".cmd")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching executable written to remote administrative smb share and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the executable written to remote administrative smb share network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for executable written to remote administrative smb share.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-034",
+  "table": "AADManagedIdentitySignInLogs",
+  "schema": "(AppId:string, ClientCredentialType:string, IPAddress:string, ManagedServiceIdentity:string, ResourceDisplayName:string, ResultType:string, ServicePrincipalName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"suspicious-appid\", \"suspicious-clientcredentialtype\", \"203.0.113.10\", \"suspicious-managedserviceidentity\", \"suspicious-resourcedisplayname\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-appid\", \"benign-clientcredentialtype\", \"192.0.2.20\", \"benign-managedserviceidentity\", \"benign-resourcedisplayname\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

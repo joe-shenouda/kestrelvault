@@ -1,0 +1,44 @@
+id: KV-EX-010
+guid: 66666666-6666-5666-8666-000000000010
+name: Azure Recovery Services Backup Vault Modified or Deleted
+version: 1.0.0
+status: production
+description: Azure Recovery Services Backup Vault Modified or Deleted. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
+  | where OperationNameValue has_any ("MICROSOFT.RECOVERYSERVICES/VAULTS/DELETE", "MICROSOFT.RECOVERYSERVICES/VAULTS/WRITE", "MICROSOFT.DATAPROTECTION/BACKUPVAULTS/DELETE", "MICROSOFT.DATAPROTECTION/BACKUPVAULTS/WRITE")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved backup configuration changes must flow through the backup platform pipeline and be linked to a change ticket.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the azure recovery services backup vault modified or deleted alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the azure recovery services backup vault modified or deleted event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to azure recovery services backup vault modified or deleted, then rotate credentials used on the host.

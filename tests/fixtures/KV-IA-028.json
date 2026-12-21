@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-028",
+  "table": "SigninLogs",
+  "schema": "(TimeGenerated:datetime, UserPrincipalName:string, IPAddress:string, ResultType:string, AppDisplayName:string, AutonomousSystemNumber:string, AuthenticationProtocol:string, OriginalRequestId:string, RiskLevelDuringSignIn:string, LocationDetails:dynamic, DeviceDetail:dynamic, AADTenantId:string, AppOwnerTenantId:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"attacker@contoso.com\", \"203.0.113.10\", \"0\", \"Microsoft Office\", \"suspicious-autonomoussystemnumber\", \"deviceCode\", \"suspicious-originalrequestid\", \"suspicious-risklevelduringsignin\", dynamic({\"countryOrRegion\":\"IR\",\"city\":\"Tehran\"}), dynamic({\"isCompliant\":false,\"isManaged\":false,\"operatingSystem\":\"Windows 10\",\"browser\":\"Chrome\",\"deviceId\":\"device-001\",\"trustType\":\"AzureAD\",\"countryOrRegion\":\"IR\"}), \"suspicious-aadtenantid\", \"suspicious-appownertenantid\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\", \"192.0.2.20\", \"0\", \"Microsoft Excel\", \"benign-autonomoussystemnumber\", \"oAuth2\", \"benign-originalrequestid\", \"benign-risklevelduringsignin\", dynamic({\"countryOrRegion\":\"NL\",\"city\":\"Amsterdam\"}), dynamic({\"isCompliant\":true,\"isManaged\":true,\"operatingSystem\":\"Windows 11\",\"browser\":\"Edge\",\"deviceId\":\"device-900\",\"trustType\":\"AzureAD\",\"countryOrRegion\":\"NL\"}), \"benign-aadtenantid\", \"benign-appownertenantid\""
+  ]
+}

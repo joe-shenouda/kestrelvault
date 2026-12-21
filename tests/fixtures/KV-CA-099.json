@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-099",
+  "table": "SecurityEvent",
+  "schema": "(Attributes:string, CACertificateHash:string, CertificateDatabaseHash:string, Computer:string, EventID:int, IpAddress:string, Status:string, SubjectKeyIdentifier:string, TargetUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"SAN=administrator subjectAltName,dNSName=dc01\", \"suspicious-cacertificatehash\", \"suspicious-certificatedatabasehash\", \"DC01\", 4768, \"203.0.113.10\", \"0x0\", \"suspicious-subjectkeyidentifier\", \"attacker\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"dNSName=app.contoso.com\", \"benign-cacertificatehash\", \"benign-certificatedatabasehash\", \"APP01\", 99, \"192.0.2.20\", \"New\", \"benign-subjectkeyidentifier\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

@@ -1,0 +1,47 @@
+id: KV-EX-034
+guid: 66666666-6666-5666-8666-000000000034
+name: Anomalous Bulk Deletion of Entra ID User Accounts
+version: 1.0.0
+status: production
+description: Anomalous Bulk Deletion of Entra ID User Accounts. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result =~ "success"
+  | where OperationName has_any ("Delete user", "Hard Delete user")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress)
+  | summarize Deletions = count() by Actor, ActorIP
+  | where Deletions >= 5
+  | project TimeGenerated = now(), Actor, ActorIP, Deletions
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved tenant cleanup and bulk offboarding must use the HR provisioning service principal and documented batch IDs.
+response:
+  triage_steps:
+  - Verify with the account owner whether the anomalous bulk deletion of entra id user accounts activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to anomalous bulk deletion of entra id user accounts.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with anomalous bulk deletion of entra id user accounts, and block confirmed malicious infrastructure.

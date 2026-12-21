@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-037",
+  "table": "SecurityEvent",
+  "schema": "(AccountName:string, EventID:int, Properties:string, SubjectUserName:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"attacker\", 1644, \"objectClass\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign.user\", 99, \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

@@ -1,0 +1,43 @@
+id: KV-PE-036
+guid: 33333333-3333-5333-8333-000000000036
+name: Power Automate Flow Created Exporting Mail or Files Externally
+version: 1.0.0
+status: production
+description: Identifies newly created or modified Power Automate flows using HTTP or external mail connectors.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h) and OfficeWorkload =~ "MicrosoftFlow"
+  | where Operation in~ ("CreateFlow", "EditFlow")
+  | where tostring(Parameters) has_any ("shared_office365", "shared_onedriveforbusiness", "Http")
+  | project TimeGenerated, UserId, ClientIP, Operation, OfficeObjectId
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude sanctioned Power Platform developer accounts via watchlist.
+response:
+  triage_steps:
+  - Inspect the flow definition in Power Platform Admin Center for external destination URLs.
+  containment_steps:
+  - Disable the flow and review the owner's recent sign-in activity.

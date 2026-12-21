@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-LM-038",
+  "table": "SecurityEvent",
+  "schema": "(Computer:string, EventID:int, IpAddress:string, LogonType:int, RestrictedAdminMode:string, TargetUserName:string, TimeGenerated:datetime, Workstation:string)",
+  "positive_rows": [
+    "\"DC01\", 4624, \"203.0.113.10\", 10, \"1\", \"attacker\", datetime(2026-01-01T10:00:00Z), \"suspicious-workstation\""
+  ],
+  "negative_rows": [
+    "\"APP01\", 99, \"192.0.2.20\", 99, \"0\", \"benign.user\", datetime(2026-01-01T10:05:00Z), \"benign-workstation\""
+  ]
+}

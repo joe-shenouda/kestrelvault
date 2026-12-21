@@ -1,0 +1,39 @@
+id: KV-LM-003
+guid: 55555555-5555-5555-8555-000000000003
+name: PowerShell Remoting Initiated From Non-Admin Workstation
+version: 1.0.0
+status: production
+description: PowerShell Remoting Initiated From Non-Admin Workstation. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "winrs.exe", "wsmprovhost.exe")
+  | where ProcessCommandLine has_any ("Enter-PSSession", "New-PSSession", "Invoke-Command", "-ComputerName", "winrs -r:", "wsman")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved tier-0 administration jump hosts and automation service accounts can be allow-listed by DeviceName and account.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the powershell remoting initiated from non-admin workstation alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the powershell remoting initiated from non-admin workstation event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to powershell remoting initiated from non-admin workstation, then rotate credentials used on the host.

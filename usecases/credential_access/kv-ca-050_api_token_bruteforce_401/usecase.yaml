@@ -1,0 +1,42 @@
+id: KV-CA-050
+guid: 22222222-2222-5222-8222-000000000050
+name: High-Frequency HTTP 401 Failures Against Cloud Management API
+version: 1.0.0
+status: production
+description: High-Frequency HTTP 401 Failures Against Cloud Management API. The rule analyzes ApiManagementGatewayLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure API Management
+tables:
+- ApiManagementGatewayLogs
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  ApiManagementGatewayLogs
+  | where TimeGenerated > ago(1h)
+  | where ResponseCode == 401
+  | summarize Failures = count(), Operations = dcount(OperationName), Subscriptions = dcount(tostring(ApimSubscriptionId)), Urls = dcount(Url) by CallerIpAddress
+  | where Failures >= 25
+  | project TimeGenerated = now(), CallerIpAddress, Failures, Operations, Subscriptions, Urls
+entity_mappings:
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching high-frequency http 401 failures against cloud management api and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the high-frequency http 401 failures against cloud management api network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for high-frequency http 401 failures against cloud management api.

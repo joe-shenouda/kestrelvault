@@ -1,0 +1,3 @@
+[submodule "vendor/KQLAnalyzer"]
+	path = vendor/KQLAnalyzer
+	url = https://github.com/FalconForceTeam/KQLAnalyzer.git

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-CA-106",
+  "table": "AKSAudit",
+  "schema": "(ObjectRef:dynamic, RequestUri:string, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, Verb:string)",
+  "positive_rows": [
+    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"prod\",\"namespace\":\"default\"}), \"secrets\", dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"list\""
+  ],
+  "negative_rows": [
+    "dynamic({\"resource\":\"pods\",\"name\":\"app-01\",\"namespace\":\"default\"}), \"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"get\""
+  ]
+}

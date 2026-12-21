@@ -1,0 +1,45 @@
+id: KV-CA-120
+guid: 22222222-2222-5222-8222-000000000120
+name: Workspace Shared Keys Listed by Non-Security Administrator
+version: 1.0.0
+status: production
+description: Workspace Shared Keys Listed by Non-Security Administrator. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has_any ("MICROSOFT.OPERATIONALINSIGHTS/WORKSPACES/SHAREDKEYS/ACTION", "MICROSOFT.OPERATIONALINSIGHTS/WORKSPACES/LISTKEYS/ACTION")
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, OperationNameValue, ActivityStatusValue
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Agent onboarding automation should use least-privilege identities and be registered in kv_approved_automation.
+response:
+  triage_steps:
+  - Review the workspace shared keys listed by non-security administrator alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate workspace shared keys listed by non-security administrator and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with workspace shared keys listed by non-security administrator using the least disruptive control and preserve evidence.
+  - Remediate the root cause for workspace shared keys listed by non-security administrator, rotate exposed credentials, and document the validation outcome.

@@ -1,0 +1,41 @@
+id: KV-CA-074
+guid: 22222222-2222-5222-8222-000000000074
+name: Suspicious Script Continuously Polling System Clipboard
+version: 1.0.0
+status: production
+description: Suspicious Script Continuously Polling System Clipboard. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: Medium
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe")
+  | where ProcessCommandLine has_any ("Get-Clipboard", "clip.exe", "xclip", "xsel", "Windows.Forms.Clipboard")
+  | summarize Polls = count(), Commands = make_set(ProcessCommandLine, 3) by DeviceName, AccountName
+  | where Polls >= 3
+  | project Timestamp = now(), DeviceName, AccountName, Polls, Commands
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching suspicious script continuously polling system clipboard and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the suspicious script continuously polling system clipboard alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the suspicious script continuously polling system clipboard event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to suspicious script continuously polling system clipboard, then rotate credentials used on the host.

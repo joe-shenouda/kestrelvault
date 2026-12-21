@@ -1,0 +1,36 @@
+id: KV-PE-085
+guid: 33333333-3333-5333-8333-000000000085
+name: Remote Desktop Service Enabled Locally on Workstation
+version: 1.0.0
+status: production
+description: Remote Desktop Service Enabled Locally on Workstation. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceRegistryEvents
+query: |
+  DeviceRegistryEvents
+  | where RegistryKey has "\\Terminal Server"
+  | where RegistryValueName =~ "fDenyTSConnections"
+  | where RegistryValueData == "0"
+  | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching remote desktop service enabled locally on workstation and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the remote desktop service enabled locally on workstation alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the remote desktop service enabled locally on workstation event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to remote desktop service enabled locally on workstation, then rotate credentials used on the host.

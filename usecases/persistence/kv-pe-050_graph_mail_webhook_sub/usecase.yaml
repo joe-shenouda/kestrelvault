@@ -1,0 +1,46 @@
+id: KV-PE-050
+guid: 33333333-3333-5333-8333-000000000050
+name: Suspicious Graph Change Notification Subscription on Mailbox
+version: 1.0.0
+status: production
+description: Suspicious Graph Change Notification Subscription on Mailbox. The rule analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Graph Activity Logs
+tables:
+- MicrosoftGraphActivityLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  MicrosoftGraphActivityLogs
+  | where TimeGenerated > ago(1h)
+  | where RequestMethod =~ "POST"
+  | where RequestUri has_any ("/subscriptions", "/changeNotifications")
+  | where Scopes has_any ("Mail.Read", "Mail.ReadWrite", "Mail.Send")
+  | project TimeGenerated, UserId, IPAddress, AppId, RequestUri, Scopes, ResponseStatusCode
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved mail notification applications require Mail.Read application permissions and must be registered by the platform team.
+response:
+  triage_steps:
+  - Compare the suspicious graph change notification subscription on mailbox change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

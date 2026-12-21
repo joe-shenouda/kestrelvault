@@ -1,0 +1,39 @@
+id: KV-DE-011
+guid: 44444444-4444-5444-8444-000000000011
+name: Host Firewall Profile Disabled via Command Line
+version: 1.0.0
+status: production
+description: Host Firewall Profile Disabled via Command Line. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("netsh.exe", "powershell.exe", "pwsh.exe")
+  | where ProcessCommandLine has_any ("advfirewall set", "state off", "Set-NetFirewallProfile", "-Enabled False", "firewall disable")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching host firewall profile disabled via command line and record every approved exception in change control.
+response:
+  triage_steps:
+  - Review the host firewall profile disabled via command line network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for host firewall profile disabled via command line.

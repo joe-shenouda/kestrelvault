@@ -1,0 +1,37 @@
+id: KV-CA-051
+guid: 22222222-2222-5222-8222-000000000051
+name: Non-Browser Process Accessing Browser Credential Database
+version: 1.0.0
+status: production
+description: Near-real-time detection of non-browser executables targeting stored browser login databases.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- CredentialAccess
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceFileEvents
+query: |
+  DeviceFileEvents
+  | where FileName in~ ("Login Data", "Web Data", "logins.json", "key4.db")
+  | where InitiatingProcessFileName !in~ ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "MsMpEng.exe")
+  | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine, FolderPath, FileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude sanctioned endpoint backup or DLP agent binaries by signed path.
+response:
+  triage_steps:
+  - Inspect InitiatingProcessCommandLine and outbound network activity from DeviceName.
+  containment_steps:
+  - Isolate endpoint and rotate browser-stored credentials and active cloud tokens.

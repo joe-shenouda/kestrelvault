@@ -1,0 +1,51 @@
+id,domain,slug,name,platform,kind
+KV-EX-001,exfiltration_impact,shadow_copy_delete_vssadmin,Volume Shadow Copies Deleted via Vssadmin or WMIC,m365,NRT
+KV-EX-002,exfiltration_impact,bcdedit_recovery_disabled,Windows Boot Recovery Disabled via Bcdedit,m365,NRT
+KV-EX-003,exfiltration_impact,wbadmin_backup_catalog_del,Windows Backup Catalog Deleted via Wbadmin,m365,NRT
+KV-EX-004,exfiltration_impact,mass_file_rename_ransomware,Rapid Mass File Modification Indicative of Ransomware,m365_with_sentinel,Scheduled
+KV-EX-005,exfiltration_impact,rclone_cloud_exfil_exec,Rclone Invoked to Sync Local Data to External Cloud,m365,NRT
+KV-EX-006,exfiltration_impact,archive_staging_large_dir,Archiver Compressing Sensitive Directories in Temp,m365,NRT
+KV-EX-007,exfiltration_impact,sharepoint_mass_file_download,Anomalous Bulk SharePoint or OneDrive File Downloads,m365_with_sentinel,Scheduled
+KV-EX-008,exfiltration_impact,exchange_mass_mail_export,Bulk Mailbox Export or PST Creation in Exchange,m365_with_sentinel,Scheduled
+KV-EX-009,exfiltration_impact,azure_storage_bulk_egress,High-Volume Blob Exfiltration to Untrusted External IP,sentinel,Scheduled
+KV-EX-010,exfiltration_impact,azure_backup_vault_deleted,Azure Recovery Services Backup Vault Modified or Deleted,sentinel,Scheduled
+KV-EX-011,exfiltration_impact,azure_backup_softdelete_off,Azure Backup Soft-Delete Protection Disabled,sentinel,Scheduled
+KV-EX-012,exfiltration_impact,sql_database_export_external,Azure SQL Database Exported to External Storage Account,sentinel,Scheduled
+KV-EX-013,exfiltration_impact,vm_disk_bulk_snapshot_copy,Multiple VM Disk Snapshots Exported Outside Subscription,sentinel,Scheduled
+KV-EX-014,exfiltration_impact,keyvault_purge_protection_off,Key Vault Soft-Delete or Purge Protection Tampered,sentinel,Scheduled
+KV-EX-015,exfiltration_impact,resource_group_mass_delete,Rapid Deletion of Multiple Azure Production Resources,sentinel,Scheduled
+KV-EX-016,exfiltration_impact,dns_tunneling_high_entropy,High-Volume Long Subdomain DNS Queries From Endpoint,m365_with_sentinel,Scheduled
+KV-EX-017,exfiltration_impact,curl_upload_archive_external,Curl or Wget Uploading Compressed Archive Externally,m365,NRT
+KV-EX-018,exfiltration_impact,mega_or_fileio_upload_cli,Endpoint Uploading Data to Anonymous File-Sharing Host,m365,NRT
+KV-EX-019,exfiltration_impact,usb_mass_file_copy_egress,High-Volume Sensitive Document Copy to Removable Media,m365_with_sentinel,Scheduled
+KV-EX-020,exfiltration_impact,personal_cloud_sync_install,Unapproved Consumer Cloud Sync Client Installed,m365,NRT
+KV-EX-021,exfiltration_impact,teams_mass_file_download,Bulk File Download Across Multiple Teams Channels,m365_with_sentinel,Scheduled
+KV-EX-022,exfiltration_impact,graph_api_bulk_mail_read,Enterprise App Reading High Volume of Mailboxes via Graph,m365_with_sentinel,Scheduled
+KV-EX-023,exfiltration_impact,powerbi_bulk_dataset_export,Anomalous Bulk Export of Sensitive Power BI Reports,m365_with_sentinel,Scheduled
+KV-EX-024,exfiltration_impact,github_private_repo_public,Private Organization Repository Changed to Public,sentinel,Scheduled
+KV-EX-025,exfiltration_impact,devops_mass_repo_clone,Single Account Cloning Unusual Number of Git Repositories,sentinel,Scheduled
+KV-EX-026,exfiltration_impact,sftp_scp_archive_outbound,SCP or SFTP Transferring Large Archive to External IP,m365,NRT
+KV-EX-027,exfiltration_impact,azcopy_external_storage_push,AzCopy Pushing Local Data to Unrecognized Storage Account,m365,NRT
+KV-EX-028,exfiltration_impact,aws_cli_s3_exfil_endpoint,AWS CLI Syncing Corporate Files to External S3 Bucket,m365,NRT
+KV-EX-029,exfiltration_impact,cipher_wipe_free_space,Cipher Utility Invoked to Overwrite Deleted Disk Data,m365,NRT
+KV-EX-030,exfiltration_impact,linux_shred_or_dd_wipe,Linux Shred or DD Invoked on Critical System Volumes,m365,NRT
+KV-EX-031,exfiltration_impact,database_service_mass_stop,Database or Backup Services Stopped Rapidly on Server,m365,NRT
+KV-EX-032,exfiltration_impact,ransom_note_file_created,Multiple Ransom Note Filenames Written Across Folders,m365,NRT
+KV-EX-033,exfiltration_impact,storage_container_mass_del,Bulk Deletion of Azure Storage Containers or Blobs,sentinel,Scheduled
+KV-EX-034,exfiltration_impact,entra_mass_user_deletion,Anomalous Bulk Deletion of Entra ID User Accounts,sentinel,Scheduled
+KV-EX-035,exfiltration_impact,intune_mass_device_wipe,Multiple Corporate Devices Issued Remote Wipe Command,sentinel,Scheduled
+KV-EX-036,exfiltration_impact,aks_namespace_prod_deleted,Production Kubernetes Namespace Deleted Unexpectedly,sentinel,Scheduled
+KV-EX-037,exfiltration_impact,cosmosdb_account_deleted,Azure Cosmos DB Production Account Deletion Initiated,sentinel,Scheduled
+KV-EX-038,exfiltration_impact,sharepoint_site_mass_delete,Bulk Deletion of SharePoint Files or Document Libraries,m365_with_sentinel,Scheduled
+KV-EX-039,exfiltration_impact,onedrive_external_share_burst,Single User Sharing Bulk Files With External Domains,m365_with_sentinel,Scheduled
+KV-EX-040,exfiltration_impact,email_large_attachment_burst,User Sending Unusual Volume of Large External Attachments,m365_with_sentinel,Scheduled
+KV-EX-041,exfiltration_impact,webhook_discord_telegram_post,Endpoint Posting Data to Chat Bot Webhook API,m365,NRT
+KV-EX-042,exfiltration_impact,ftp_cleartext_bulk_upload,Cleartext FTP Client Uploading Files to External Host,m365,NRT
+KV-EX-043,exfiltration_impact,bitlocker_key_recovery_abuse,Bulk Retrieval of BitLocker Recovery Keys From Entra ID,sentinel,Scheduled
+KV-EX-044,exfiltration_impact,disk_encryption_forced_cli,Unauthorized Manage-BDE or Encryption Tool Invoked,m365,NRT
+KV-EX-045,exfiltration_impact,hyperv_vm_mass_shutdown,Multiple Virtual Machines Force-Stopped via PowerShell,m365,NRT
+KV-EX-046,exfiltration_impact,dns_zone_deleted_azure,Public Azure DNS Zone Deleted Outside Change Window,sentinel,Scheduled
+KV-EX-047,exfiltration_impact,vnet_gateway_deleted_azure,Azure VPN or ExpressRoute Gateway Deleted Unexpectedly,sentinel,Scheduled
+KV-EX-048,exfiltration_impact,storage_encryption_key_revoke,Customer-Managed Key Revoked on Production Storage,sentinel,Scheduled
+KV-EX-049,exfiltration_impact,ediscovery_bulk_pst_download,Large eDiscovery Export Downloaded From Untrusted IP,m365_with_sentinel,Scheduled
+KV-EX-050,exfiltration_impact,cloud_vm_cryptominer_scale,Sudden Provisioning of High-Core GPU VMs in Unusual Region,sentinel,Scheduled

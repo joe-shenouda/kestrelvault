@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-IA-101",
+  "table": "StorageBlobLogs",
+  "schema": "(TimeGenerated:datetime, AuthenticationType:string, OperationName:string, AccountName:string, CallerIpAddress:string)",
+  "positive_rows": [
+    "datetime(2026-01-01T10:00:00Z), \"Anonymous\", \"GetBlob\", \"attacker\", \"203.0.113.10\""
+  ],
+  "negative_rows": [
+    "datetime(2026-01-01T10:05:00Z), \"benign-authenticationtype\", \"BenignOperation\", \"benign.user\", \"192.0.2.20\""
+  ]
+}

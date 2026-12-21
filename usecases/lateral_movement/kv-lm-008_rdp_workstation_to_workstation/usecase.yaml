@@ -1,0 +1,47 @@
+id: KV-LM-008
+guid: 55555555-5555-5555-8555-000000000008
+name: Workstation Initiating RDP Connections to Multiple Peers
+version: 1.0.0
+status: production
+description: Workstation Initiating RDP Connections to Multiple Peers. Analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceNetworkEvents
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  DeviceNetworkEvents
+  | where Timestamp > ago(1h)
+  | where ActionType =~ "ConnectionSuccess"
+  | where InitiatingProcessFileName =~ "mstsc.exe"
+  | summarize Peers = dcount(RemoteIP), RemoteIPs = make_set(RemoteIP, 5), Connections = count() by DeviceName, AccountName = InitiatingProcessAccountName
+  | where Peers >= 3
+  | project Timestamp = now(), DeviceName, AccountName, Peers, RemoteIPs, Connections
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Helpdesk and jump-host workstations with approved multi-server RDP scope should be allow-listed by device name.
+response:
+  triage_steps:
+  - Review the workstation initiating rdp connections to multiple peers network event with the mapped host, source, and destination to determine whether the access was sanctioned.
+  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  containment_steps:
+  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
+  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for workstation initiating rdp connections to multiple peers.

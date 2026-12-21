@@ -1,0 +1,50 @@
+id: KV-PE-011
+guid: 33333333-3333-5333-8333-000000000011
+name: Permanent Active Privileged Role Bypassing PIM Eligibility
+version: 1.0.0
+status: production
+description: Permanent Active Privileged Role Bypassing PIM Eligibility. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- AuditLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  let SensitiveRoles = dynamic(["Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator", "Application Administrator", "Cloud Application Administrator", "User Access Administrator", "Exchange Administrator", "SharePoint Administrator", "Security Administrator", "Conditional Access Administrator"]);
+  AuditLogs
+  | where TimeGenerated > ago(1h) and Result == "success"
+  | where OperationName in~ ("Add member to role", "Add member to role outside of PIM (permanent)")
+  | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetUser = tostring(TargetResources[0].userPrincipalName)
+  | mv-expand Prop = TargetResources[0].modifiedProperties
+  | where tostring(Prop.displayName) == "Role.DisplayName"
+  | extend RoleName = trim('"', tostring(Prop.newValue))
+  | where RoleName in~ (SensitiveRoles)
+  | project TimeGenerated, Actor, ActorIP, TargetUser, RoleName, OperationName
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Actor
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ActorIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Standing privileged access should be replaced with PIM eligibility; documented break-glass accounts are the only exception.
+response:
+  triage_steps:
+  - Review the permanent active privileged role bypassing pim eligibility alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate permanent active privileged role bypassing pim eligibility and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with permanent active privileged role bypassing pim eligibility using the least disruptive control and preserve evidence.
+  - Remediate the root cause for permanent active privileged role bypassing pim eligibility, rotate exposed credentials, and document the validation outcome.

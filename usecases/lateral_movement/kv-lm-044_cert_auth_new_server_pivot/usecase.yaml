@@ -1,0 +1,45 @@
+id: KV-LM-044
+guid: 55555555-5555-5555-8555-000000000044
+name: Certificate Authentication Used on First-Time Server
+version: 1.0.0
+status: production
+description: Certificate Authentication Used on First-Time Server. Analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Entra ID
+tables:
+- SigninLogs
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SigninLogs
+  | where TimeGenerated > ago(1h) and ResultType == "0"
+  | where AuthenticationDetails has_any ("Certificate", "X509", "PKINIT", "Client Certificate") or AuthenticationMethodsUsed has "Certificate"
+  | where RiskLevelDuringSignIn in~ ("medium", "high") or RiskEventTypes_V2 has_any ("unfamiliarFeatures", "newCountry")
+  | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, AuthenticationDetails, RiskLevelDuringSignIn, Location
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserPrincipalName
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: IPAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Smart-card and certificate-based administrators should be baselined by device and network before tuning.
+response:
+  triage_steps:
+  - Validate the certificate authentication used on first-time server directory or certificate event against authorized administrative work and change records.
+  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  containment_steps:
+  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
+  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.

@@ -1,0 +1,11 @@
+{
+  "rule_id": "KV-EX-023",
+  "table": "PowerBIActivity",
+  "schema": "(Activity:string, ActorName:string, DatasetName:string, EventOriginalType:string, ReportName:string, SrcIpAddr:string, TimeGenerated:datetime)",
+  "positive_rows": [
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:00Z)"
+  ],
+  "negative_rows": [
+    "\"benign-activity\", \"benign.admin\", \"benign-datasetname\", \"benign-eventoriginaltype\", \"benign-reportname\", \"benign-srcipaddr\", datetime(2026-01-01T10:05:00Z)"
+  ]
+}

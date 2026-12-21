@@ -1,0 +1,40 @@
+id: KV-LM-042
+guid: 55555555-5555-5555-8555-000000000042
+name: MMC Launching Remote Management Session From Temp
+version: 1.0.0
+status: production
+description: MMC Launching Remote Management Session From Temp. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName =~ "mmc.exe"
+  | where ProcessCommandLine has_any ("/computer=", "/node:", "/a", "-Embedding")
+  | where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\AppData\\", "\\Downloads\\") or InitiatingProcessFileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "mshta.exe")
+  | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude verified administrative workflows matching mmc launching remote management session from temp and record every approved exception in change control.
+response:
+  triage_steps:
+  - Collect the process tree, command line, and signed parent for the mmc launching remote management session from temp alert on the mapped host.
+  - Review file origin, hash reputation, and outbound connections around the mmc launching remote management session from temp event to scope execution and lateral movement.
+  containment_steps:
+  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
+  - Remove the persistence artifact or quarantine the binary tied to mmc launching remote management session from temp, then rotate credentials used on the host.

@@ -1,0 +1,37 @@
+id: KV-PE-060
+guid: 33333333-3333-5333-8333-000000000060
+name: Persistent WMI Event Consumer Registered Outside Management
+version: 1.0.0
+status: production
+description: Near-real-time detection of command-line tools creating persistent WMI event filters or consumers.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe", "wmic.exe", "mofcomp.exe")
+  | where ProcessCommandLine has_any ("__EventFilter", "CommandLineEventConsumer", "ActiveScriptEventConsumer", "__FilterToConsumerBinding")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Exclude sanctioned endpoint management agents by signed InitiatingProcessFolderPath.
+response:
+  triage_steps:
+  - Query root\subscription on DeviceName to inspect the registered consumer payload.
+  containment_steps:
+  - Remove the malicious WMI subscription objects and isolate the endpoint.

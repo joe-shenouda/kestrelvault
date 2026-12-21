@@ -1,0 +1,37 @@
+id: KV-DE-001
+guid: 44444444-4444-5444-8444-000000000001
+name: Microsoft Defender Real-Time Monitoring Disabled
+version: 1.0.0
+status: production
+description: Near-real-time detection of PowerShell commands disabling Microsoft Defender real-time protection.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- DefenseEvasion
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("powershell.exe", "pwsh.exe")
+  | where ProcessCommandLine has "Set-MpPreference" and ProcessCommandLine has_any ("DisableRealtimeMonitoring", "DisableBehaviorMonitoring", "DisableIOAVProtection")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: Name
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: Ensure Tamper Protection is enabled; exclude only signed troubleshooting scripts.
+response:
+  triage_steps:
+  - Verify whether Tamper Protection blocked the change and inspect parent process lineage.
+  containment_steps:
+  - Isolate the endpoint and re-enable Defender real-time monitoring.

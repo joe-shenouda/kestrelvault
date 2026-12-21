@@ -1,0 +1,46 @@
+id: KV-PE-018
+guid: 33333333-3333-5333-8333-000000000018
+name: Unplanned Seamless SSO Account Modification Detected
+version: 1.0.0
+status: production
+description: Unplanned Seamless SSO Account Modification Detected. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Persistence
+required_data_connectors:
+- Windows Security Events via AMA
+tables:
+- SecurityEvent
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(1h)
+  | where EventID in (4724, 4742, 4738)
+  | where TargetUserName has_any ("AZUREADSSOACC", "AZUREADSSOACC$", "SeamlessSSO", "Seamless SSO")
+      or AccountName has_any ("AZUREADSSOACC", "AZUREADSSOACC$")
+  | project TimeGenerated, Computer, EventID, Activity, SubjectUserName, TargetUserName, AccountName, TargetSid, CommandLine
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: SubjectUserName
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: Computer
+tuning:
+  watchlists: []
+  exclusion_guidance: Entra Connect seamless SSO key rollover must be scheduled with the identity team and confirmed in change control.
+response:
+  triage_steps:
+  - Verify with the account owner whether the unplanned seamless sso account modification detected activity was expected, then compare source IP, ASN, device compliance, and authentication method.
+  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unplanned seamless sso account modification detected.
+  containment_steps:
+  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
+  - Reset credentials or remove the unauthorized grant or role associated with unplanned seamless sso account modification detected, and block confirmed malicious infrastructure.

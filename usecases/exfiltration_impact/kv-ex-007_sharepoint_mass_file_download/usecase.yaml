@@ -1,0 +1,47 @@
+id: KV-EX-007
+guid: 66666666-6666-5666-8666-000000000007
+name: Anomalous Bulk SharePoint or OneDrive File Downloads
+version: 1.0.0
+status: production
+description: Anomalous Bulk SharePoint or OneDrive File Downloads. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365_with_sentinel
+rule_kind: Scheduled
+severity: High
+tactics:
+- Exfiltration
+required_data_connectors:
+- Microsoft 365
+tables:
+- OfficeActivity
+schedule:
+  query_frequency: PT15M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  OfficeActivity
+  | where TimeGenerated > ago(1h)
+  | where OfficeWorkload in~ ("SharePoint", "OneDrive")
+  | where Operation in~ ("FileDownloaded", "FileSyncDownloadedFull", "FileAccessed", "FileDownloaded")
+  | summarize Downloads = count(), Files = dcount(OfficeObjectId), Sites = dcount(Site_Url) by UserId, ClientIP
+  | where Downloads >= 50 or Files >= 25
+  | project TimeGenerated = now(), UserId, ClientIP, Downloads, Files, Sites
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: UserId
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: ClientIP
+tuning:
+  watchlists: []
+  exclusion_guidance: Approved migration and eDiscovery accounts need a named service account and documented project scope.
+response:
+  triage_steps:
+  - Compare the anomalous bulk sharepoint or onedrive file downloads change with approved mailbox, Teams, or workflow administration for the mapped user.
+  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  containment_steps:
+  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
+  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.

@@ -1,0 +1,40 @@
+id: KV-LM-040
+guid: 55555555-5555-5555-8555-000000000040
+name: Unauthorized Ansible Execution Targeting Production Fleet
+version: 1.0.0
+status: production
+description: Unauthorized Ansible Execution Targeting Production Fleet. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: m365
+rule_kind: NRT
+severity: High
+tactics:
+- LateralMovement
+required_data_connectors:
+- Microsoft Defender XDR
+tables:
+- DeviceProcessEvents
+query: |
+  DeviceProcessEvents
+  | where FileName in~ ("ansible", "ansible-playbook", "ansible-playbook.exe", "ansible.exe", "ansible-pull", "python", "python3", "python.exe")
+  | where ProcessCommandLine has_any ("ansible-playbook", "ansible-pull", "ansible ")
+  | where ProcessCommandLine has_any ("-i ", "inventory", "prod", "production", "--limit", "playbook")
+  | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
+entity_mappings:
+- entity_type: Host
+  field_mappings:
+  - identifier: HostName
+    column_name: DeviceName
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: AccountName
+tuning:
+  watchlists: []
+  exclusion_guidance: CI/CD automation controllers and approved configuration-management accounts require a documented host and user exception.
+response:
+  triage_steps:
+  - Review the unauthorized ansible execution targeting production fleet alert with the mapped entities and confirm whether the triggering activity was authorized.
+  - Correlate surrounding telemetry for the same actor, host, or IP to validate unauthorized ansible execution targeting production fleet and determine scope.
+  containment_steps:
+  - Contain the affected entity associated with unauthorized ansible execution targeting production fleet using the least disruptive control and preserve evidence.
+  - Remediate the root cause for unauthorized ansible execution targeting production fleet, rotate exposed credentials, and document the validation outcome.

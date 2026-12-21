@@ -1,0 +1,45 @@
+id: KV-PE-120
+guid: 33333333-3333-5333-8333-000000000120
+name: Security Baseline Azure Policy Exemption Created at Broad Scope
+version: 1.0.0
+status: production
+description: Security Baseline Azure Policy Exemption Created at Broad Scope. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+platform: sentinel
+rule_kind: Scheduled
+severity: Medium
+tactics:
+- Persistence
+required_data_connectors:
+- Azure Activity
+tables:
+- AzureActivity
+schedule:
+  query_frequency: PT30M
+  query_period: PT1H
+  trigger_operator: GreaterThan
+  trigger_threshold: 0
+query: |
+  AzureActivity
+  | where TimeGenerated > ago(1h)
+  | where OperationNameValue has_any ("MICROSOFT.AUTHORIZATION/POLICYEXEMPTIONS/WRITE", "MICROSOFT.AUTHORIZATION/POLICYEXEMPTIONS/CREATE")
+  | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
+  | project TimeGenerated, Caller, CallerIpAddress, Resource, ResourceGroup, ResourceId, Properties
+entity_mappings:
+- entity_type: Account
+  field_mappings:
+  - identifier: FullName
+    column_name: Caller
+- entity_type: IP
+  field_mappings:
+  - identifier: Address
+    column_name: CallerIpAddress
+tuning:
+  watchlists: []
+  exclusion_guidance: Policy exemptions require the resource owner, security architecture approval, an expiry date, and a documented compensating control.
+response:
+  triage_steps:
+  - Compare the security baseline azure policy exemption created at broad scope control-plane event with an approved change ticket, pipeline run, or deployment window.
+  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  containment_steps:
+  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
+  - Restrict the caller or remove the role assignment tied to security baseline azure policy exemption created at broad scope, then verify logging and alerts remain enabled.
