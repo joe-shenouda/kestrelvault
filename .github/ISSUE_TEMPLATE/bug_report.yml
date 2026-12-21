@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a rule validation failure, compiler issue, fixture problem or CI/deployment bug.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the rule ID or tool command, expected vs actual behaviour and any error output.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Docker Compose version, KQLAnalyzer status and the affected tool or workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error logs
+      description: Redact tenant IDs, workspace names and any secrets before pasting.
+      render: shell
+    validations:
+      required: false
