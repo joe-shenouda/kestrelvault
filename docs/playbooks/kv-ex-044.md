@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unauthorized Manage-BDE or Encryption Tool Invoked. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Unauthorized Manage-BDE or Encryption Tool Invoked using DeviceProcessEvents (MITRE ATT&CK T1486), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Approved disk decommissioning and recovery operations must run from signed management scripts with a ticket.
 
 ## Analyst Triage Steps
-1. Assess the scope of the unauthorized manage-bde or encryption tool invoked event by identifying affected data, destinations, accounts, and recovery points.
-2. Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the source and destination of unauthorized manage-bde or encryption tool invoked, disable compromised accounts, and block external transfer endpoints.
-2. Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

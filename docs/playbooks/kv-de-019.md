@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-UAC Bypass Attempt via Auto-Elevated Utility. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT DefenseEvasion detection for UAC Bypass Attempt via Auto-Elevated Utility using DeviceProcessEvents (MITRE ATT&CK T1548.002), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching uac bypass attempt via auto-elevated utility and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Confirm whether the uac bypass attempt via auto-elevated utility change was approved and verify which security control, sensor, or policy was altered.
-2. Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Restore the tampered protection, logging, or policy setting tied to uac bypass attempt via auto-elevated utility and verify enforcement from the management plane.
-2. Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

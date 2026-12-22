@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000030
 name: On-Premises Privileged Group Membership Change Synced to Cloud
 version: 1.0.0
 status: production
-description: On-Premises Privileged Group Membership Change Synced to Cloud. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for On-Premises Privileged Group Membership Change Synced to Cloud using SecurityEvent (MITRE ATT&CK T1098.003), correlating Account (MemberName); Host (Computer).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Approved privileged group changes must flow through the AD change process on designated tier-0 administration hosts.
 response:
   triage_steps:
-  - Review the on-premises privileged group membership change synced to cloud alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate on-premises privileged group membership change synced to cloud and determine scope.
+  - Inspect the triggering SecurityEvent record(s) and pivot on MemberName, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with on-premises privileged group membership change synced to cloud using the least disruptive control and preserve evidence.
-  - Remediate the root cause for on-premises privileged group membership change synced to cloud, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

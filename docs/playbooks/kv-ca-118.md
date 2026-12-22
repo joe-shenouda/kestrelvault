@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Azure DevOps Service Connection Token Extracted via Pipeline. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Azure DevOps Service Connection Token Extracted via Pipeline using AzureDevOpsAuditing (MITRE ATT&CK T1552.001), correlating Account (ActorUPN); IP (IpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure DevOps
@@ -19,9 +19,9 @@ AzureDevOpsAuditing
 | where TimeGenerated > ago(1h)
 | where OperationName has_any ("ServiceConnection", "Authorization") or Area has_any ("ServiceConnection", "DistributedTask")
 | where Details has_any ("token", "secret", "service connection", "authorization", "pipeline")
-| summarize Events = count(), Projects = dcount(ProjectName) by ActorUPN, IpAddress
+| summarize TimeGenerated = max(TimeGenerated), Events = count(), Projects = dcount(ProjectName) by ActorUPN, IpAddress
 | where Events >= 2
-| project TimeGenerated = now(), ActorUPN, IpAddress, Events, Projects
+| project TimeGenerated, ActorUPN, IpAddress, Events, Projects
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ AzureDevOpsAuditing
 - **Guidance:** Only approved release pipelines may access production service connections from documented agent IP ranges.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the azure devops service connection token extracted via pipeline alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the azure devops service connection token extracted via pipeline event to scope execution and lateral movement.
+1. Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to azure devops service connection token extracted via pipeline, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

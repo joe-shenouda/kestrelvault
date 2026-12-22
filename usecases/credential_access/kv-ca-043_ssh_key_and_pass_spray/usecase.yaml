@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000043
 name: Cloud Linux Fleet Distributed SSH Authentication Spray
 version: 1.0.0
 status: production
-description: Cloud Linux Fleet Distributed SSH Authentication Spray. The rule analyzes Syslog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Cloud Linux Fleet Distributed SSH Authentication Spray using Syslog (MITRE ATT&CK T1552), correlating Host (CollectorHostName).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where ProcessName has "sshd"
   | where SyslogMessage has_any ("Failed password", "Invalid user", "Failed publickey", "Connection closed by authenticating user")
-  | summarize Failures = count(), Hosts = dcount(HostName), HostList = make_set(HostName, 5) by CollectorHostName
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Hosts = dcount(HostName), HostList = make_set(HostName, 5) by CollectorHostName
   | where Failures >= 50 and Hosts >= 2
-  | project TimeGenerated = now(), CollectorHostName, Failures, Hosts, HostList
+  | project TimeGenerated, CollectorHostName, Failures, Hosts, HostList
 entity_mappings:
 - entity_type: Host
   field_mappings:
@@ -39,8 +39,8 @@ tuning:
   exclusion_guidance: Exclude vulnerability scanners and jump hosts by dedicated collector hostname after change approval.
 response:
   triage_steps:
-  - Review the cloud linux fleet distributed ssh authentication spray network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering Syslog record(s) and pivot on CollectorHostName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for cloud linux fleet distributed ssh authentication spray.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting Syslog evidence for incident response, and add vetted exclusions only after owner sign-off.

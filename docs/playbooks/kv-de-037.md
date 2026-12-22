@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-High-Risk Cloud App Manually Marked Sanctioned. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for High-Risk Cloud App Manually Marked Sanctioned using AuditLogs (MITRE ATT&CK T1562.001), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -27,9 +27,9 @@ AuditLogs
 - **Guidance:** Cloud app sanction overrides require an application-governance review and a documented business owner.
 
 ## Analyst Triage Steps
-1. Review the high-risk cloud app manually marked sanctioned alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate high-risk cloud app manually marked sanctioned and determine scope.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Contain the affected entity associated with high-risk cloud app manually marked sanctioned using the least disruptive control and preserve evidence.
-2. Remediate the root cause for high-risk cloud app manually marked sanctioned, rotate exposed credentials, and document the validation outcome.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

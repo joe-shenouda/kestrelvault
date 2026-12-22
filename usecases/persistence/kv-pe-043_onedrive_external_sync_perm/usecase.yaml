@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000043
 name: Persistent Anonymous Sharing Link Created on Sensitive Folder
 version: 1.0.0
 status: production
-description: Persistent Anonymous Sharing Link Created on Sensitive Folder. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for Persistent Anonymous Sharing Link Created on Sensitive Folder using OfficeActivity (MITRE ATT&CK T1098), correlating Account (UserId); IP (ClientIP); URL (Site_Url).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -46,8 +46,8 @@ tuning:
   exclusion_guidance: Anonymous links are disabled for sensitive sites; approved external sharing must use expiring, audited links.
 response:
   triage_steps:
-  - Review the persistent anonymous sharing link created on sensitive folder alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate persistent anonymous sharing link created on sensitive folder and determine scope.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP, Site_Url to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with persistent anonymous sharing link created on sensitive folder using the least disruptive control and preserve evidence.
-  - Remediate the root cause for persistent anonymous sharing link created on sensitive folder, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

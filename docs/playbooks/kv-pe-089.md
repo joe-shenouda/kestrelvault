@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Windows Subsystem for Linux Used to Maintain Background Task. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Persistence detection for Windows Subsystem for Linux Used to Maintain Background Task using DeviceProcessEvents (MITRE ATT&CK T1547), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching windows subsystem for linux used to maintain background task and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the windows subsystem for linux used to maintain background task alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate windows subsystem for linux used to maintain background task and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with windows subsystem for linux used to maintain background task using the least disruptive control and preserve evidence.
-2. Remediate the root cause for windows subsystem for linux used to maintain background task, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

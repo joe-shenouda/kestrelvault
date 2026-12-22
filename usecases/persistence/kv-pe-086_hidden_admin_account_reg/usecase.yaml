@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000086
 name: Local Account Configured to Hide From Interactive Logon Screen
 version: 1.0.0
 status: production
-description: Local Account Configured to Hide From Interactive Logon Screen. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Local Account Configured to Hide From Interactive Logon Screen using DeviceRegistryEvents (MITRE ATT&CK T1564.002), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -31,8 +31,8 @@ tuning:
   exclusion_guidance: No local account should be hidden from the logon screen; any approved kiosk configuration needs a named account exception.
 response:
   triage_steps:
-  - Verify with the account owner whether the local account configured to hide from interactive logon screen activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to local account configured to hide from interactive logon screen.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with local account configured to hide from interactive logon screen, and block confirmed malicious infrastructure.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

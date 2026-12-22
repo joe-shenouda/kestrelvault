@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000039
 name: Mailbox or SharePoint Retention Policy Shortened
 version: 1.0.0
 status: production
-description: Mailbox or SharePoint Retention Policy Shortened. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled DefenseEvasion detection for Mailbox or SharePoint Retention Policy Shortened using OfficeActivity (MITRE ATT&CK T1562.008), correlating Account (UserId); IP (ClientIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Retention changes require legal-hold review and must not shorten retention below the compliance baseline.
 response:
   triage_steps:
-  - Compare the mailbox or sharepoint retention policy shortened change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

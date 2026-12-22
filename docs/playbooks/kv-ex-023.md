@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Anomalous Bulk Export of Sensitive Power BI Reports. Analyzes PowerBIActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Anomalous Bulk Export of Sensitive Power BI Reports using PowerBIActivity (MITRE ATT&CK T1530), correlating Account (ActorName); IP (SrcIpAddr).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Sentinel
@@ -18,9 +18,9 @@ Anomalous Bulk Export of Sensitive Power BI Reports. Analyzes PowerBIActivity te
 PowerBIActivity
 | where TimeGenerated > ago(1h)
 | where Activity has_any ("ExportReport", "ExportData", "Export", "Download") or EventOriginalType has_any ("ExportReport", "ExportData")
-| summarize Exports = count(), Reports = dcount(ReportName), Datasets = dcount(DatasetName) by ActorName, SrcIpAddr
+| summarize TimeGenerated = max(TimeGenerated), Exports = count(), Reports = dcount(ReportName), Datasets = dcount(DatasetName) by ActorName, SrcIpAddr
 | where Exports >= 20
-| project TimeGenerated = now(), ActorName, SrcIpAddr, Exports, Reports, Datasets
+| project TimeGenerated, ActorName, SrcIpAddr, Exports, Reports, Datasets
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ PowerBIActivity
 - **Guidance:** Approved reporting service accounts and scheduled subscriptions need a named user and IP exception.
 
 ## Analyst Triage Steps
-1. Review the anomalous bulk export of sensitive power bi reports network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering PowerBIActivity record(s) and pivot on ActorName, SrcIpAddr to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for anomalous bulk export of sensitive power bi reports.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting PowerBIActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

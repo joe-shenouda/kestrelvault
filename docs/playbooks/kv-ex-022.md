@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Enterprise App Reading High Volume of Mailboxes via Graph. Analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Enterprise App Reading High Volume of Mailboxes via Graph using MicrosoftGraphActivityLogs (MITRE ATT&CK T1098.001, T1114.002), correlating CloudApplication (AppId); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Graph Activity Logs
@@ -20,9 +20,9 @@ MicrosoftGraphActivityLogs
 | where RequestMethod =~ "GET"
 | where RequestUri has_any ("/users/", "/messages", "/mailFolders", "/mail")
 | where Scopes has_any ("Mail.Read", "Mail.ReadWrite")
-| summarize Requests = count(), Mailboxes = dcount(UserId), URIs = dcount(RequestUri) by AppId, IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Requests = count(), Mailboxes = dcount(UserId), URIs = dcount(RequestUri) by AppId, IPAddress
 | where Requests >= 500
-| project TimeGenerated = now(), AppId, IPAddress, Requests, Mailboxes, URIs
+| project TimeGenerated, AppId, IPAddress, Requests, Mailboxes, URIs
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ MicrosoftGraphActivityLogs
 - **Guidance:** Approved backup and compliance applications need application-owner approval and least-privilege Mail.Read scope.
 
 ## Analyst Triage Steps
-1. Compare the enterprise app reading high volume of mailboxes via graph change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering MicrosoftGraphActivityLogs record(s) and pivot on AppId, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting MicrosoftGraphActivityLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

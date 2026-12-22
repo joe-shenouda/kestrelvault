@@ -3,9 +3,10 @@
   "table": "AzureActivity",
   "schema": "(TimeGenerated:datetime, OperationNameValue:string, ActivityStatusValue:string, Caller:string, CallerIpAddress:string, SubscriptionId:string, ResourceGroup:string, Resource:string, Properties:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE\", \"Succeeded\", \"admin@contoso.com\", \"203.0.113.10\", \"sub-001\", \"rg-prod\", \"vm-01\", \"0x40810000 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 PreAuthType: 0 password\""
+    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE\", \"Succeeded\", \"compromised.admin@contoso.com\", \"198.51.100.71\", \"sub-prod-01\", \"rg-web\", \"nsg-web-prod/allow-rdp-any\", \"{\\\"destinationPortRange\\\":\\\"3389\\\",\\\"sourceAddressPrefix\\\":\\\"Internet\\\",\\\"access\\\":\\\"Allow\\\"}\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"MICROSOFT.COMPUTE/VIRTUALMACHINES/READ\", \"Success\", \"benign.admin@contoso.com\", \"192.0.2.20\", \"sub-001\", \"rg-approved\", \"app-01\", \"PreAuthType: 1 benign \\\"enabled\\\":true\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"MICROSOFT.NETWORK/NETWORKSECURITYGROUPS/SECURITYRULES/WRITE\", \"Succeeded\", \"net.admin@contoso.com\", \"192.0.2.20\", \"sub-prod-01\", \"rg-web\", \"nsg-web-prod/allow-https-corp\", \"{\\\"destinationPortRange\\\":\\\"443\\\",\\\"sourceAddressPrefix\\\":\\\"10.20.0.0/16\\\",\\\"access\\\":\\\"Allow\\\"}\""
+  ],
+  "behavioral": true
 }

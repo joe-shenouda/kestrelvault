@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Global Application Initialization Library Modified. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Persistence detection for Global Application Initialization Library Modified using DeviceRegistryEvents (MITRE ATT&CK T1546.010), correlating Host (DeviceName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceRegistryEvents
 - **Guidance:** AppInit_DLLs should remain empty; approved legacy applications require security approval and a signed DLL path.
 
 ## Analyst Triage Steps
-1. Review the global application initialization library modified alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate global application initialization library modified and determine scope.
+1. Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with global application initialization library modified using the least disruptive control and preserve evidence.
-2. Remediate the root cause for global application initialization library modified, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

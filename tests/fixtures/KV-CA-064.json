@@ -3,9 +3,10 @@
   "table": "DeviceFileEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"LogonSuccess\", \"shadow\", \"/etc/\", \"passwd\", \"attacker\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"lnx-app-01\", \"FileModified\", \"shadow\", \"/etc/\", \"python3\", \"www-data\", \"python3 -c import shutil; shutil.copy('/etc/shadow','/tmp/s')\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"lnx-app-01\", \"FileModified\", \"shadow\", \"/etc/\", \"passwd\", \"root\", \"/usr/bin/passwd jdoe\""
+  ],
+  "behavioral": true
 }

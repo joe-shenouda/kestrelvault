@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Bulk Dismissal of High-Severity Defender Cloud Alerts. Analyzes SecurityAlert telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Bulk Dismissal of High-Severity Defender Cloud Alerts using SecurityAlert (MITRE ATT&CK T1562.001), correlating CloudApplication (ProductName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Sentinel
@@ -18,9 +18,9 @@ Bulk Dismissal of High-Severity Defender Cloud Alerts. Analyzes SecurityAlert te
 SecurityAlert
 | where TimeGenerated > ago(1h)
 | where Status =~ "Dismissed" and AlertSeverity in~ ("High", "Critical")
-| summarize DismissedAlerts = count(), Rules = dcount(AlertName), Entities = dcount(CompromisedEntity) by ProductName
+| summarize TimeGenerated = max(TimeGenerated), DismissedAlerts = count(), Rules = dcount(AlertName), Entities = dcount(CompromisedEntity) by ProductName
 | where DismissedAlerts >= 5
-| project TimeGenerated = now(), ProductName, DismissedAlerts, Rules, Entities
+| project TimeGenerated, ProductName, DismissedAlerts, Rules, Entities
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ SecurityAlert
 - **Guidance:** Bulk alert triage must use documented suppression workflows instead of dismissing high-severity alerts.
 
 ## Analyst Triage Steps
-1. Confirm whether the bulk dismissal of high-severity defender cloud alerts change was approved and verify which security control, sensor, or policy was altered.
-2. Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+1. Inspect the triggering SecurityAlert record(s) and pivot on ProductName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Restore the tampered protection, logging, or policy setting tied to bulk dismissal of high-severity defender cloud alerts and verify enforcement from the management plane.
-2. Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting SecurityAlert evidence for incident response, and add vetted exclusions only after owner sign-off.

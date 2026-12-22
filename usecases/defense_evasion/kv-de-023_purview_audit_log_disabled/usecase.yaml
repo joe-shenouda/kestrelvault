@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000023
 name: Microsoft 365 Unified Audit Logging Disabled
 version: 1.0.0
 status: production
-description: Microsoft 365 Unified Audit Logging Disabled. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled DefenseEvasion detection for Microsoft 365 Unified Audit Logging Disabled using OfficeActivity (MITRE ATT&CK T1562.008), correlating Account (UserId); IP (ClientIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching microsoft 365 unified audit logging disabled and record every approved exception in change control.
 response:
   triage_steps:
-  - Confirm whether the microsoft 365 unified audit logging disabled change was approved and verify which security control, sensor, or policy was altered.
-  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Restore the tampered protection, logging, or policy setting tied to microsoft 365 unified audit logging disabled and verify enforcement from the management plane.
-  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

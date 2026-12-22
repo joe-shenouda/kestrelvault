@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-High-Volume Sensitive Document Copy to Removable Media. Analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for High-Volume Sensitive Document Copy to Removable Media using DeviceFileEvents (MITRE ATT&CK T1052.001), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -20,9 +20,9 @@ DeviceFileEvents
 | where ActionType in~ ("FileCreated", "FileRenamed")
 | where FolderPath matches regex @"^[D-Zd-z]:\\"
 | where FileName matches regex @"(?i)\.(docx?|xlsx?|pptx?|pdf|csv|zip|7z|rar|bak|sql|pst|key)$"
-| summarize Files = dcount(FileName), CopyOps = count(), Folders = dcount(FolderPath), SampleName = any(FileName) by DeviceName, AccountName = InitiatingProcessAccountName
+| summarize Timestamp = max(Timestamp), Files = dcount(FileName), CopyOps = count(), Folders = dcount(FolderPath), SampleName = any(FileName) by DeviceName, AccountName = InitiatingProcessAccountName
 | where Files >= 25 or CopyOps >= 50
-| project Timestamp = now(), DeviceName, AccountName, Files, CopyOps, Folders, SampleName
+| project Timestamp, DeviceName, AccountName, Files, CopyOps, Folders, SampleName
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ DeviceFileEvents
 - **Guidance:** Approved backup and offline-transfer workflows must use encrypted managed media and documented host exceptions.
 
 ## Analyst Triage Steps
-1. Review the high-volume sensitive document copy to removable media alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate high-volume sensitive document copy to removable media and determine scope.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the affected entity associated with high-volume sensitive document copy to removable media using the least disruptive control and preserve evidence.
-2. Remediate the root cause for high-volume sensitive document copy to removable media, rotate exposed credentials, and document the validation outcome.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

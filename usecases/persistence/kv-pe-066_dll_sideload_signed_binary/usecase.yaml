@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000066
 name: Signed Binary Loading Unsigned Library From Non-System Folder
 version: 1.0.0
 status: production
-description: Signed Binary Loading Unsigned Library From Non-System Folder. The rule analyzes DeviceImageLoadEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Signed Binary Loading Unsigned Library From Non-System Folder using DeviceImageLoadEvents (MITRE ATT&CK T1574.002), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Approved user-mode plugins and signed application updates should be allow-listed by DLL hash and folder.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the signed binary loading unsigned library from non-system folder alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the signed binary loading unsigned library from non-system folder event to scope execution and lateral movement.
+  - Inspect the triggering DeviceImageLoadEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to signed binary loading unsigned library from non-system folder, then rotate credentials used on the host.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceImageLoadEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

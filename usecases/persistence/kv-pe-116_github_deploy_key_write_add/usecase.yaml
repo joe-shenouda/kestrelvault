@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000116
 name: Write-Enabled Deploy Key or Webhook Added to Production Repo
 version: 1.0.0
 status: production
-description: Write-Enabled Deploy Key or Webhook Added to Production Repo. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for Write-Enabled Deploy Key or Webhook Added to Production Repo using AzureDevOpsAuditing (MITRE ATT&CK T1098.001), correlating Account (ActorUPN); IP (IpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Write-enabled deploy keys and production webhooks require repository-owner approval and must be scoped to a single repository.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the write-enabled deploy key or webhook added to production repo alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the write-enabled deploy key or webhook added to production repo event to scope execution and lateral movement.
+  - Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to write-enabled deploy key or webhook added to production repo, then rotate credentials used on the host.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

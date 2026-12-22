@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Single Account Cloning Unusual Number of Git Repositories. Analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Single Account Cloning Unusual Number of Git Repositories using AzureDevOpsAuditing (MITRE ATT&CK T1213.003), correlating Account (ActorUPN); IP (IpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure DevOps
@@ -18,9 +18,9 @@ Single Account Cloning Unusual Number of Git Repositories. Analyzes AzureDevOpsA
 AzureDevOpsAuditing
 | where TimeGenerated > ago(1h)
 | where OperationName has_any ("Clone", "Git", "Repository") or Details has_any ("clone", "Clone", "fetch")
-| summarize Clones = count(), Projects = dcount(ProjectName), Operations = dcount(OperationName) by ActorUPN, IpAddress
+| summarize TimeGenerated = max(TimeGenerated), Clones = count(), Projects = dcount(ProjectName), Operations = dcount(OperationName) by ActorUPN, IpAddress
 | where Clones >= 15
-| project TimeGenerated = now(), ActorUPN, IpAddress, Clones, Projects, Operations
+| project TimeGenerated, ActorUPN, IpAddress, Clones, Projects, Operations
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ AzureDevOpsAuditing
 - **Guidance:** Approved migration accounts and build mirrors should be allow-listed by account and agent IP.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the single account cloning unusual number of git repositories activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to single account cloning unusual number of git repositories.
+1. Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with single account cloning unusual number of git repositories, and block confirmed malicious infrastructure.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

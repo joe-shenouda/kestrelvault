@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000090
 name: Workstation Answering Broadcast Name Resolution to Capture Hashes
 version: 1.0.0
 status: production
-description: Workstation Answering Broadcast Name Resolution to Capture Hashes. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Workstation Answering Broadcast Name Resolution to Capture Hashes using SecurityEvent (MITRE ATT&CK T1557.001), correlating IP (IpAddress); Host (Workstation); Account (SampleUser).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,10 +26,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where EventID == 4624 and LogonType == 3 and AuthenticationPackageName =~ "NTLM"
   | where isnotempty(Workstation) and not(TargetUserName endswith "$")
-  | summarize Authentications = count(), Accounts = dcount(TargetUserName), AccountList = make_set(TargetUserName, 5) by IpAddress, Workstation
+  | summarize TimeGenerated = max(TimeGenerated), Authentications = count(), Accounts = dcount(TargetUserName), AccountList = make_set(TargetUserName, 5) by IpAddress, Workstation
   | where Accounts >= 3
   | extend SampleUser = tostring(AccountList[0])
-  | project TimeGenerated = now(), IpAddress, Workstation, SampleUser, Authentications, Accounts
+  | project TimeGenerated, IpAddress, Workstation, SampleUser, Authentications, Accounts
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -48,8 +48,8 @@ tuning:
   exclusion_guidance: Approved vulnerability scanners and print servers should authenticate from dedicated service accounts on allow-listed hosts.
 response:
   triage_steps:
-  - Review the workstation answering broadcast name resolution to capture hashes alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate workstation answering broadcast name resolution to capture hashes and determine scope.
+  - Inspect the triggering SecurityEvent record(s) and pivot on IpAddress, Workstation, SampleUser to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Contain the affected entity associated with workstation answering broadcast name resolution to capture hashes using the least disruptive control and preserve evidence.
-  - Remediate the root cause for workstation answering broadcast name resolution to capture hashes, rotate exposed credentials, and document the validation outcome.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

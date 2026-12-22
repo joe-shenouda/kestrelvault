@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Private Organization Repository Changed to Public. Analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Private Organization Repository Changed to Public using AzureDevOpsAuditing (MITRE ATT&CK T1213.003), correlating Account (ActorUPN); IP (IpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure DevOps
@@ -27,9 +27,9 @@ AzureDevOpsAuditing
 - **Guidance:** Repository visibility changes require organization-owner approval and are prohibited for production source without review.
 
 ## Analyst Triage Steps
-1. Review the private organization repository changed to public alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate private organization repository changed to public and determine scope.
+1. Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the affected entity associated with private organization repository changed to public using the least disruptive control and preserve evidence.
-2. Remediate the root cause for private organization repository changed to public, rotate exposed credentials, and document the validation outcome.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

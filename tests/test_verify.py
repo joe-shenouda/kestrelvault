@@ -234,6 +234,7 @@ def test_json_output_on_existing_catalog(capsys):
     assert payload["passed"] == 510
     assert payload["failed"] == 0
     assert payload["errors"] == 0
+    assert payload["warnings"] == 0
     assert len(payload["rules"]) == 510
     assert set(payload["rules"][0].keys()) == {"id", "path", "status", "quality", "errors"}
 

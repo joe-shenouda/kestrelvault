@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-New System Service Configured With Binary in Temp or User Path. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Persistence detection for New System Service Configured With Binary in Temp or User Path using DeviceProcessEvents (MITRE ATT&CK T1543.003), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching new system service configured with binary in temp or user path and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the new system service configured with binary in temp or user path alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the new system service configured with binary in temp or user path event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to new system service configured with binary in temp or user path, then rotate credentials used on the host.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

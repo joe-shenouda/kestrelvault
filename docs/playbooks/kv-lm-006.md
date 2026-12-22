@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Remote Windows Service Created via SC Utility. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT LateralMovement detection for Remote Windows Service Created via SC Utility using DeviceProcessEvents (MITRE ATT&CK T1543.003, T1569.002, T1570), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching remote windows service created via sc utility and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the remote windows service created via sc utility alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the remote windows service created via sc utility event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to remote windows service created via sc utility, then rotate credentials used on the host.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

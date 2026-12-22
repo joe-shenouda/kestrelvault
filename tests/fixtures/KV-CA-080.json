@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"dNSName=app.contoso.com\", \"APP01\", 99, \"192.0.2.20\", \"benign.admin@contoso.com\", \"benign.user\", \"User\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

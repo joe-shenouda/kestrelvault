@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Entra ID Conditional Access Policy Disabled or Deleted. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Entra ID Conditional Access Policy Disabled or Deleted using AuditLogs (MITRE ATT&CK T1562.001), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -28,9 +28,9 @@ AuditLogs
 - **Guidance:** Conditional Access policy changes must be made by approved identity administrators and linked to a change ticket.
 
 ## Analyst Triage Steps
-1. Compare the entra id conditional access policy disabled or deleted control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to entra id conditional access policy disabled or deleted, then verify logging and alerts remain enabled.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Curl or Wget Uploading Compressed Archive Externally. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Curl or Wget Uploading Compressed Archive Externally using DeviceProcessEvents (MITRE ATT&CK T1560.001, T1048.003), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -28,9 +28,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching curl or wget uploading compressed archive externally and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the curl or wget uploading compressed archive externally alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the curl or wget uploading compressed archive externally event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to curl or wget uploading compressed archive externally, then rotate credentials used on the host.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

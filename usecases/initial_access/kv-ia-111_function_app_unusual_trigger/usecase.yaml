@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000111
 name: Azure Function Admin Key Invocation From Unknown Network
 version: 1.0.0
 status: production
-description: Azure Function Admin Key Invocation From Unknown Network. The rule analyzes FunctionAppLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Azure Function Admin Key Invocation From Unknown Network using FunctionAppLogs (MITRE ATT&CK T1190, T1562.001), correlating Host (AppName).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -27,9 +27,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where Message has_any ("admin", "master key", "host key", "401", "403")
       or Level in~ ("Error", "Critical")
-  | summarize Invocations = count(), Functions = dcount(FunctionName), Instances = dcount(HostInstanceId) by AppName
+  | summarize TimeGenerated = max(TimeGenerated), Invocations = count(), Functions = dcount(FunctionName), Instances = dcount(HostInstanceId) by AppName
   | where Invocations >= 5
-  | project TimeGenerated = now(), AppName, Invocations, Functions, Instances
+  | project TimeGenerated, AppName, Invocations, Functions, Instances
 entity_mappings:
 - entity_type: Host
   field_mappings:
@@ -40,8 +40,8 @@ tuning:
   exclusion_guidance: Exclude approved key-rotation jobs and health probes by function name and scheduled window.
 response:
   triage_steps:
-  - Review the azure function admin key invocation from unknown network network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering FunctionAppLogs record(s) and pivot on AppName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure function admin key invocation from unknown network.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting FunctionAppLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

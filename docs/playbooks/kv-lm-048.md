@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Unusual Interactive Logon to Enterprise Backup Server. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Unusual Interactive Logon to Enterprise Backup Server using SecurityEvent (MITRE ATT&CK T1021), correlating Account (TargetUserName); IP (IpAddress); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -27,9 +27,9 @@ SecurityEvent
 - **Guidance:** Approved backup administrators connecting from documented jump hosts need an account and source IP exception.
 
 ## Analyst Triage Steps
-1. Review the unusual interactive logon to enterprise backup server alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate unusual interactive logon to enterprise backup server and determine scope.
+1. Inspect the triggering SecurityEvent record(s) and pivot on TargetUserName, IpAddress, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Contain the affected entity associated with unusual interactive logon to enterprise backup server using the least disruptive control and preserve evidence.
-2. Remediate the root cause for unusual interactive logon to enterprise backup server, rotate exposed credentials, and document the validation outcome.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

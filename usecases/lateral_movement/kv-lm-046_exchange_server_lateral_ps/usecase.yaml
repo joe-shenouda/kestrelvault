@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000046
 name: Remote PowerShell Session Opened to Exchange Server
 version: 1.0.0
 status: production
-description: Remote PowerShell Session Opened to Exchange Server. Analyzes W3CIISLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled LateralMovement detection for Remote PowerShell Session Opened to Exchange Server using W3CIISLog (MITRE ATT&CK T1021.006), correlating Account (csUserName); IP (cIP); Host (Computer).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where csUriStem has_any ("/powershell", "/PowerShell", "/wsman")
   | where csMethod =~ "POST"
-  | summarize Sessions = count(), Accounts = dcount(csUserName) by Computer, cIP, csUserName
+  | summarize TimeGenerated = max(TimeGenerated), Sessions = count(), Accounts = dcount(csUserName) by Computer, cIP, csUserName
   | where Sessions >= 3
-  | project TimeGenerated = now(), Computer, cIP, csUserName, Sessions, Accounts
+  | project TimeGenerated, Computer, cIP, csUserName, Sessions, Accounts
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -47,8 +47,8 @@ tuning:
   exclusion_guidance: Approved Exchange administration hosts and automation accounts should be allow-listed by source IP and account.
 response:
   triage_steps:
-  - Compare the remote powershell session opened to exchange server change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering W3CIISLog record(s) and pivot on csUserName, cIP, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting W3CIISLog evidence for incident response, and add vetted exclusions only after owner sign-off.

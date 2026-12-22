@@ -3,9 +3,10 @@
   "table": "DeviceRegistryEvents",
   "schema": "(ActionType:string, DeviceName:string, InitiatingProcessFileName:string, RegistryKey:string, RegistryValueData:string, RegistryValueName:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"LogonSuccess\", \"wkst-01\", \"explorer.exe\", \"sethc.exe\", \"powershell.exe -w hidden\", \"Debugger\", datetime(2026-01-01T10:00:00Z)"
+    "\"RegistryValueSet\", \"wkst-01\", \"reg.exe\", \"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\sethc.exe\", \"C:\\\\Windows\\\\System32\\\\cmd.exe\", \"Debugger\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
-    "\"LogonSuccess\", \"wkst-benign\", \"explorer.exe\", \"HKLM\\\\Software\\\\Vendor\\\\App\", \"enabled\", \"Setting\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"RegistryValueSet\", \"wkst-benign\", \"msiexec.exe\", \"HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Image File Execution Options\\\\myapp.exe\", \"1\", \"MitigationOptions\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

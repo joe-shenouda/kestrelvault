@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unexpected Binary Reading Stored Source Control Credentials. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Near-real-time CredentialAccess detection for Unexpected Binary Reading Stored Source Control Credentials using DeviceFileEvents (MITRE ATT&CK T1552.001), correlating Host (DeviceName); Account (InitiatingProcessAccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceFileEvents
 - **Guidance:** Exclude verified administrative workflows matching unexpected binary reading stored source control credentials and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the unexpected binary reading stored source control credentials alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the unexpected binary reading stored source control credentials event to scope execution and lateral movement.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to unexpected binary reading stored source control credentials, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

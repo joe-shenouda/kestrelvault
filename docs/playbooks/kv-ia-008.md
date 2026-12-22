@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Dormant User Account Sudden Interactive Sign-In. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Dormant User Account Sudden Interactive Sign-In using IdentityInfo, SigninLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -31,9 +31,9 @@ SigninLogs
 - **Guidance:** Exclude break-glass accounts and documented long-term leave accounts in a scoped exception.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the dormant user account sudden interactive sign-in activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to dormant user account sudden interactive sign-in.
+1. Inspect the triggering IdentityInfo, SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with dormant user account sudden interactive sign-in, and block confirmed malicious infrastructure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting IdentityInfo, SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

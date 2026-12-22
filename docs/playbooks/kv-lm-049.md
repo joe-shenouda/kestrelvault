@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Workstation Accessing Hypervisor Management Interface. Analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Workstation Accessing Hypervisor Management Interface using DeviceNetworkEvents (MITRE ATT&CK T1562.001), correlating Host (DeviceName); Account (AccountName); IP (RemoteIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -19,8 +19,8 @@ DeviceNetworkEvents
 | where Timestamp > ago(1h)
 | where ActionType =~ "ConnectionSuccess"
 | where RemoteUrl has_any ("vmware", "vcenter", "esxi", "hyper-v", "hyperv", "proxmox", "xen", "nutanix") or (RemotePort in (9443, 8006, 5985, 5986) and InitiatingProcessFileName in~ ("chrome.exe", "msedge.exe", "firefox.exe", "powershell.exe", "pwsh.exe", "curl.exe", "wsmprovhost.exe"))
-| summarize Connections = count(), Targets = dcount(RemoteUrl), HostList = make_set(RemoteUrl, 5) by DeviceName, AccountName = InitiatingProcessAccountName, RemoteIP
-| project Timestamp = now(), DeviceName, AccountName, RemoteIP, Connections, Targets, HostList
+| summarize Timestamp = max(Timestamp), Connections = count(), Targets = dcount(RemoteUrl), HostList = make_set(RemoteUrl, 5) by DeviceName, AccountName = InitiatingProcessAccountName, RemoteIP
+| project Timestamp, DeviceName, AccountName, RemoteIP, Connections, Targets, HostList
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ DeviceNetworkEvents
 - **Guidance:** Approved virtualization administrators should connect from dedicated management virtual desktops with named accounts.
 
 ## Analyst Triage Steps
-1. Review the workstation accessing hypervisor management interface alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate workstation accessing hypervisor management interface and determine scope.
+1. Inspect the triggering DeviceNetworkEvents record(s) and pivot on DeviceName, AccountName, RemoteIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Contain the affected entity associated with workstation accessing hypervisor management interface using the least disruptive control and preserve evidence.
-2. Remediate the root cause for workstation accessing hypervisor management interface, rotate exposed credentials, and document the validation outcome.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceNetworkEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

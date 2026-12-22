@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000030
 name: Service Principal Client Secret Brute-Force Attempts
 version: 1.0.0
 status: production
-description: Service Principal Client Secret Brute-Force Attempts. The rule analyzes AADServicePrincipalSignInLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Service Principal Client Secret Brute-Force Attempts using AADServicePrincipalSignInLogs (MITRE ATT&CK T1110.001), correlating Account (ServicePrincipalName); IP (PrimaryIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,10 +26,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where ResultType != "0"
   | where ClientCredentialType =~ "clientSecret"
-  | summarize Failures = count(), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by ServicePrincipalName
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by ServicePrincipalName
   | where Failures >= 10
   | extend PrimaryIP = tostring(IPList[0])
-  | project TimeGenerated = now(), ServicePrincipalName, PrimaryIP, Failures, IPs
+  | project TimeGenerated, ServicePrincipalName, PrimaryIP, Failures, IPs
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching service principal client secret brute-force attempts and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the service principal client secret brute-force attempts alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the service principal client secret brute-force attempts event to scope execution and lateral movement.
+  - Inspect the triggering AADServicePrincipalSignInLogs record(s) and pivot on ServicePrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to service principal client secret brute-force attempts, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting AADServicePrincipalSignInLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

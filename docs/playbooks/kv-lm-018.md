@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-SSH Client Establishing Local Port Forward to Server. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT LateralMovement detection for SSH Client Establishing Local Port Forward to Server using DeviceProcessEvents (MITRE ATT&CK T1572, T1021.004), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching ssh client establishing local port forward to server and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the ssh client establishing local port forward to server change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

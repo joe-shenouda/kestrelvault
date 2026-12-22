@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000089
 name: Windows Subsystem for Linux Used to Maintain Background Task
 version: 1.0.0
 status: production
-description: Windows Subsystem for Linux Used to Maintain Background Task. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Windows Subsystem for Linux Used to Maintain Background Task using DeviceProcessEvents (MITRE ATT&CK T1547), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: Medium
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching windows subsystem for linux used to maintain background task and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the windows subsystem for linux used to maintain background task alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate windows subsystem for linux used to maintain background task and determine scope.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with windows subsystem for linux used to maintain background task using the least disruptive control and preserve evidence.
-  - Remediate the root cause for windows subsystem for linux used to maintain background task, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

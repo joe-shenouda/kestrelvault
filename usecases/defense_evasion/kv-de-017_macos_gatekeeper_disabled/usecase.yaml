@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000017
 name: macOS Gatekeeper Enforcement Disabled via Spctl
 version: 1.0.0
 status: production
-description: macOS Gatekeeper Enforcement Disabled via Spctl. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT DefenseEvasion detection for macOS Gatekeeper Enforcement Disabled via Spctl using DeviceProcessEvents (MITRE ATT&CK T1553.001), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: MDM enrollment and approved packaging pipelines may manage Gatekeeper by signed configuration profile.
 response:
   triage_steps:
-  - Confirm whether the macos gatekeeper enforcement disabled via spctl change was approved and verify which security control, sensor, or policy was altered.
-  - Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Restore the tampered protection, logging, or policy setting tied to macos gatekeeper enforcement disabled via spctl and verify enforcement from the management plane.
-  - Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

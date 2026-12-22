@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Inbound Email Abusing Trusted Domain Open Redirect. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Inbound Email Abusing Trusted Domain Open Redirect using EmailEvents, EmailUrlInfo (MITRE ATT&CK T1566.002), correlating Account (RecipientEmailAddress); URL (Url).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -31,9 +31,9 @@ EmailUrlInfo
 - **Guidance:** Suppress documented marketing redirect domains in the approved URL allow-list with their business owner.
 
 ## Analyst Triage Steps
-1. Review the delivered message or click tied to inbound email abusing trusted domain open redirect for sender authentication, URL chain, and recipient scope.
-2. Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+1. Inspect the triggering EmailEvents, EmailUrlInfo record(s) and pivot on RecipientEmailAddress, Url to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-2. Revoke sessions and reset credentials for any user who interacted with the inbound email abusing trusted domain open redirect lure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting EmailEvents, EmailUrlInfo evidence for incident response, and add vetted exclusions only after owner sign-off.

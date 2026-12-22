@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-On-Premises Privileged Group Membership Change Synced to Cloud. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for On-Premises Privileged Group Membership Change Synced to Cloud using SecurityEvent (MITRE ATT&CK T1098.003), correlating Account (MemberName); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -27,9 +27,9 @@ SecurityEvent
 - **Guidance:** Approved privileged group changes must flow through the AD change process on designated tier-0 administration hosts.
 
 ## Analyst Triage Steps
-1. Review the on-premises privileged group membership change synced to cloud alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate on-premises privileged group membership change synced to cloud and determine scope.
+1. Inspect the triggering SecurityEvent record(s) and pivot on MemberName, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with on-premises privileged group membership change synced to cloud using the least disruptive control and preserve evidence.
-2. Remediate the root cause for on-premises privileged group membership change synced to cloud, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

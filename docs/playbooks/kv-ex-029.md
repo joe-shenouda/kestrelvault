@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Cipher Utility Invoked to Overwrite Deleted Disk Data. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Cipher Utility Invoked to Overwrite Deleted Disk Data using DeviceProcessEvents (MITRE ATT&CK T1485), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Authorized disk sanitization must run from signed imaging media under a documented media-destruction procedure.
 
 ## Analyst Triage Steps
-1. Review the cipher utility invoked to overwrite deleted disk data alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate cipher utility invoked to overwrite deleted disk data and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the affected entity associated with cipher utility invoked to overwrite deleted disk data using the least disruptive control and preserve evidence.
-2. Remediate the root cause for cipher utility invoked to overwrite deleted disk data, rotate exposed credentials, and document the validation outcome.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

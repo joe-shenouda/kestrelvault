@@ -360,11 +360,18 @@ def _lookup_value(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: d
             val = args[0] if args else None
             if isinstance(val, bool):
                 return "true" if val else "false"
+            if isinstance(val, (dict, list)):
+                return json.dumps(val)
             return "" if val is None else str(val)
         if fn == "tolower":
             return str(args[0] or "").lower()
         if fn == "toupper":
             return str(args[0] or "").upper()
+        if fn == "trim":
+            if len(args) >= 2:
+                chars = str(args[0] or "")
+                return str(args[1] or "").strip(chars)
+            return str(args[0] or "").strip() if args else ""
         if fn == "strlen":
             return len(str(args[0] or ""))
         if fn == "isempty":
@@ -383,26 +390,41 @@ def _lookup_value(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: d
         if fn == "not":
             return not bool(eval_expr(arg_str, row, env, now_dt))
 
-    # Indexed access e.g. IPs[0] or AdditionalFields["key"]
-    idx_m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\[(.+)\]$", s)
-    if idx_m:
-        base = _lookup_value(idx_m.group(1), row, env, now_dt)
-        key = parse_kql_literal(idx_m.group(2))
-        if isinstance(base, list) and isinstance(key, int):
-            return base[key] if 0 <= key < len(base) else None
-        if isinstance(base, dict):
-            return base.get(key)
-        return None
+    # Top-level + / - arithmetic (e.g. LastFail + 30m)
+    for arith_op in (" + ", " - "):
+        aparts = _split_top_level(s, arith_op)
+        if len(aparts) == 2 and aparts[0].strip() and aparts[1].strip():
+            av = _lookup_value(aparts[0], row, env, now_dt)
+            bv = _lookup_value(aparts[1], row, env, now_dt)
+            if av is not None and bv is not None:
+                try:
+                    return (av + bv) if arith_op.strip() == "+" else (av - bv)
+                except TypeError:
+                    pass
 
-    # Dotted dynamic property access e.g. DeviceDetail.isCompliant
-    if "." in s and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", s):
-        parts = s.split(".")
-        cur = row.get(parts[0])
-        for p in parts[1:]:
-            if isinstance(cur, dict):
-                cur = cur.get(p)
-            else:
+    # Unified chained indexed and dotted dynamic property access
+    # e.g. TargetResources[0].modifiedProperties, InitiatedBy.user.userPrincipalName, IPs[0]
+    path_m = re.fullmatch(
+        r"([A-Za-z_][A-Za-z0-9_]*)((?:(?:\.[A-Za-z_][A-Za-z0-9_]*)|(?:\[[^\]]+\]))+)",
+        s,
+    )
+    if path_m:
+        root_name = path_m.group(1)
+        cur = row.get(root_name) if root_name in row else env.get(root_name)
+        for seg_m in re.finditer(r"\.([A-Za-z_][A-Za-z0-9_]*)|\[([^\]]+)\]", path_m.group(2)):
+            if cur is None:
                 return None
+            prop, idx_raw = seg_m.group(1), seg_m.group(2)
+            if prop is not None:
+                cur = cur.get(prop) if isinstance(cur, dict) else None
+            else:
+                key = parse_kql_literal(idx_raw)
+                if isinstance(cur, list) and isinstance(key, int):
+                    cur = cur[key] if 0 <= key < len(cur) else None
+                elif isinstance(cur, dict):
+                    cur = cur.get(key)
+                else:
+                    return None
         return cur
 
     if s in row:
@@ -432,6 +454,7 @@ def _parse_list_operand(raw: str, row: dict[str, Any], env: dict[str, Any], now_
 
 _BINARY_OPS: list[tuple[str, str]] = [
     ("matches regex", "matches_regex"),
+    ("between", "between"),
     ("!has_any", "!has_any"),
     ("has_any", "has_any"),
     ("has_all", "has_all"),
@@ -539,6 +562,15 @@ def eval_expr(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: dt.da
     if bin_op is not None:
         left_s, op, right_s = bin_op
         lv = _lookup_value(left_s, row, env, now_dt)
+        if op == "between":
+            bounds = _split_top_level(_unwrap_parens(right_s), "..")
+            if len(bounds) != 2 or lv is None:
+                return False
+            lo = _lookup_value(bounds[0], row, env, now_dt)
+            hi = _lookup_value(bounds[1], row, env, now_dt)
+            if lo is None or hi is None:
+                return False
+            return lo <= lv <= hi
         if op in ("has_any", "!has_any", "has_all"):
             items = _parse_list_operand(right_s, row, env, now_dt)
             if op == "has_any":
@@ -643,61 +675,24 @@ def _eval_aggregate(agg_expr: str, group_rows: list[dict[str, Any]], env: dict[s
     raise ValueError(f"Unsupported KQL aggregation: {fn}")
 
 
-def eval_query(
-    rule_query: str,
+def _run_pipeline(
+    stmt: str,
     table_name: str,
-    schema: str,
-    fixture_rows: list[str],
-    watchlists: dict[str, list[dict[str, str]]] | None = None,
+    base_rows: list[dict[str, Any]],
+    env: dict[str, Any],
+    now_dt: dt.datetime,
 ) -> list[dict[str, Any]]:
-    """Execute a KQL rule query over fixture rows and return matching output rows."""
-    cleaned = _strip_comments(rule_query).strip()
-    statements = [st.strip() for st in _split_top_level(cleaned, ";") if st.strip()]
-    if not statements:
-        raise ValueError("Empty KQL query")
-
-    rows = parse_fixture_rows(schema, fixture_rows)
-    wl_data = watchlists or {}
-
-    # Anchor now() / ago() deterministically to max fixture timestamp + 1 minute
-    timestamps = [
-        v for r in rows for v in r.values() if isinstance(v, dt.datetime)
-    ]
-    now_dt = (max(timestamps) + dt.timedelta(minutes=1)) if timestamps else dt.datetime(2026, 1, 1, 10, 1, tzinfo=dt.timezone.utc)
-
-    env: dict[str, Any] = {}
-    main_stmt = statements[-1]
-    for st in statements[:-1]:
-        wm = WATCHLIST_LET_RE.match(st)
-        if wm:
-            var_name, wl_alias, proj = wm.group(1), wm.group(2), wm.group(3)
-            wl_rows = wl_data.get(wl_alias, [])
-            if proj:
-                first_col = _split_top_level(proj, ",")[0].strip()
-                if "=" in first_col:
-                    _, _, rhs = first_col.partition("=")
-                    rhs = rhs.strip()
-                    src_m = re.match(r"^tostring\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)$", rhs, re.IGNORECASE)
-                    src_col = src_m.group(1) if src_m else rhs
-                else:
-                    src_col = first_col
-                env[var_name] = [str(r.get(src_col, "")) for r in wl_rows if r.get(src_col) is not None]
-            else:
-                env[var_name] = wl_rows
-            continue
-        lm = re.match(r"^let\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$", st, re.IGNORECASE | re.DOTALL)
-        if lm:
-            var_name, rhs = lm.group(1), lm.group(2).strip()
-            env[var_name] = parse_kql_literal(rhs)
-
-    stages = [part.strip() for part in _split_top_level(main_stmt, "|") if part.strip()]
+    stages = [part.strip() for part in _split_top_level(stmt, "|") if part.strip()]
     if not stages:
-        raise ValueError("Missing main query table stage")
+        raise ValueError("Missing query table stage")
     source_table = stages[0].strip()
-    if source_table.lower() != table_name.lower():
+    if source_table.lower() == table_name.lower():
+        current: list[dict[str, Any]] = [dict(r) for r in base_rows]
+    elif source_table in env and isinstance(env[source_table], list) and all(isinstance(x, dict) for x in env[source_table]):
+        current = [dict(r) for r in env[source_table]]
+    else:
         raise ValueError(f"Behavioral eval only supports single-table queries on '{table_name}' (got '{source_table}')")
 
-    current: list[dict[str, Any]] = [dict(r) for r in rows]
     for stage in stages[1:]:
         head, _, rest = stage.partition(" ")
         op = head.strip().lower()
@@ -713,6 +708,52 @@ def eval_query(
                         continue
                     lhs, _, rhs = assign.partition("=")
                     r[lhs.strip()] = eval_expr(rhs.strip(), r, env, now_dt)
+        elif op == "mv-expand":
+            spec = body.strip()
+            if "=" in spec:
+                lhs, _, rhs = spec.partition("=")
+                alias, expr = lhs.strip(), rhs.strip()
+            else:
+                alias, expr = spec, spec
+            expanded: list[dict[str, Any]] = []
+            for r in current:
+                val = eval_expr(expr, r, env, now_dt)
+                if isinstance(val, list):
+                    for item in val:
+                        nr = dict(r)
+                        nr[alias] = item
+                        expanded.append(nr)
+                elif val is not None:
+                    nr = dict(r)
+                    nr[alias] = val
+                    expanded.append(nr)
+            current = expanded
+        elif op == "join":
+            jm = re.match(
+                r"^(?:kind\s*=\s*([A-Za-z]+)\s+)?\((.+)\)\s+on\s+(.+)$",
+                body,
+                re.IGNORECASE | re.DOTALL,
+            )
+            if not jm:
+                raise ValueError(f"Unsupported join syntax: {body}")
+            kind = (jm.group(1) or "innerunique").lower()
+            right_expr = jm.group(2).strip()
+            on_cols = [c.strip() for c in _split_top_level(jm.group(3), ",") if c.strip()]
+            right_rows = _run_pipeline(right_expr, table_name, base_rows, env, now_dt)
+            joined: list[dict[str, Any]] = []
+            for lr in current:
+                matched = False
+                for rr in right_rows:
+                    if all(lr.get(c) == rr.get(c) for c in on_cols):
+                        matched = True
+                        merged = dict(lr)
+                        for k, v in rr.items():
+                            if k not in merged:
+                                merged[k] = v
+                        joined.append(merged)
+                if not matched and kind == "leftouter":
+                    joined.append(dict(lr))
+            current = joined
         elif op == "summarize":
             by_parts = _split_keyword_top_level(body, "by")
             agg_part = by_parts[0]
@@ -792,6 +833,69 @@ def eval_query(
         else:
             raise ValueError(f"Unsupported KQL operator in behavioral evaluator: '{op}'")
     return current
+
+
+def eval_query(
+    rule_query: str,
+    table_name: str,
+    schema: str,
+    fixture_rows: list[str],
+    watchlists: dict[str, list[dict[str, str]]] | None = None,
+) -> list[dict[str, Any]]:
+    """Execute a KQL rule query over fixture rows and return matching output rows."""
+    cleaned = _strip_comments(rule_query).strip()
+    statements = [st.strip() for st in _split_top_level(cleaned, ";") if st.strip()]
+    if not statements:
+        raise ValueError("Empty KQL query")
+
+    rows = parse_fixture_rows(schema, fixture_rows)
+    wl_data = watchlists or {}
+
+    # Anchor now() / ago() deterministically to max fixture timestamp + 1 minute
+    timestamps = [
+        v for r in rows for v in r.values() if isinstance(v, dt.datetime)
+    ]
+    now_dt = (max(timestamps) + dt.timedelta(minutes=1)) if timestamps else dt.datetime(2026, 1, 1, 10, 1, tzinfo=dt.timezone.utc)
+
+    env: dict[str, Any] = {}
+    main_stmt = statements[-1]
+    for st in statements[:-1]:
+        wm = WATCHLIST_LET_RE.match(st)
+        if wm:
+            var_name, wl_alias, proj = wm.group(1), wm.group(2), wm.group(3)
+            wl_rows = wl_data.get(wl_alias, [])
+            if proj:
+                first_col = _split_top_level(proj, ",")[0].strip()
+                to_lower = False
+                if "=" in first_col:
+                    _, _, rhs = first_col.partition("=")
+                    rhs = rhs.strip()
+                    low_m = re.match(r"^tolower\(\s*(.+)\s*\)$", rhs, re.IGNORECASE)
+                    if low_m:
+                        to_lower = True
+                        rhs = low_m.group(1).strip()
+                    src_m = re.match(r"^tostring\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)$", rhs, re.IGNORECASE)
+                    src_col = src_m.group(1) if src_m else rhs
+                else:
+                    src_col = first_col
+                vals = [str(r.get(src_col, "")) for r in wl_rows if r.get(src_col) is not None]
+                env[var_name] = [v.lower() for v in vals] if to_lower else vals
+            else:
+                env[var_name] = wl_rows
+            continue
+        lm = re.match(r"^let\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$", st, re.IGNORECASE | re.DOTALL)
+        if lm:
+            var_name, rhs = lm.group(1), lm.group(2).strip()
+            if "|" in rhs:
+                first_stage = _split_top_level(rhs, "|")[0].strip()
+                if first_stage.lower() == table_name.lower() or (
+                    first_stage in env and isinstance(env[first_stage], list)
+                ):
+                    env[var_name] = _run_pipeline(rhs, table_name, rows, env, now_dt)
+                    continue
+            env[var_name] = parse_kql_literal(rhs)
+
+    return _run_pipeline(main_stmt, table_name, rows, env, now_dt)
 
 
 def verify_fixture_behavior(

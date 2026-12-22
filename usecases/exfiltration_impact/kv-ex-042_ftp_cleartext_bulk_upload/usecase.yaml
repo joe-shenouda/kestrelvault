@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000042
 name: Cleartext FTP Client Uploading Files to External Host
 version: 1.0.0
 status: production
-description: Cleartext FTP Client Uploading Files to External Host. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Exfiltration detection for Cleartext FTP Client Uploading Files to External Host using DeviceProcessEvents (MITRE ATT&CK T1048.003), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: Legacy FTP is prohibited for sensitive data; approved lab transfers require a documented host and destination.
 response:
   triage_steps:
-  - Assess the scope of the cleartext ftp client uploading files to external host event by identifying affected data, destinations, accounts, and recovery points.
-  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Contain the source and destination of cleartext ftp client uploading files to external host, disable compromised accounts, and block external transfer endpoints.
-  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

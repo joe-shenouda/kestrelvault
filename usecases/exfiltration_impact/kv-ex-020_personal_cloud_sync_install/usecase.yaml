@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000020
 name: Unapproved Consumer Cloud Sync Client Installed
 version: 1.0.0
 status: production
-description: Unapproved Consumer Cloud Sync Client Installed. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Exfiltration detection for Unapproved Consumer Cloud Sync Client Installed using DeviceProcessEvents (MITRE ATT&CK T1567.002), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: Approved corporate sync clients must be deployed through management tooling and registered in the software catalog.
 response:
   triage_steps:
-  - Review the unapproved consumer cloud sync client installed alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate unapproved consumer cloud sync client installed and determine scope.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Contain the affected entity associated with unapproved consumer cloud sync client installed using the least disruptive control and preserve evidence.
-  - Remediate the root cause for unapproved consumer cloud sync client installed, rotate exposed credentials, and document the validation outcome.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

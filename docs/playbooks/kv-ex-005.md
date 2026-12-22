@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Rclone Invoked to Sync Local Data to External Cloud. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Rclone Invoked to Sync Local Data to External Cloud using DeviceProcessEvents (MITRE ATT&CK T1567.002), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceProcessEvents
 - **Guidance:** Approved backup and migration scripts using rclone require a named device, account and destination allow-list.
 
 ## Analyst Triage Steps
-1. Assess the scope of the rclone invoked to sync local data to external cloud event by identifying affected data, destinations, accounts, and recovery points.
-2. Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the source and destination of rclone invoked to sync local data to external cloud, disable compromised accounts, and block external transfer endpoints.
-2. Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000009
 name: Automated Headless Browser User-Agent Authentication
 version: 1.0.0
 status: production
-description: Automated Headless Browser User-Agent Authentication. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Automated Headless Browser User-Agent Authentication using SigninLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching automated headless browser user-agent authentication and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the automated headless browser user-agent authentication alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the automated headless browser user-agent authentication event to scope execution and lateral movement.
+  - Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to automated headless browser user-agent authentication, then rotate credentials used on the host.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

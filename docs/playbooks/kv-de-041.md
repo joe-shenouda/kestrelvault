@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-BITSAdmin Invoked to Download Hidden Payload. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT DefenseEvasion detection for BITSAdmin Invoked to Download Hidden Payload using DeviceProcessEvents (MITRE ATT&CK T1197), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching bitsadmin invoked to download hidden payload and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the bitsadmin invoked to download hidden payload alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate bitsadmin invoked to download hidden payload and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Contain the affected entity associated with bitsadmin invoked to download hidden payload using the least disruptive control and preserve evidence.
-2. Remediate the root cause for bitsadmin invoked to download hidden payload, rotate exposed credentials, and document the validation outcome.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

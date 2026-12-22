@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Kubernetes API Server Accessed by Anonymous Principal. The rule analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Kubernetes API Server Accessed by Anonymous Principal using AKSAudit (MITRE ATT&CK T1190), correlating Account (Username); IP (PrimarySourceIP).
 
 ## Required Telemetry
 - **Connectors:** Azure Kubernetes Service
@@ -27,9 +27,9 @@ AKSAudit
 - **Guidance:** Anonymous API access should remain disabled; document any approved health-probe path in the cluster configuration baseline.
 
 ## Analyst Triage Steps
-1. Compare the kubernetes api server accessed by anonymous principal control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering AKSAudit record(s) and pivot on Username, PrimarySourceIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to kubernetes api server accessed by anonymous principal, then verify logging and alerts remain enabled.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting AKSAudit evidence for incident response, and add vetted exclusions only after owner sign-off.

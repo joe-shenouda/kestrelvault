@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Single Source Triggering NTLM Admin Logons Across Fleet. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Single Source Triggering NTLM Admin Logons Across Fleet using DeviceLogonEvents (MITRE ATT&CK T1550.002), correlating IP (RemoteIP); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -18,9 +18,9 @@ Single Source Triggering NTLM Admin Logons Across Fleet. Analyzes DeviceLogonEve
 DeviceLogonEvents
 | where Timestamp > ago(1h)
 | where ActionType =~ "LogonSuccess" and IsLocalAdmin == true and Protocol =~ "NTLM"
-| summarize Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5), Logons = count() by RemoteIP, AccountName
+| summarize Timestamp = max(Timestamp), Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5), Logons = count() by RemoteIP, AccountName
 | where Hosts >= 5
-| project Timestamp = now(), RemoteIP, AccountName, Hosts, HostList, Logons
+| project Timestamp, RemoteIP, AccountName, Hosts, HostList, Logons
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ DeviceLogonEvents
 - **Guidance:** Approved vulnerability scanners and deployment accounts must be allow-listed by account and source host.
 
 ## Analyst Triage Steps
-1. Validate the single source triggering ntlm admin logons across fleet directory or certificate event against authorized administrative work and change records.
-2. Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+1. Inspect the triggering DeviceLogonEvents record(s) and pivot on RemoteIP, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-2. Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceLogonEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Azure Activity Log Alert Deleted by Non-Admin Pipeline. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Azure Activity Log Alert Deleted by Non-Admin Pipeline using AzureActivity (MITRE ATT&CK T1562.008), correlating Account (Caller); IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Activity
@@ -29,9 +29,9 @@ AzureActivity
 - **Guidance:** Exclude verified administrative workflows matching azure activity log alert deleted by non-admin pipeline and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the azure activity log alert deleted by non-admin pipeline control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to azure activity log alert deleted by non-admin pipeline, then verify logging and alerts remain enabled.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Host Configured With Unconstrained Kerberos Delegation. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Host Configured With Unconstrained Kerberos Delegation using SecurityEvent (MITRE ATT&CK T1558.001), correlating Account (SubjectUserName); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -28,9 +28,9 @@ SecurityEvent
 - **Guidance:** Exclude verified administrative workflows matching host configured with unconstrained kerberos delegation and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the host configured with unconstrained kerberos delegation change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering SecurityEvent record(s) and pivot on SubjectUserName, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Caller Accessing New Azure Subscription Immediately Post-Grant. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Caller Accessing New Azure Subscription Immediately Post-Grant using AzureActivity (MITRE ATT&CK T1021.007), correlating Account (Caller); IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Activity
@@ -23,8 +23,8 @@ AzureActivity
 | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
 | join kind=inner (Grants) on $left.Caller == $right.GrantCaller
 | where TimeGenerated between (GrantTime .. (GrantTime + 1h)) and TimeGenerated > GrantTime
-| summarize Subscriptions = dcount(SubscriptionId), Operations = count(), Resources = dcount(Resource) by Caller, CallerIpAddress
-| project TimeGenerated = now(), Caller, CallerIpAddress, Subscriptions, Operations, Resources
+| summarize TimeGenerated = max(TimeGenerated), Subscriptions = dcount(SubscriptionId), Operations = count(), Resources = dcount(Resource) by Caller, CallerIpAddress
+| project TimeGenerated, Caller, CallerIpAddress, Subscriptions, Operations, Resources
 ```
 
 ## Tuning & Exclusions
@@ -32,9 +32,9 @@ AzureActivity
 - **Guidance:** Approved role grants for automation principals in kv_approved_automation should be excluded after review.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the caller accessing new azure subscription immediately post-grant alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the caller accessing new azure subscription immediately post-grant event to scope execution and lateral movement.
+1. Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to caller accessing new azure subscription immediately post-grant, then rotate credentials used on the host.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

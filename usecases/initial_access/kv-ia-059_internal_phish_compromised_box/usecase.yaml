@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000059
 name: Internal Mailbox Sending Burst of Identical External URLs
 version: 1.0.0
 status: production
-description: Internal Mailbox Sending Burst of Identical External URLs. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Internal Mailbox Sending Burst of Identical External URLs using EmailEvents, EmailUrlInfo (MITRE ATT&CK T1078), correlating Account (SenderFromAddress); URL (Url).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -31,9 +31,9 @@ query: |
   | where Timestamp > ago(1h)
   | where UrlLocation has "Body"
   | join kind=inner (InternalSenders) on NetworkMessageId
-  | summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), SampleRecipient = any(RecipientEmailAddress) by SenderFromAddress, Url
+  | summarize TimeGenerated = max(EmailTime), Messages = count(), Recipients = dcount(RecipientEmailAddress), SampleRecipient = any(RecipientEmailAddress) by SenderFromAddress, Url
   | where Messages >= 10
-  | project TimeGenerated = now(), SenderFromAddress, SampleRecipient, Url, Messages, Recipients
+  | project TimeGenerated, SenderFromAddress, SampleRecipient, Url, Messages, Recipients
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -48,8 +48,8 @@ tuning:
   exclusion_guidance: Exclude approved bulk-mail senders and marketing automation mailboxes listed in kv_approved_automation.
 response:
   triage_steps:
-  - Compare the internal mailbox sending burst of identical external urls change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering EmailEvents, EmailUrlInfo record(s) and pivot on SenderFromAddress, Url to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting EmailEvents, EmailUrlInfo evidence for incident response, and add vetted exclusions only after owner sign-off.

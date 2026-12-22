@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000107
 name: Azure Automation Runbook Exporting Credential Assets
 version: 1.0.0
 status: production
-description: Azure Automation Runbook Exporting Credential Assets. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Azure Automation Runbook Exporting Credential Assets using AzureActivity (MITRE ATT&CK T1552.001, T1059), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching azure automation runbook exporting credential assets and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the azure automation runbook exporting credential assets network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure automation runbook exporting credential assets.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

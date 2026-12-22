@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Purview Data Loss Prevention Policy Disabled. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Purview Data Loss Prevention Policy Disabled using OfficeActivity (MITRE ATT&CK T1562.001), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -27,9 +27,9 @@ OfficeActivity
 - **Guidance:** DLP policy changes require compliance approval and must be linked to a documented policy exception.
 
 ## Analyst Triage Steps
-1. Compare the purview data loss prevention policy disabled control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to purview data loss prevention policy disabled, then verify logging and alerts remain enabled.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

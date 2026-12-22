@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Inbound HTML or SVG Attachment Delivered From First-Time Sender. The rule analyzes EmailAttachmentInfo telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Inbound HTML or SVG Attachment Delivered From First-Time Sender using EmailAttachmentInfo (MITRE ATT&CK T1566.001), correlating Account (RecipientEmailAddress); FileHash (SHA256).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -27,9 +27,9 @@ EmailAttachmentInfo
 - **Guidance:** Exclude verified administrative workflows matching inbound html or svg attachment delivered from first-time sender and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the delivered message or click tied to inbound html or svg attachment delivered from first-time sender for sender authentication, URL chain, and recipient scope.
-2. Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+1. Inspect the triggering EmailAttachmentInfo record(s) and pivot on RecipientEmailAddress, SHA256 to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-2. Revoke sessions and reset credentials for any user who interacted with the inbound html or svg attachment delivered from first-time sender lure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting EmailAttachmentInfo evidence for incident response, and add vetted exclusions only after owner sign-off.

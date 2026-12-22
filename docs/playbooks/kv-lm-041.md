@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-PowerShell Invoke-Command Targeting Remote Subnet. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT LateralMovement detection for PowerShell Invoke-Command Targeting Remote Subnet using DeviceProcessEvents (MITRE ATT&CK T1021.006), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceProcessEvents
 - **Guidance:** Approved administration workstations using PowerShell remoting against managed server subnets need a scoped exception.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the powershell invoke-command targeting remote subnet alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the powershell invoke-command targeting remote subnet event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to powershell invoke-command targeting remote subnet, then rotate credentials used on the host.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

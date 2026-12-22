@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Automated Graph API Scraping of Teams Messages for Secrets. The rule analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Automated Graph API Scraping of Teams Messages for Secrets using MicrosoftGraphActivityLogs (MITRE ATT&CK T1213, T1566.002), correlating Account (UserId); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Graph Activity Logs
@@ -19,9 +19,9 @@ MicrosoftGraphActivityLogs
 | where TimeGenerated > ago(1h)
 | where RequestMethod =~ "GET"
 | where RequestUri has_any ("/chats/", "/messages", "/channels/", "/teams/")
-| summarize Requests = count(), URIs = dcount(RequestUri), Apps = dcount(AppId) by UserId, IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Requests = count(), URIs = dcount(RequestUri), Apps = dcount(AppId) by UserId, IPAddress
 | where Requests >= 100
-| project TimeGenerated = now(), UserId, IPAddress, Requests, URIs, Apps
+| project TimeGenerated, UserId, IPAddress, Requests, URIs, Apps
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ MicrosoftGraphActivityLogs
 - **Guidance:** Approve Teams backup, compliance, and archiving applications by AppId in kv_approved_automation.
 
 ## Analyst Triage Steps
-1. Compare the automated graph api scraping of teams messages for secrets change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering MicrosoftGraphActivityLogs record(s) and pivot on UserId, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting MicrosoftGraphActivityLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

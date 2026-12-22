@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000076
 name: Runtime Profiler Environment Variable Set for Persistence
 version: 1.0.0
 status: production
-description: Runtime Profiler Environment Variable Set for Persistence. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Runtime Profiler Environment Variable Set for Persistence using DeviceRegistryEvents (MITRE ATT&CK T1574.012), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -30,8 +30,8 @@ tuning:
   exclusion_guidance: Approved APM profilers must be allow-listed by CLSID, signed DLL path, and monitored application set.
 response:
   triage_steps:
-  - Review the runtime profiler environment variable set for persistence alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate runtime profiler environment variable set for persistence and determine scope.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with runtime profiler environment variable set for persistence using the least disruptive control and preserve evidence.
-  - Remediate the root cause for runtime profiler environment variable set for persistence, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

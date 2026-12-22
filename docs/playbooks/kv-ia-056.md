@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Password-Protected Archive Attachment From Rare Sender. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Password-Protected Archive Attachment From Rare Sender using EmailAttachmentInfo, EmailEvents (MITRE ATT&CK T1566.001), correlating Account (RecipientEmailAddress); FileHash (SHA256).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -30,9 +30,9 @@ EmailAttachmentInfo
 - **Guidance:** Exclude verified administrative workflows matching password-protected archive attachment from rare sender and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the delivered message or click tied to password-protected archive attachment from rare sender for sender authentication, URL chain, and recipient scope.
-2. Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+1. Inspect the triggering EmailAttachmentInfo, EmailEvents record(s) and pivot on RecipientEmailAddress, SHA256 to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-2. Revoke sessions and reset credentials for any user who interacted with the password-protected archive attachment from rare sender lure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting EmailAttachmentInfo, EmailEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

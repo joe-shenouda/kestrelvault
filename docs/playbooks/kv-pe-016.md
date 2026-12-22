@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unmanaged Personal Device Registered After Risky Sign-In. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Unmanaged Personal Device Registered After Risky Sign-In using AuditLogs, SigninLogs (MITRE ATT&CK T1098.005), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -33,9 +33,9 @@ AuditLogs
 - **Guidance:** Approved BYOD enrollment after a risky sign-in needs a documented conditional-access exception and device attestation.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the unmanaged personal device registered after risky sign-in activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unmanaged personal device registered after risky sign-in.
+1. Inspect the triggering AuditLogs, SigninLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with unmanaged personal device registered after risky sign-in, and block confirmed malicious infrastructure.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AuditLogs, SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

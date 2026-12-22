@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Suspicious Script Continuously Polling System Clipboard. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Near-real-time CredentialAccess detection for Suspicious Script Continuously Polling System Clipboard using DeviceProcessEvents (MITRE ATT&CK T1115), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -18,9 +18,9 @@ Suspicious Script Continuously Polling System Clipboard. The rule analyzes Devic
 DeviceProcessEvents
 | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe")
 | where ProcessCommandLine has_any ("Get-Clipboard", "clip.exe", "xclip", "xsel", "Windows.Forms.Clipboard")
-| summarize Polls = count(), Commands = make_set(ProcessCommandLine, 3) by DeviceName, AccountName
+| summarize Timestamp = max(Timestamp), Polls = count(), Commands = make_set(ProcessCommandLine, 3) by DeviceName, AccountName
 | where Polls >= 3
-| project Timestamp = now(), DeviceName, AccountName, Polls, Commands
+| project Timestamp, DeviceName, AccountName, Polls, Commands
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching suspicious script continuously polling system clipboard and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the suspicious script continuously polling system clipboard alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the suspicious script continuously polling system clipboard event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to suspicious script continuously polling system clipboard, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Entra ID Authentication via Tor Exit Infrastructure. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Entra ID Authentication via Tor Exit Infrastructure using SigninLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -30,9 +30,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching entra id authentication via tor exit infrastructure and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the entra id authentication via tor exit infrastructure alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate entra id authentication via tor exit infrastructure and determine scope.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Contain the affected entity associated with entra id authentication via tor exit infrastructure using the least disruptive control and preserve evidence.
-2. Remediate the root cause for entra id authentication via tor exit infrastructure, rotate exposed credentials, and document the validation outcome.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Bulk Dismissal of High-Risk User Alerts in Entra ID. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Bulk Dismissal of High-Risk User Alerts in Entra ID using AuditLogs (MITRE ATT&CK T1562.001), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -19,9 +19,9 @@ AuditLogs
 | where TimeGenerated > ago(1h) and Result =~ "success"
 | where OperationName has_any ("Dismiss user risk", "Dismiss risky user", "Dismiss risk detection", "Confirm user compromised")
 | extend Actor = tostring(InitiatedBy.user.userPrincipalName), ActorIP = tostring(InitiatedBy.user.ipAddress), TargetUser = tostring(TargetResources[0].userPrincipalName)
-| summarize Dismissals = count(), Targets = dcount(TargetUser) by Actor, ActorIP
+| summarize TimeGenerated = max(TimeGenerated), Dismissals = count(), Targets = dcount(TargetUser) by Actor, ActorIP
 | where Dismissals >= 3
-| project TimeGenerated = now(), Actor, ActorIP, Dismissals, Targets
+| project TimeGenerated, Actor, ActorIP, Dismissals, Targets
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ AuditLogs
 - **Guidance:** Risk dismissals must be justified by the identity security team and preserved in the investigation record.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the bulk dismissal of high-risk user alerts in entra id activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to bulk dismissal of high-risk user alerts in entra id.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with bulk dismissal of high-risk user alerts in entra id, and block confirmed malicious infrastructure.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

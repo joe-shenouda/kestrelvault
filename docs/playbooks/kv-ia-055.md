@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Subscription Mail Bombing Followed by External Support Call. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Subscription Mail Bombing Followed by External Support Call using EmailEvents (MITRE ATT&CK T1566.002), correlating Account (RecipientEmailAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -18,9 +18,9 @@ Subscription Mail Bombing Followed by External Support Call. The rule analyzes E
 EmailEvents
 | where Timestamp > ago(15m)
 | where EmailDirection =~ "Inbound"
-| summarize Messages = count(), Senders = dcount(SenderFromAddress), Subjects = dcount(Subject), SenderList = make_set(SenderFromAddress, 5) by RecipientEmailAddress
+| summarize TimeGenerated = max(Timestamp), Messages = count(), Senders = dcount(SenderFromAddress), Subjects = dcount(Subject), SenderList = make_set(SenderFromAddress, 5) by RecipientEmailAddress
 | where Messages >= 20 and Senders >= 5
-| project TimeGenerated = now(), RecipientEmailAddress, Messages, Senders, Subjects, SenderList
+| project TimeGenerated, RecipientEmailAddress, Messages, Senders, Subjects, SenderList
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ EmailEvents
 - **Guidance:** Exclude verified administrative workflows matching subscription mail bombing followed by external support call and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the subscription mail bombing followed by external support call alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the subscription mail bombing followed by external support call event to scope execution and lateral movement.
+1. Inspect the triggering EmailEvents record(s) and pivot on RecipientEmailAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to subscription mail bombing followed by external support call, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting EmailEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

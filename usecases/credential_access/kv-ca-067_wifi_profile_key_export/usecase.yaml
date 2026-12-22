@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000067
 name: Network Utility Exporting Cleartext Wireless Profile Keys
 version: 1.0.0
 status: production
-description: Network Utility Exporting Cleartext Wireless Profile Keys. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Network Utility Exporting Cleartext Wireless Profile Keys using DeviceProcessEvents (MITRE ATT&CK T1552, T1562.001), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: Medium
@@ -37,8 +37,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching network utility exporting cleartext wireless profile keys and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the network utility exporting cleartext wireless profile keys network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for network utility exporting cleartext wireless profile keys.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

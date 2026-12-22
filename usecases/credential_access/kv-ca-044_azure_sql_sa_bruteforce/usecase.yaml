@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000044
 name: Repeated Failed Logins Against Privileged SQL Accounts
 version: 1.0.0
 status: production
-description: Repeated Failed Logins Against Privileged SQL Accounts. The rule analyzes SQLSecurityAuditEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Repeated Failed Logins Against Privileged SQL Accounts using SQLSecurityAuditEvents (MITRE ATT&CK T1110.001), correlating IP (ClientIp); Account (ServerPrincipalName).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -25,9 +25,9 @@ query: |
   SQLSecurityAuditEvents
   | where TimeGenerated > ago(1h)
   | where Succeeded == false and ServerPrincipalName =~ "sa"
-  | summarize Failures = count(), Databases = dcount(DatabaseName) by ClientIp, ServerPrincipalName
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Databases = dcount(DatabaseName) by ClientIp, ServerPrincipalName
   | where Failures >= 5
-  | project TimeGenerated = now(), ClientIp, ServerPrincipalName, Failures, Databases
+  | project TimeGenerated, ClientIp, ServerPrincipalName, Failures, Databases
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching repeated failed logins against privileged sql accounts and record every approved exception in change control.
 response:
   triage_steps:
-  - Compare the repeated failed logins against privileged sql accounts control-plane event with an approved change ticket, pipeline run, or deployment window.
-  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  - Inspect the triggering SQLSecurityAuditEvents record(s) and pivot on ClientIp, ServerPrincipalName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-  - Restrict the caller or remove the role assignment tied to repeated failed logins against privileged sql accounts, then verify logging and alerts remain enabled.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SQLSecurityAuditEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

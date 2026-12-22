@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unexpected Script File Written to Web Application Root. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Unexpected Script File Written to Web Application Root using DeviceFileEvents (MITRE ATT&CK T1190), correlating Host (DeviceName); Account (InitiatingProcessAccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -28,9 +28,9 @@ DeviceFileEvents
 - **Guidance:** Exclude verified administrative workflows matching unexpected script file written to web application root and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the unexpected script file written to web application root alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the unexpected script file written to web application root event to scope execution and lateral movement.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to unexpected script file written to web application root, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

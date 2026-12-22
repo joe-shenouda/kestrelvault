@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000028
 name: Interactive Shell Exec Invoked Across Multiple AKS Pods
 version: 1.0.0
 status: production
-description: Interactive Shell Exec Invoked Across Multiple AKS Pods. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled LateralMovement detection for Interactive Shell Exec Invoked Across Multiple AKS Pods using AKSAudit (MITRE ATT&CK T1609), correlating Account (Username); IP (SourceIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where RequestUri has "/exec"
   | extend Username = tostring(User.username), SourceIP = tostring(SourceIps[0])
-  | summarize Pods = dcount(PodName), PodList = make_set(PodName, 5), Calls = count() by Username, SourceIP
+  | summarize TimeGenerated = max(TimeGenerated), Pods = dcount(PodName), PodList = make_set(PodName, 5), Calls = count() by Username, SourceIP
   | where Pods >= 3
-  | project TimeGenerated = now(), Username, SourceIP, Pods, PodList, Calls
+  | project TimeGenerated, Username, SourceIP, Pods, PodList, Calls
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -43,8 +43,8 @@ tuning:
   exclusion_guidance: Break-glass debugging sessions by the platform team should be tied to an incident and limited to one pod at a time.
 response:
   triage_steps:
-  - Compare the interactive shell exec invoked across multiple aks pods control-plane event with an approved change ticket, pipeline run, or deployment window.
-  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  - Inspect the triggering AKSAudit record(s) and pivot on Username, SourceIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-  - Restrict the caller or remove the role assignment tied to interactive shell exec invoked across multiple aks pods, then verify logging and alerts remain enabled.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting AKSAudit evidence for incident response, and add vetted exclusions only after owner sign-off.

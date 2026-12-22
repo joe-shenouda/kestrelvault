@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000012
 name: Azure SQL Database Exported to External Storage Account
 version: 1.0.0
 status: production
-description: Azure SQL Database Exported to External Storage Account. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Exfiltration detection for Azure SQL Database Exported to External Storage Account using AzureActivity (MITRE ATT&CK T1530), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -40,8 +40,8 @@ tuning:
   exclusion_guidance: Approved database exports must target an internal storage account and be registered by the data platform team.
 response:
   triage_steps:
-  - Review the azure sql database exported to external storage account network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure sql database exported to external storage account.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-External OneDrive Share Download Correlated With Endpoint Launch. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for External OneDrive Share Download Correlated With Endpoint Launch using DeviceFileEvents (MITRE ATT&CK T1566.002), correlating Host (DeviceName); Account (InitiatingProcessAccountName); URL (FileOriginUrl).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -28,9 +28,9 @@ DeviceFileEvents
 - **Guidance:** Exclude browser-driven downloads from sanctioned OneDrive sync roots and managed file-sharing portals.
 
 ## Analyst Triage Steps
-1. Compare the external onedrive share download correlated with endpoint launch change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName, FileOriginUrl to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000110
 name: Key Vault Network Restrictions Disabled Before Secret Access
 version: 1.0.0
 status: production
-description: Key Vault Network Restrictions Disabled Before Secret Access. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Key Vault Network Restrictions Disabled Before Secret Access using AzureActivity, AzureDiagnostics (MITRE ATT&CK T1555.006, T1562.001), correlating Account (identity_claim_upn_s); IP (CallerIPAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -53,8 +53,8 @@ tuning:
   exclusion_guidance: Planned network ACL changes must be correlated with the change ticket before suppressing a matching vault name.
 response:
   triage_steps:
-  - Review the key vault network restrictions disabled before secret access network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering AzureActivity, AzureDiagnostics record(s) and pivot on identity_claim_upn_s, CallerIPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for key vault network restrictions disabled before secret access.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting AzureActivity, AzureDiagnostics evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Shortcut File Executing Remote Script or Network Binary. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT InitialAccess detection for Shortcut File Executing Remote Script or Network Binary using DeviceFileEvents (MITRE ATT&CK T1204.002, T1059, T1562.001), correlating Host (DeviceName); Account (InitiatingProcessAccountName); URL (FileOriginUrl).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceFileEvents
 - **Guidance:** Exclude verified administrative workflows matching shortcut file executing remote script or network binary and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the shortcut file executing remote script or network binary alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the shortcut file executing remote script or network binary event to scope execution and lateral movement.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName, FileOriginUrl to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to shortcut file executing remote script or network binary, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

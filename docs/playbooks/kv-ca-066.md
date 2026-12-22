@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unauthorized Read of Shell Command History Across Profiles. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Near-real-time CredentialAccess detection for Unauthorized Read of Shell Command History Across Profiles using DeviceFileEvents (MITRE ATT&CK T1552.001), correlating Host (DeviceName); Account (InitiatingProcessAccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceFileEvents
 - **Guidance:** Exclude verified administrative workflows matching unauthorized read of shell command history across profiles and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the unauthorized read of shell command history across profiles alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate unauthorized read of shell command history across profiles and determine scope.
+1. Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Contain the affected entity associated with unauthorized read of shell command history across profiles using the least disruptive control and preserve evidence.
-2. Remediate the root cause for unauthorized read of shell command history across profiles, rotate exposed credentials, and document the validation outcome.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

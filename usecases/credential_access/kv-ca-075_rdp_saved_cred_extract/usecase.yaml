@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000075
 name: Non-Standard Process Extracting Saved Remote Desktop Secrets
 version: 1.0.0
 status: production
-description: Non-Standard Process Extracting Saved Remote Desktop Secrets. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Non-Standard Process Extracting Saved Remote Desktop Secrets using DeviceProcessEvents (MITRE ATT&CK T1555.004, T1021.001), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching non-standard process extracting saved remote desktop secrets and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the non-standard process extracting saved remote desktop secrets alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the non-standard process extracting saved remote desktop secrets event to scope execution and lateral movement.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to non-standard process extracting saved remote desktop secrets, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Domain Controller Machine Account Initiating Outbound SMB Auth. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Domain Controller Machine Account Initiating Outbound SMB Auth using SecurityEvent (MITRE ATT&CK T1557.001, T1021.002, T1570), correlating Account (TargetUserName); IP (IpAddress).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -20,9 +20,9 @@ SecurityEvent
 | where EventID == 4624 and LogonType == 3
 | where TargetUserName endswith "$"
 | where AuthenticationPackageName =~ "NTLM" or AuthenticationPackageName =~ "Kerberos"
-| summarize Authentications = count(), Targets = dcount(Computer), TargetList = make_set(Computer, 5) by TargetUserName, IpAddress
+| summarize TimeGenerated = max(TimeGenerated), Authentications = count(), Targets = dcount(Computer), TargetList = make_set(Computer, 5) by TargetUserName, IpAddress
 | where Targets >= 3
-| project TimeGenerated = now(), TargetUserName, IpAddress, Authentications, Targets, TargetList
+| project TimeGenerated, TargetUserName, IpAddress, Authentications, Targets, TargetList
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ SecurityEvent
 - **Guidance:** Exclude verified administrative workflows matching domain controller machine account initiating outbound smb auth and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Validate the domain controller machine account initiating outbound smb auth directory or certificate event against authorized administrative work and change records.
-2. Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+1. Inspect the triggering SecurityEvent record(s) and pivot on TargetUserName, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-2. Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

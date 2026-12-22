@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000024
 name: Private Organization Repository Changed to Public
 version: 1.0.0
 status: production
-description: Private Organization Repository Changed to Public. Analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Exfiltration detection for Private Organization Repository Changed to Public using AzureDevOpsAuditing (MITRE ATT&CK T1213.003), correlating Account (ActorUPN); IP (IpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Repository visibility changes require organization-owner approval and are prohibited for production source without review.
 response:
   triage_steps:
-  - Review the private organization repository changed to public alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate private organization repository changed to public and determine scope.
+  - Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Contain the affected entity associated with private organization repository changed to public using the least disruptive control and preserve evidence.
-  - Remediate the root cause for private organization repository changed to public, rotate exposed credentials, and document the validation outcome.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

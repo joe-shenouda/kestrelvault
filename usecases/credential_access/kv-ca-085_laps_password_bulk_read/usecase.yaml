@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000085
 name: Single Principal Reading Bulk LAPS Local Administrator Passwords
 version: 1.0.0
 status: production
-description: Single Principal Reading Bulk LAPS Local Administrator Passwords. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Single Principal Reading Bulk LAPS Local Administrator Passwords using SecurityEvent (MITRE ATT&CK T1552), correlating Account (SubjectUserName).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where EventID == 4662
   | where Properties has_any ("ms-Mcs-AdmPwd", "msLAPS-Password", "msLAPS-EncryptedPassword")
-  | summarize Reads = count(), Targets = dcount(ObjectName), TargetList = make_set(ObjectName, 5) by SubjectUserName
+  | summarize TimeGenerated = max(TimeGenerated), Reads = count(), Targets = dcount(ObjectName), TargetList = make_set(ObjectName, 5) by SubjectUserName
   | where Targets >= 3
-  | project TimeGenerated = now(), SubjectUserName, Reads, Targets, TargetList
+  | project TimeGenerated, SubjectUserName, Reads, Targets, TargetList
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -39,8 +39,8 @@ tuning:
   exclusion_guidance: Approved LAPS management tools must be identified by service account and scoped to their managed OU.
 response:
   triage_steps:
-  - Validate the single principal reading bulk laps local administrator passwords directory or certificate event against authorized administrative work and change records.
-  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  - Inspect the triggering SecurityEvent record(s) and pivot on SubjectUserName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

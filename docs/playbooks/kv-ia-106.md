@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Azure App Service Kudu SCM Access From Untrusted IP. The rule analyzes AppServiceHTTPLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Azure App Service Kudu SCM Access From Untrusted IP using AppServiceHTTPLogs (MITRE ATT&CK T1190), correlating Host (ComputerName); IP (CIp).
 
 ## Required Telemetry
 - **Connectors:** Azure App Service
@@ -29,9 +29,9 @@ AppServiceHTTPLogs
 - **Guidance:** Restrict SCM access at the App Service layer and add approved deployment agents to kv_trusted_ips.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the azure app service kudu scm access from untrusted ip alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the azure app service kudu scm access from untrusted ip event to scope execution and lateral movement.
+1. Inspect the triggering AppServiceHTTPLogs record(s) and pivot on ComputerName, CIp to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to azure app service kudu scm access from untrusted ip, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting AppServiceHTTPLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

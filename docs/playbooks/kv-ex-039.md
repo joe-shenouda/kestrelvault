@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Single User Sharing Bulk Files With External Domains. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Single User Sharing Bulk Files With External Domains using OfficeActivity (MITRE ATT&CK T1567.002), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -20,9 +20,9 @@ OfficeActivity
 | where OfficeWorkload in~ ("SharePoint", "OneDrive")
 | where Operation has_any ("SharingSet", "SharingInvitationCreated", "AnonymousLinkCreated", "AddedToSecureLink", "CompanyLinkCreated")
 | where Parameters has_any ("External", "Guest", "Anyone", "Anonymous", "#EXT#@") or tostring(Event_Data) has_any ("External", "Guest", "Anyone", "Anonymous", "#EXT#@")
-| summarize Shares = count(), Files = dcount(OfficeObjectId), Sites = dcount(Site_Url) by UserId, ClientIP
+| summarize TimeGenerated = max(TimeGenerated), Shares = count(), Files = dcount(OfficeObjectId), Sites = dcount(Site_Url) by UserId, ClientIP
 | where Shares >= 20
-| project TimeGenerated = now(), UserId, ClientIP, Shares, Files, Sites
+| project TimeGenerated, UserId, ClientIP, Shares, Files, Sites
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ OfficeActivity
 - **Guidance:** Approved external-collaboration projects must use expiring links and be registered by the SharePoint governance team.
 
 ## Analyst Triage Steps
-1. Validate the single user sharing bulk files with external domains directory or certificate event against authorized administrative work and change records.
-2. Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-2. Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

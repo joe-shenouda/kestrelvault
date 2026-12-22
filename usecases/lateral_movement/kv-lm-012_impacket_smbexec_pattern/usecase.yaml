@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000012
 name: Command Pattern Matching Remote SMB Shell Execution
 version: 1.0.0
 status: production
-description: Command Pattern Matching Remote SMB Shell Execution. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT LateralMovement detection for Command Pattern Matching Remote SMB Shell Execution using DeviceProcessEvents (MITRE ATT&CK T1021.002, T1570), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Authorized red-team operators may generate these commands only during an approved engagement on scoped hosts.
 response:
   triage_steps:
-  - Review the command pattern matching remote smb shell execution network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for command pattern matching remote smb shell execution.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

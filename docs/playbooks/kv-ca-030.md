@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Service Principal Client Secret Brute-Force Attempts. The rule analyzes AADServicePrincipalSignInLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Service Principal Client Secret Brute-Force Attempts using AADServicePrincipalSignInLogs (MITRE ATT&CK T1110.001), correlating Account (ServicePrincipalName); IP (PrimaryIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -19,10 +19,10 @@ AADServicePrincipalSignInLogs
 | where TimeGenerated > ago(1h)
 | where ResultType != "0"
 | where ClientCredentialType =~ "clientSecret"
-| summarize Failures = count(), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by ServicePrincipalName
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by ServicePrincipalName
 | where Failures >= 10
 | extend PrimaryIP = tostring(IPList[0])
-| project TimeGenerated = now(), ServicePrincipalName, PrimaryIP, Failures, IPs
+| project TimeGenerated, ServicePrincipalName, PrimaryIP, Failures, IPs
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ AADServicePrincipalSignInLogs
 - **Guidance:** Exclude verified administrative workflows matching service principal client secret brute-force attempts and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the service principal client secret brute-force attempts alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the service principal client secret brute-force attempts event to scope execution and lateral movement.
+1. Inspect the triggering AADServicePrincipalSignInLogs record(s) and pivot on ServicePrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to service principal client secret brute-force attempts, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting AADServicePrincipalSignInLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

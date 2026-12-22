@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000109
 name: Unauthenticated Container Registry Pull From External IP
 version: 1.0.0
 status: production
-description: Unauthenticated Container Registry Pull From External IP. The rule analyzes ContainerRegistryRepositoryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Unauthenticated Container Registry Pull From External IP using ContainerRegistryRepositoryEvents (MITRE ATT&CK T1190), correlating IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -28,9 +28,9 @@ query: |
   | where OperationName has_any ("Pull", "Download")
   | where (isempty(Identity) or Identity has_any ("anonymous", "Anonymous"))
   | where isnotempty(CallerIpAddress) and CallerIpAddress !in (TrustedIPs)
-  | summarize Pulls = count(), Repositories = dcount(Repository), Tags = dcount(Tag), RepoList = make_set(Repository, 5) by CallerIpAddress
+  | summarize TimeGenerated = max(TimeGenerated), Pulls = count(), Repositories = dcount(Repository), Tags = dcount(Tag), RepoList = make_set(Repository, 5) by CallerIpAddress
   | where Pulls >= 10
-  | project TimeGenerated = now(), CallerIpAddress, Pulls, Repositories, Tags, RepoList
+  | project TimeGenerated, CallerIpAddress, Pulls, Repositories, Tags, RepoList
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Disable anonymous ACR pull unless explicitly approved; add trusted scanner addresses to kv_trusted_ips.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the unauthenticated container registry pull from external ip alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the unauthenticated container registry pull from external ip event to scope execution and lateral movement.
+  - Inspect the triggering ContainerRegistryRepositoryEvents record(s) and pivot on CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to unauthenticated container registry pull from external ip, then rotate credentials used on the host.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting ContainerRegistryRepositoryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

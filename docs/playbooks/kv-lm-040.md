@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unauthorized Ansible Execution Targeting Production Fleet. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT LateralMovement detection for Unauthorized Ansible Execution Targeting Production Fleet using DeviceProcessEvents (MITRE ATT&CK T1072), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceProcessEvents
 - **Guidance:** CI/CD automation controllers and approved configuration-management accounts require a documented host and user exception.
 
 ## Analyst Triage Steps
-1. Review the unauthorized ansible execution targeting production fleet alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate unauthorized ansible execution targeting production fleet and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Contain the affected entity associated with unauthorized ansible execution targeting production fleet using the least disruptive control and preserve evidence.
-2. Remediate the root cause for unauthorized ansible execution targeting production fleet, rotate exposed credentials, and document the validation outcome.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Service Principal Authenticating to Unusual Target Resource. The rule analyzes AADServicePrincipalSignInLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Service Principal Authenticating to Unusual Target Resource using AADServicePrincipalSignInLogs (MITRE ATT&CK T1078.004), correlating Account (ServicePrincipalName); IP (PrimaryIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -28,9 +28,9 @@ AADServicePrincipalSignInLogs
 - **Guidance:** Exclude verified administrative workflows matching service principal authenticating to unusual target resource and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the service principal authenticating to unusual target resource alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the service principal authenticating to unusual target resource event to scope execution and lateral movement.
+1. Inspect the triggering AADServicePrincipalSignInLogs record(s) and pivot on ServicePrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to service principal authenticating to unusual target resource, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting AADServicePrincipalSignInLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

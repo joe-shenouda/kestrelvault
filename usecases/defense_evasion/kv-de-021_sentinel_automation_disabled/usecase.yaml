@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000021
 name: Sentinel Automation Rule Disabled Outside Pipeline
 version: 1.0.0
 status: production
-description: Sentinel Automation Rule Disabled Outside Pipeline. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled DefenseEvasion detection for Sentinel Automation Rule Disabled Outside Pipeline using AzureActivity (MITRE ATT&CK T1562.001), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching sentinel automation rule disabled outside pipeline and record every approved exception in change control.
 response:
   triage_steps:
-  - Compare the sentinel automation rule disabled outside pipeline control-plane event with an approved change ticket, pipeline run, or deployment window.
-  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-  - Restrict the caller or remove the role assignment tied to sentinel automation rule disabled outside pipeline, then verify logging and alerts remain enabled.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

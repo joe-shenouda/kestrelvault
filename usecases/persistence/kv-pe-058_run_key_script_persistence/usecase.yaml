@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000058
 name: Startup Run Entry Pointing to Script Host or Encoded Command
 version: 1.0.0
 status: production
-description: Startup Run Entry Pointing to Script Host or Encoded Command. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Startup Run Entry Pointing to Script Host or Encoded Command using DeviceRegistryEvents (MITRE ATT&CK T1547.001, T1059.001, T1027), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -33,8 +33,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching startup run entry pointing to script host or encoded command and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the startup run entry pointing to script host or encoded command alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the startup run entry pointing to script host or encoded command event to scope execution and lateral movement.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to startup run entry pointing to script host or encoded command, then rotate credentials used on the host.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

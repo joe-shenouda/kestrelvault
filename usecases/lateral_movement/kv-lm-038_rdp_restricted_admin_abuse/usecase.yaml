@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000038
 name: RDP Logon Using Restricted Admin Mode From Workstation
 version: 1.0.0
 status: production
-description: RDP Logon Using Restricted Admin Mode From Workstation. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled LateralMovement detection for RDP Logon Using Restricted Admin Mode From Workstation using SecurityEvent (MITRE ATT&CK T1021.001), correlating Account (TargetUserName); IP (IpAddress); Host (Computer).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -45,8 +45,8 @@ tuning:
   exclusion_guidance: Restricted Admin is disabled by policy unless a break-glass exception is approved for a specific jump host.
 response:
   triage_steps:
-  - Review the rdp logon using restricted admin mode from workstation network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering SecurityEvent record(s) and pivot on TargetUserName, IpAddress, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for rdp logon using restricted admin mode from workstation.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

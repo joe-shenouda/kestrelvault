@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000073
 name: Unsigned Executable Launched From Downloads With Network Beaconing
 version: 1.0.0
 status: production
-description: Unsigned Executable Launched From Downloads With Network Beaconing. The rule analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT InitialAccess detection for Unsigned Executable Launched From Downloads With Network Beaconing using DeviceNetworkEvents (MITRE ATT&CK T1562.001), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: Medium
@@ -37,8 +37,8 @@ tuning:
   exclusion_guidance: Exclude approved software deployment downloads by signed hash and known update domains.
 response:
   triage_steps:
-  - Review the unsigned executable launched from downloads with network beaconing network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceNetworkEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for unsigned executable launched from downloads with network beaconing.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting DeviceNetworkEvents evidence for incident response, and add vetted exclusions only after owner sign-off.
