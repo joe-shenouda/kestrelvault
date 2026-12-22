@@ -3,9 +3,10 @@
   "table": "AKSAudit",
   "schema": "(ObjectRef:dynamic, RequestObject:dynamic, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, Verb:string)",
   "positive_rows": [
-    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"prod\",\"namespace\":\"default\"}), dynamic({\"metadata\":{\"name\":\"binding-01\"},\"roleRef\":{\"name\":\"cluster-admin\"},\"subjects\":[{\"name\":\"attacker\"}],\"spec\":{\"template\":{\"spec\":{\"hostPID\":true,\"hostNetwork\":true,\"containers\":[{\"securityContext\":{\"privileged\":true}}]}}}}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"create\""
+    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"rogue-admin-binding\",\"namespace\":\"\"}), dynamic({\"metadata\":{\"name\":\"rogue-admin-binding\"},\"roleRef\":{\"name\":\"cluster-admin\"}}), dynamic([\"203.0.113.10\"]), datetime(2026-01-01T10:00:00Z), dynamic({\"username\":\"rogue.user@contoso.com\"}), \"create\""
   ],
   "negative_rows": [
-    "dynamic({\"resource\":\"pods\",\"name\":\"app-01\",\"namespace\":\"default\"}), dynamic({\"metadata\":{\"name\":\"benign-binding\"},\"roleRef\":{\"name\":\"view\"},\"subjects\":[{\"name\":\"benign-user\"}]}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"get\""
-  ]
+    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"system-binding\",\"namespace\":\"\"}), dynamic({\"metadata\":{\"name\":\"system-binding\"},\"roleRef\":{\"name\":\"cluster-admin\"}}), dynamic([\"10.0.0.1\"]), datetime(2026-01-01T10:05:00Z), dynamic({\"username\":\"system:serviceaccount:kube-system:bootstrap\"}), \"create\""
+  ],
+  "behavioral": true
 }

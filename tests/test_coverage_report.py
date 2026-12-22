@@ -19,7 +19,7 @@ def test_coverage_report_catalog_totals_and_counts():
     rules = load_rules_from_usecases(REPO_ROOT)
     summary = summarize_coverage(rules)
     assert summary["total"] == 510
-    assert summary["tagged_with_techniques"] >= 21
+    assert summary["tagged_with_techniques"] == 510
 
     tactics = dict(summary["tactics"])
     assert tactics["InitialAccess"] >= 120
@@ -32,17 +32,23 @@ def test_coverage_report_catalog_totals_and_counts():
     platforms = dict(summary["platforms"])
     assert platforms == {"sentinel": 229, "m365": 171, "m365_with_sentinel": 110}
 
+    tiers = dict(summary["deployment_tiers"])
+    assert sum(tiers.values()) == 510
+    assert tiers["core"] >= 50
+
     connectors = dict(summary["connectors"])
     assert connectors["Microsoft Entra ID"] > 0
     assert connectors["Microsoft Defender XDR"] > 0
 
     techniques = dict(summary["techniques"])
+    assert len(techniques) >= 100
     assert techniques["T1562.001"] >= 2
     assert techniques["T1098"] >= 2
 
     markdown = render_markdown(summary)
     assert "# KestrelVault Coverage Report" in markdown
     assert "**Total rules:** 510" in markdown
+    assert "## Rules by Deployment Tier" in markdown
     assert "| InitialAccess |" in markdown
     assert "| Microsoft Entra ID |" in markdown
     assert "| `T1562.001` |" in markdown

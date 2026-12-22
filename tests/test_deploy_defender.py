@@ -71,8 +71,14 @@ def test_normalize_payload_maps_canonical_to_graph_beta():
 
     tagged = compiled_payload("KV-PE-008", "Tagged Rule")
     tagged["detectionAction"]["alertTemplate"]["mitreTechniques"] = ["T1098.001"]
+    tagged["detectionAction"]["alertTemplate"]["impactedAssets"] = [
+        {"@odata.type": "#microsoft.graph.security.impactedUserAsset", "identifier": "userPrincipalName"}
+    ]
     normalized_tagged = normalize_payload(tagged)
     assert normalized_tagged["detectionAction"]["alertTemplate"]["mitreTechniques"] == ["T1098.001"]
+    assert normalized_tagged["detectionAction"]["alertTemplate"]["impactedAssets"] == [
+        {"@odata.type": "#microsoft.graph.security.impactedUserAsset", "identifier": "userPrincipalName"}
+    ]
 
 
 def test_normalize_payload_validation_errors():
