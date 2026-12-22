@@ -10,6 +10,9 @@ severity: High
 tactics:
 - CredentialAccess
 - Persistence
+techniques:
+- T1098
+- T1556.006
 required_data_connectors:
 - Microsoft Sentinel
 tables:

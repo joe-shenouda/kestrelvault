@@ -2,6 +2,7 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
+- **Techniques:** T1114.003, T1567
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

@@ -2,6 +2,7 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, Persistence
+- **Techniques:** T1098, T1558.003
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

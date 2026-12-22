@@ -2,6 +2,7 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** LateralMovement
+- **Techniques:** T1047
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

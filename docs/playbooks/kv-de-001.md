@@ -2,6 +2,7 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
+- **Techniques:** T1562.001
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

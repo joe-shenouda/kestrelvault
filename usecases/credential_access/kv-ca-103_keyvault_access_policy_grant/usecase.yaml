@@ -10,6 +10,9 @@ severity: High
 tactics:
 - CredentialAccess
 - Persistence
+techniques:
+- T1555.006
+- T1098
 required_data_connectors:
 - Azure Activity
 - Azure Monitor Diagnostic Logs

@@ -2,6 +2,7 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
+- **Techniques:** T1546.015
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

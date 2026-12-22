@@ -2,6 +2,7 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Exfiltration
+- **Techniques:** T1490
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

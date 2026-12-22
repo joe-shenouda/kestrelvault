@@ -2,6 +2,7 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** InitialAccess
+- **Techniques:** T1059.004, T1105
 - **Status:** `production` (`v1.0.0`)
 
 ## Description
