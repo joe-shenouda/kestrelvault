@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1110.003
+- T1098.001
+deployment_tier: tuning_required
 required_data_connectors:
 - Microsoft Entra ID
 tables:

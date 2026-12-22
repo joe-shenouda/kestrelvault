@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1550.002
+- T1562.001
+deployment_tier: tuning_required
 required_data_connectors:
 - Windows Security Events via AMA
 tables:

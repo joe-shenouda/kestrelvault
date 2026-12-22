@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1558.003
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Flags accounts requesting an unusually high number of distinct Kerberos service tickets within 30 minutes.

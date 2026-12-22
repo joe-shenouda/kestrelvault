@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1530
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 OS Disk Snapshot Exported via SAS URL for Offline Extraction. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

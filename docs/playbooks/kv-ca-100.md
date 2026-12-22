@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1558.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Unplanned Modification or Replication Access on KRBTGT Account. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

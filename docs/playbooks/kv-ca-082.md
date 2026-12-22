@@ -3,7 +3,7 @@
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, Persistence
 - **Techniques:** T1098, T1556.006
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Alerts when msDS-KeyCredentialLink is modified on an Active Directory account outside standard enrollment.

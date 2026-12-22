@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1649
+- T1550.002
+deployment_tier: standard
 required_data_connectors:
 - Windows IIS Logs via AMA
 tables:

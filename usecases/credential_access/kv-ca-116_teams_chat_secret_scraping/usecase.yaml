@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1213
+- T1566.002
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Graph Activity Logs
 tables:

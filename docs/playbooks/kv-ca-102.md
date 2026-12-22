@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1552.005
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Detects interactive shell or script utilities querying the cloud instance metadata service for identity tokens.

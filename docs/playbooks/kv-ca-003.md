@@ -3,7 +3,7 @@
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
 - **Techniques:** T1550.004, T1528
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Flags sessions that originate on a compliant device and subsequently authenticate from an unmanaged device.

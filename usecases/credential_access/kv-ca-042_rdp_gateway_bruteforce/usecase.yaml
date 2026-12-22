@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: Medium
 tactics:
 - CredentialAccess
+techniques:
+- T1110.003
+- T1021.001
+deployment_tier: tuning_required
 required_data_connectors:
 - Common Event Format (CEF)
 tables:

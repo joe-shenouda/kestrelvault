@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1557.001, T1021.002, T1570
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Domain Controller Machine Account Initiating Outbound SMB Auth. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
