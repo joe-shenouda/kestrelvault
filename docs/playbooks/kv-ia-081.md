@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1219
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Near-real-time detection of common third-party RMM binaries executed outside authorized management scope.

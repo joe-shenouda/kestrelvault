@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1528, T1078.004
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Alerts when a user consents to a non-approved application requesting mail read or send scopes.

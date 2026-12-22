@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1190
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Azure App Service Kudu SCM Access From Untrusted IP. The rule analyzes AppServiceHTTPLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

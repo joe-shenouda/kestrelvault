@@ -3,7 +3,7 @@
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
 - **Techniques:** T1566.002
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Correlates Safe Links URL clicks inside Microsoft Teams with external or suspicious destinations.

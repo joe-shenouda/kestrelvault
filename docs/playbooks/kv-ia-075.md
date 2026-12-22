@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `Medium`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1091
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Script or Unsigned Binary Launched From Removable Media. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Script or Unsigned Binary Launched From Removable Media. The rule analyzes Devic
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

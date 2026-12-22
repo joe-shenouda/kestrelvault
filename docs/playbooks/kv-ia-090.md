@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1133
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Successful Remote Desktop Logon From Public Internet IP. The rule analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Successful Remote Desktop Logon From Public Internet IP. The rule analyzes Devic
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceLogonEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`, IP:Address -> `RemoteIP`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`, IP:Address -> `RemoteIP`
 
 ## Detection Query (KQL)
 ```kql

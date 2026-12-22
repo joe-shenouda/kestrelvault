@@ -12,6 +12,7 @@ tactics:
 techniques:
 - T1059.004
 - T1105
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

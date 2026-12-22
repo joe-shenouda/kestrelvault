@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `Medium`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1190, T1562.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Azure Function Admin Key Invocation From Unknown Network. The rule analyzes FunctionAppLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

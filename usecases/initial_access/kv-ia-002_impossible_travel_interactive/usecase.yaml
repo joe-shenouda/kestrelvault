@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - InitialAccess
+techniques:
+- T1003.002
+- T1562.001
+deployment_tier: tuning_required
 required_data_connectors:
 - Microsoft Entra ID
 tables:

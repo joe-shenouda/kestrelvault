@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1528, T1078.004, T1562.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects successful device code sign-ins originating outside trusted corporate ASNs.
