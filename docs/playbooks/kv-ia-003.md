@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Sign-In From Known Residential Proxy or Anonymizer ASN. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Sign-In From Known Residential Proxy or Anonymizer ASN using SigninLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -29,9 +29,9 @@ SigninLogs
 - **Guidance:** Add confirmed residential proxy and anonymizer ASNs to kv_trusted_asns only after security review.
 
 ## Analyst Triage Steps
-1. Review the sign-in from known residential proxy or anonymizer asn network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for sign-in from known residential proxy or anonymizer asn.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

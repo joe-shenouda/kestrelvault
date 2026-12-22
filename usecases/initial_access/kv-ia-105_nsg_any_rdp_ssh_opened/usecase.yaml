@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000105
 name: Network Security Group Opened Management Ports to Internet
 version: 1.0.0
 status: production
-description: Network Security Group Opened Management Ports to Internet. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Network Security Group Opened Management Ports to Internet using AzureActivity (MITRE ATT&CK T1562.007, T1562.001), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -43,8 +43,8 @@ tuning:
   exclusion_guidance: Exclude infrastructure-as-code service principals in kv_approved_automation after reviewing their NSG policy.
 response:
   triage_steps:
-  - Review the network security group opened management ports to internet network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for network security group opened management ports to internet.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

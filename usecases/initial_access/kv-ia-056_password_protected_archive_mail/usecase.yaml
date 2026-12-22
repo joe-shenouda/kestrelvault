@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000056
 name: Password-Protected Archive Attachment From Rare Sender
 version: 1.0.0
 status: production
-description: Password-Protected Archive Attachment From Rare Sender. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Password-Protected Archive Attachment From Rare Sender using EmailAttachmentInfo, EmailEvents (MITRE ATT&CK T1566.001), correlating Account (RecipientEmailAddress); FileHash (SHA256).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -45,8 +45,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching password-protected archive attachment from rare sender and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the delivered message or click tied to password-protected archive attachment from rare sender for sender authentication, URL chain, and recipient scope.
-  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  - Inspect the triggering EmailAttachmentInfo, EmailEvents record(s) and pivot on RecipientEmailAddress, SHA256 to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-  - Revoke sessions and reset credentials for any user who interacted with the password-protected archive attachment from rare sender lure.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting EmailAttachmentInfo, EmailEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

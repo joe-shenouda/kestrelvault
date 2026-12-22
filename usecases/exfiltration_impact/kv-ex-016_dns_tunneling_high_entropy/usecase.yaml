@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000016
 name: High-Volume Long Subdomain DNS Queries From Endpoint
 version: 1.0.0
 status: production
-description: High-Volume Long Subdomain DNS Queries From Endpoint. Analyzes DnsEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Exfiltration detection for High-Volume Long Subdomain DNS Queries From Endpoint using DnsEvents (MITRE ATT&CK T1048.001), correlating IP (ClientIP); Host (Computer).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -25,9 +25,9 @@ query: |
   DnsEvents
   | where TimeGenerated > ago(1h)
   | where strlen(Name) >= 80 or Name matches regex @"^[a-z0-9_-]{30,}\\."
-  | summarize Queries = count(), Domains = dcount(Name), SampleDomain = any(Name) by ClientIP, Computer
+  | summarize TimeGenerated = max(TimeGenerated), Queries = count(), Domains = dcount(Name), SampleDomain = any(Name) by ClientIP, Computer
   | where Queries >= 50
-  | project TimeGenerated = now(), ClientIP, Computer, Queries, Domains, SampleDomain
+  | project TimeGenerated, ClientIP, Computer, Queries, Domains, SampleDomain
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Approved DNS security and content-filtering services should be allow-listed by host and domain.
 response:
   triage_steps:
-  - Validate the high-volume long subdomain dns queries from endpoint directory or certificate event against authorized administrative work and change records.
-  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  - Inspect the triggering DnsEvents record(s) and pivot on ClientIP, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DnsEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

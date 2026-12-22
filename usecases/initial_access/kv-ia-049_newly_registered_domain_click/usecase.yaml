@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000049
 name: Email Link Click Leading to Newly Observed External Domain
 version: 1.0.0
 status: production
-description: Email Link Click Leading to Newly Observed External Domain. The rule analyzes UrlClickEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Email Link Click Leading to Newly Observed External Domain using UrlClickEvents (MITRE ATT&CK T1566.002), correlating Account (AccountUpn); IP (IPAddress); URL (Url).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -45,8 +45,8 @@ tuning:
   exclusion_guidance: Maintain approved partner domains with unusual TLDs in kv_trusted_asns or a URL allow-list review.
 response:
   triage_steps:
-  - Review the delivered message or click tied to email link click leading to newly observed external domain for sender authentication, URL chain, and recipient scope.
-  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  - Inspect the triggering UrlClickEvents record(s) and pivot on AccountUpn, IPAddress, Url to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-  - Revoke sessions and reset credentials for any user who interacted with the email link click leading to newly observed external domain lure.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting UrlClickEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

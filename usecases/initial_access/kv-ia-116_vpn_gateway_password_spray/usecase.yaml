@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000116
 name: Perimeter VPN Gateway Distributed Authentication Spray
 version: 1.0.0
 status: production
-description: Perimeter VPN Gateway Distributed Authentication Spray. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Perimeter VPN Gateway Distributed Authentication Spray using CommonSecurityLog (MITRE ATT&CK T1078), correlating Account (SampleUser); IP (DestinationIP); Host (DeviceName).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -26,10 +26,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where Activity has_any ("login", "authentication", "vpn") or DeviceEventClassID has_any ("auth", "vpn", "login")
   | where EventOutcome =~ "failure" or DeviceAction =~ "failure" or DeviceAction =~ "deny" or DeviceAction =~ "blocked"
-  | summarize Failures = count(), Users = dcount(SourceUserName), UserList = make_set(SourceUserName, 5), DistinctSources = dcount(SourceIP) by DestinationIP, DeviceName
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Users = dcount(SourceUserName), UserList = make_set(SourceUserName, 5), DistinctSources = dcount(SourceIP) by DestinationIP, DeviceName
   | where Users >= 10 and Failures >= 25
   | extend SampleUser = tostring(UserList[0])
-  | project TimeGenerated = now(), DestinationIP, DeviceName, Failures, Users, DistinctSources, SampleUser
+  | project TimeGenerated, DestinationIP, DeviceName, Failures, Users, DistinctSources, SampleUser
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -48,8 +48,8 @@ tuning:
   exclusion_guidance: Approved penetration tests and vendor maintenance windows must be registered with the network security team.
 response:
   triage_steps:
-  - Review the perimeter vpn gateway distributed authentication spray network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering CommonSecurityLog record(s) and pivot on SampleUser, DestinationIP, DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for perimeter vpn gateway distributed authentication spray.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting CommonSecurityLog evidence for incident response, and add vetted exclusions only after owner sign-off.

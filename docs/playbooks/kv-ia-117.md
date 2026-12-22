@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Perimeter IPS Critical Exploit Hit With Outbound Follow-On. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Perimeter IPS Critical Exploit Hit With Outbound Follow-On using CommonSecurityLog (MITRE ATT&CK T1190), correlating IP (SourceIP); IP (DestinationIP).
 
 ## Required Telemetry
 - **Connectors:** Common Event Format (CEF)
@@ -27,9 +27,9 @@ CommonSecurityLog
 - **Guidance:** Tune known scanner signatures only after validating the excluded source addresses and signature IDs.
 
 ## Analyst Triage Steps
-1. Review the perimeter ips critical exploit hit with outbound follow-on network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering CommonSecurityLog record(s) and pivot on SourceIP, DestinationIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for perimeter ips critical exploit hit with outbound follow-on.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting CommonSecurityLog evidence for incident response, and add vetted exclusions only after owner sign-off.

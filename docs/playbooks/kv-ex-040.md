@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-User Sending Unusual Volume of Large External Attachments. Analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for User Sending Unusual Volume of Large External Attachments using EmailAttachmentInfo, EmailEvents (MITRE ATT&CK T1566.001, T1048.003), correlating Account (SenderAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -21,9 +21,9 @@ let Outbound = EmailEvents
 EmailAttachmentInfo
 | where Timestamp > ago(1h) and FileSize >= 5242880
 | join kind=inner (Outbound) on NetworkMessageId
-| summarize Attachments = count(), LargeMessages = dcount(NetworkMessageId), TotalBytes = sum(FileSize) by SenderAddress
+| summarize TimeGenerated = max(EmailTime), Attachments = count(), LargeMessages = dcount(NetworkMessageId), TotalBytes = sum(FileSize) by SenderAddress
 | where Attachments >= 10 or TotalBytes >= 100000000
-| project TimeGenerated = now(), SenderAddress, Attachments, LargeMessages, TotalBytes
+| project TimeGenerated, SenderAddress, Attachments, LargeMessages, TotalBytes
 ```
 
 ## Tuning & Exclusions
@@ -31,9 +31,9 @@ EmailAttachmentInfo
 - **Guidance:** Approved bulk senders and data-room exports require a named service account and documented recipient list.
 
 ## Analyst Triage Steps
-1. Review the delivered message or click tied to user sending unusual volume of large external attachments for sender authentication, URL chain, and recipient scope.
-2. Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+1. Inspect the triggering EmailAttachmentInfo, EmailEvents record(s) and pivot on SenderAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-2. Revoke sessions and reset credentials for any user who interacted with the user sending unusual volume of large external attachments lure.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting EmailAttachmentInfo, EmailEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

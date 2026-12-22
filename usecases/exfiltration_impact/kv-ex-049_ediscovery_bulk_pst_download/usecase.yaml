@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000049
 name: Large eDiscovery Export Downloaded From Untrusted IP
 version: 1.0.0
 status: production
-description: Large eDiscovery Export Downloaded From Untrusted IP. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Exfiltration detection for Large eDiscovery Export Downloaded From Untrusted IP using OfficeActivity (MITRE ATT&CK T1530), correlating Account (UserId); IP (ClientIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -27,8 +27,8 @@ query: |
   | where TimeGenerated > ago(1h)
   | where Operation has_any ("eDiscoveryExport", "eDiscoveryExportDownload", "ExportSearchResults", "SearchExport") or Parameters has_any ("eDiscovery", "ExportSearchResults")
   | where isnotempty(ClientIP) and ClientIP !in (TrustedIPs)
-  | summarize Exports = count(), Operations = dcount(Operation) by UserId, ClientIP
-  | project TimeGenerated = now(), UserId, ClientIP, Exports, Operations
+  | summarize TimeGenerated = max(TimeGenerated), Exports = count(), Operations = dcount(Operation) by UserId, ClientIP
+  | project TimeGenerated, UserId, ClientIP, Exports, Operations
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Approved eDiscovery downloads must originate from a compliant workstation range registered in kv_trusted_ips.
 response:
   triage_steps:
-  - Review the large ediscovery export downloaded from untrusted ip network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for large ediscovery export downloaded from untrusted ip.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

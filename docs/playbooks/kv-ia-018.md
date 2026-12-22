@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Non-Interactive Service Account Performing Interactive Login. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Non-Interactive Service Account Performing Interactive Login using SigninLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -27,9 +27,9 @@ SigninLogs
 - **Guidance:** Approve documented interactive service-account mailboxes through a naming exception reviewed by identity owners.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the non-interactive service account performing interactive login alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the non-interactive service account performing interactive login event to scope execution and lateral movement.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to non-interactive service account performing interactive login, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

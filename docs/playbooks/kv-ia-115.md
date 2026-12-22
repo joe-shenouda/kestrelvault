@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Self-Hosted CI Runner Triggered by External Fork Pull Request. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Self-Hosted CI Runner Triggered by External Fork Pull Request using AzureDevOpsAuditing (MITRE ATT&CK T1195.002), correlating Account (ActorUPN); IP (IpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure DevOps
@@ -27,9 +27,9 @@ AzureDevOpsAuditing
 - **Guidance:** Allow external fork validation only on public repositories without self-hosted runners or production service connections.
 
 ## Analyst Triage Steps
-1. Review the self-hosted ci runner triggered by external fork pull request alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate self-hosted ci runner triggered by external fork pull request and determine scope.
+1. Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Contain the affected entity associated with self-hosted ci runner triggered by external fork pull request using the least disruptive control and preserve evidence.
-2. Remediate the root cause for self-hosted ci runner triggered by external fork pull request, rotate exposed credentials, and document the validation outcome.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

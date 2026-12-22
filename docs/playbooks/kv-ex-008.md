@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Bulk Mailbox Export or PST Creation in Exchange. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Bulk Mailbox Export or PST Creation in Exchange using OfficeActivity (MITRE ATT&CK T1114.002), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -19,8 +19,8 @@ OfficeActivity
 | where TimeGenerated > ago(1h) and OfficeWorkload == "Exchange"
 | where Operation has_any ("Export", "New-MailboxExportRequest", "MailboxExport", "New-MailboxSearch")
 | where Parameters has_any ("FilePath", "TargetMailbox", "Export", "PST", "eDiscovery")
-| summarize Requests = count(), Mailboxes = dcount(MailboxOwnerUPN) by UserId, ClientIP
-| project TimeGenerated = now(), UserId, ClientIP, Requests, Mailboxes
+| summarize TimeGenerated = max(TimeGenerated), Requests = count(), Mailboxes = dcount(MailboxOwnerUPN) by UserId, ClientIP
+| project TimeGenerated, UserId, ClientIP, Requests, Mailboxes
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ OfficeActivity
 - **Guidance:** Legal-hold exports require compliance case approval and must target an approved evidence storage location.
 
 ## Analyst Triage Steps
-1. Compare the bulk mailbox export or pst creation in exchange change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

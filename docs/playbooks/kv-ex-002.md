@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Windows Boot Recovery Disabled via Bcdedit. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Windows Boot Recovery Disabled via Bcdedit using DeviceProcessEvents (MITRE ATT&CK T1490), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching windows boot recovery disabled via bcdedit and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the windows boot recovery disabled via bcdedit alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate windows boot recovery disabled via bcdedit and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the affected entity associated with windows boot recovery disabled via bcdedit using the least disruptive control and preserve evidence.
-2. Remediate the root cause for windows boot recovery disabled via bcdedit, rotate exposed credentials, and document the validation outcome.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

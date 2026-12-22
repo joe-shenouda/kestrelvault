@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Sudden Provisioning of High-Core GPU VMs in Unusual Region. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Sudden Provisioning of High-Core GPU VMs in Unusual Region using AzureActivity (MITRE ATT&CK T1496), correlating Account (Caller); IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Activity
@@ -19,9 +19,9 @@ AzureActivity
 | where TimeGenerated > ago(1h) and ActivityStatusValue =~ "Success"
 | where OperationNameValue =~ "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE"
 | where tostring(Properties) has_any ("Standard_NC", "Standard_ND", "Standard_NV", "Standard_HB", "Standard_HC", "GPU", "NVIDIA") or Resource has_any ("GPU", "gpu", "NC", "NV")
-| summarize VMs = count(), ResourceGroups = dcount(ResourceGroup) by Caller, CallerIpAddress
+| summarize TimeGenerated = max(TimeGenerated), VMs = count(), ResourceGroups = dcount(ResourceGroup) by Caller, CallerIpAddress
 | where VMs >= 3
-| project TimeGenerated = now(), Caller, CallerIpAddress, VMs, ResourceGroups
+| project TimeGenerated, Caller, CallerIpAddress, VMs, ResourceGroups
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ AzureActivity
 - **Guidance:** Approved AI and rendering workloads must use a documented landing zone and registered deployment service principal.
 
 ## Analyst Triage Steps
-1. Review the sudden provisioning of high-core gpu vms in unusual region alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate sudden provisioning of high-core gpu vms in unusual region and determine scope.
+1. Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the affected entity associated with sudden provisioning of high-core gpu vms in unusual region using the least disruptive control and preserve evidence.
-2. Remediate the root cause for sudden provisioning of high-core gpu vms in unusual region, rotate exposed credentials, and document the validation outcome.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

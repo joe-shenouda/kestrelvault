@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Production Kubernetes Namespace Deleted Unexpectedly. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Production Kubernetes Namespace Deleted Unexpectedly using AKSAudit (MITRE ATT&CK T1485), correlating Account (Username); IP (SourceIP).
 
 ## Required Telemetry
 - **Connectors:** Azure Kubernetes Service
@@ -29,9 +29,9 @@ AKSAudit
 - **Guidance:** Production namespace deletion is prohibited outside an approved incident command and GitOps rollback process.
 
 ## Analyst Triage Steps
-1. Compare the production kubernetes namespace deleted unexpectedly control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering AKSAudit record(s) and pivot on Username, SourceIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to production kubernetes namespace deleted unexpectedly, then verify logging and alerts remain enabled.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting AKSAudit evidence for incident response, and add vetted exclusions only after owner sign-off.

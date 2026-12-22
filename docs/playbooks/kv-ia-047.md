@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-External Federated Account Messaging Multiple Internal Users. The rule analyzes MessageEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for External Federated Account Messaging Multiple Internal Users using MessageEvents (MITRE ATT&CK T1566.002), correlating Account (SenderEmailAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -19,9 +19,9 @@ MessageEvents
 | where Timestamp > ago(1h)
 | where IsExternalThread == true and IsOwnedThread == false
 | extend Recipients = tostring(RecipientDetails)
-| summarize Messages = count(), Threads = dcount(ThreadId), DistinctRecipients = dcount(Recipients) by SenderEmailAddress
+| summarize TimeGenerated = max(Timestamp), Messages = count(), Threads = dcount(ThreadId), DistinctRecipients = dcount(Recipients) by SenderEmailAddress
 | where DistinctRecipients >= 3 or Messages >= 5
-| project TimeGenerated = now(), SenderEmailAddress, Messages, Threads, DistinctRecipients
+| project TimeGenerated, SenderEmailAddress, Messages, Threads, DistinctRecipients
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ MessageEvents
 - **Guidance:** Partner federated domains with approved mass communications need a documented exception and named owner.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the external federated account messaging multiple internal users activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to external federated account messaging multiple internal users.
+1. Inspect the triggering MessageEvents record(s) and pivot on SenderEmailAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with external federated account messaging multiple internal users, and block confirmed malicious infrastructure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting MessageEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

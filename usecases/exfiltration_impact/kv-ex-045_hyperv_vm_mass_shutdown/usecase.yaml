@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000045
 name: Multiple Virtual Machines Force-Stopped via PowerShell
 version: 1.0.0
 status: production
-description: Multiple Virtual Machines Force-Stopped via PowerShell. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Exfiltration detection for Multiple Virtual Machines Force-Stopped via PowerShell using DeviceProcessEvents (MITRE ATT&CK T1489), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -20,9 +20,9 @@ query: |
   DeviceProcessEvents
   | where FileName in~ ("powershell.exe", "pwsh.exe")
   | where ProcessCommandLine has_any ("Stop-AzVM", "Stop-AzureRmVM", "Stop-VM") and ProcessCommandLine has "-Force"
-  | summarize Commands = count() by DeviceName, AccountName
+  | summarize Timestamp = max(Timestamp), Commands = count() by DeviceName, AccountName
   | where Commands >= 3
-  | project Timestamp = now(), DeviceName, AccountName, Commands
+  | project Timestamp, DeviceName, AccountName, Commands
 entity_mappings:
 - entity_type: Host
   field_mappings:
@@ -37,8 +37,8 @@ tuning:
   exclusion_guidance: Approved lab teardown scripts must run under a dedicated service account and be scoped to non-production subscriptions.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the multiple virtual machines force-stopped via powershell alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the multiple virtual machines force-stopped via powershell event to scope execution and lateral movement.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to multiple virtual machines force-stopped via powershell, then rotate credentials used on the host.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

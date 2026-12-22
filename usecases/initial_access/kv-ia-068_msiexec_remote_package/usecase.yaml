@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000068
 name: Windows Installer Executing Remote Package Silently
 version: 1.0.0
 status: production
-description: Windows Installer Executing Remote Package Silently. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT InitialAccess detection for Windows Installer Executing Remote Package Silently using DeviceProcessEvents (MITRE ATT&CK T1218.007), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching windows installer executing remote package silently and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the windows installer executing remote package silently alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate windows installer executing remote package silently and determine scope.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Contain the affected entity associated with windows installer executing remote package silently using the least disruptive control and preserve evidence.
-  - Remediate the root cause for windows installer executing remote package silently, rotate exposed credentials, and document the validation outcome.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

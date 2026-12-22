@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000043
 name: Bulk Retrieval of BitLocker Recovery Keys From Entra ID
 version: 1.0.0
 status: production
-description: Bulk Retrieval of BitLocker Recovery Keys From Entra ID. Analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Exfiltration detection for Bulk Retrieval of BitLocker Recovery Keys From Entra ID using MicrosoftGraphActivityLogs (MITRE ATT&CK T1552.001), correlating Account (UserId); IP (IPAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where RequestMethod =~ "GET"
   | where RequestUri has_any ("/recoveryKeys", "/bitlocker", "informationProtection/bitlocker", "deviceManagement/recoveryKeys")
-  | summarize Reads = count(), Paths = dcount(RequestUri) by UserId, IPAddress, AppId
+  | summarize TimeGenerated = max(TimeGenerated), Reads = count(), Paths = dcount(RequestUri) by UserId, IPAddress, AppId
   | where Reads >= 10
-  | project TimeGenerated = now(), UserId, IPAddress, AppId, Reads, Paths
+  | project TimeGenerated, UserId, IPAddress, AppId, Reads, Paths
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -43,8 +43,8 @@ tuning:
   exclusion_guidance: Approved BitLocker recovery key access must be limited to helpdesk roles and audited per device request.
 response:
   triage_steps:
-  - Assess the scope of the bulk retrieval of bitlocker recovery keys from entra id event by identifying affected data, destinations, accounts, and recovery points.
-  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  - Inspect the triggering MicrosoftGraphActivityLogs record(s) and pivot on UserId, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Contain the source and destination of bulk retrieval of bitlocker recovery keys from entra id, disable compromised accounts, and block external transfer endpoints.
-  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting MicrosoftGraphActivityLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

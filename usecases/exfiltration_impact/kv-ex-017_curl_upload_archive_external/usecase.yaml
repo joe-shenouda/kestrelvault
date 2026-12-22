@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000017
 name: Curl or Wget Uploading Compressed Archive Externally
 version: 1.0.0
 status: production
-description: Curl or Wget Uploading Compressed Archive Externally. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Exfiltration detection for Curl or Wget Uploading Compressed Archive Externally using DeviceProcessEvents (MITRE ATT&CK T1560.001, T1048.003), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -38,8 +38,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching curl or wget uploading compressed archive externally and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the curl or wget uploading compressed archive externally alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the curl or wget uploading compressed archive externally event to scope execution and lateral movement.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to curl or wget uploading compressed archive externally, then rotate credentials used on the host.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

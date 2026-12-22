@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000028
 name: AWS CLI Syncing Corporate Files to External S3 Bucket
 version: 1.0.0
 status: production
-description: AWS CLI Syncing Corporate Files to External S3 Bucket. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Exfiltration detection for AWS CLI Syncing Corporate Files to External S3 Bucket using DeviceProcessEvents (MITRE ATT&CK T1567.002), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Approved AWS data pipelines should run from dedicated build hosts and documented destination buckets.
 response:
   triage_steps:
-  - Review the aws cli syncing corporate files to external s3 bucket alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate aws cli syncing corporate files to external s3 bucket and determine scope.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
   containment_steps:
-  - Contain the affected entity associated with aws cli syncing corporate files to external s3 bucket using the least disruptive control and preserve evidence.
-  - Remediate the root cause for aws cli syncing corporate files to external s3 bucket, rotate exposed credentials, and document the validation outcome.
+  - Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

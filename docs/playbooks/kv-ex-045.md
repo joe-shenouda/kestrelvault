@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Multiple Virtual Machines Force-Stopped via PowerShell. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Exfiltration detection for Multiple Virtual Machines Force-Stopped via PowerShell using DeviceProcessEvents (MITRE ATT&CK T1489), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -18,9 +18,9 @@ Multiple Virtual Machines Force-Stopped via PowerShell. Analyzes DeviceProcessEv
 DeviceProcessEvents
 | where FileName in~ ("powershell.exe", "pwsh.exe")
 | where ProcessCommandLine has_any ("Stop-AzVM", "Stop-AzureRmVM", "Stop-VM") and ProcessCommandLine has "-Force"
-| summarize Commands = count() by DeviceName, AccountName
+| summarize Timestamp = max(Timestamp), Commands = count() by DeviceName, AccountName
 | where Commands >= 3
-| project Timestamp = now(), DeviceName, AccountName, Commands
+| project Timestamp, DeviceName, AccountName, Commands
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ DeviceProcessEvents
 - **Guidance:** Approved lab teardown scripts must run under a dedicated service account and be scoped to non-production subscriptions.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the multiple virtual machines force-stopped via powershell alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the multiple virtual machines force-stopped via powershell event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to multiple virtual machines force-stopped via powershell, then rotate credentials used on the host.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

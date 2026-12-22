@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000039
 name: External IP Probing Multiple Invalid Tenant Accounts
 version: 1.0.0
 status: production
-description: External IP Probing Multiple Invalid Tenant Accounts. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for External IP Probing Multiple Invalid Tenant Accounts using SigninLogs (MITRE ATT&CK T1110.003), correlating IP (IPAddress); Account (SampleUser).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -27,10 +27,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where ResultType in ("50126", "50034", "50053")
   | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
-  | summarize Failures = count(), TargetAccounts = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), TargetAccounts = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
   | where TargetAccounts >= 10
   | extend SampleUser = tostring(UserList[0])
-  | project TimeGenerated = now(), IPAddress, SampleUser, TargetAccounts, Failures
+  | project TimeGenerated, IPAddress, SampleUser, TargetAccounts, Failures
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -46,8 +46,8 @@ tuning:
   exclusion_guidance: Add penetration-testing and corporate egress ranges to kv_trusted_ips before enabling this rule.
 response:
   triage_steps:
-  - Verify with the account owner whether the external ip probing multiple invalid tenant accounts activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to external ip probing multiple invalid tenant accounts.
+  - Inspect the triggering SigninLogs record(s) and pivot on IPAddress, SampleUser to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with external ip probing multiple invalid tenant accounts, and block confirmed malicious infrastructure.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

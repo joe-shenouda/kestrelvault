@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Multiple Corporate Devices Issued Remote Wipe Command. Analyzes IntuneAuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Multiple Corporate Devices Issued Remote Wipe Command using IntuneAuditLogs (MITRE ATT&CK T1485), correlating Account (Actor).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Sentinel
@@ -20,9 +20,9 @@ IntuneAuditLogs
 | where OperationName has_any ("Wipe", "Retire", "Cleanup", "RemoteLock", "Delete")
 | where ResultType =~ "Success"
 | extend Actor = tostring(Identity)
-| summarize Wipes = count() by Actor
+| summarize TimeGenerated = max(TimeGenerated), Wipes = count() by Actor
 | where Wipes >= 3
-| project TimeGenerated = now(), Actor, Wipes
+| project TimeGenerated, Actor, Wipes
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ IntuneAuditLogs
 - **Guidance:** Approved device-refresh and offboarding wipes must come from the endpoint management service account and ticket queue.
 
 ## Analyst Triage Steps
-1. Assess the scope of the multiple corporate devices issued remote wipe command event by identifying affected data, destinations, accounts, and recovery points.
-2. Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+1. Inspect the triggering IntuneAuditLogs record(s) and pivot on Actor to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Contain the source and destination of multiple corporate devices issued remote wipe command, disable compromised accounts, and block external transfer endpoints.
-2. Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting IntuneAuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000040
 name: Unfamiliar Sign-In Immediately Preceding App Registration
 version: 1.0.0
 status: production
-description: Unfamiliar Sign-In Immediately Preceding App Registration. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled InitialAccess detection for Unfamiliar Sign-In Immediately Preceding App Registration using AuditLogs, SigninLogs (MITRE ATT&CK T1078.004), correlating Account (Actor); IP (ActorIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -48,8 +48,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching unfamiliar sign-in immediately preceding app registration and record every approved exception in change control.
 response:
   triage_steps:
-  - Verify with the account owner whether the unfamiliar sign-in immediately preceding app registration activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to unfamiliar sign-in immediately preceding app registration.
+  - Inspect the triggering AuditLogs, SigninLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with unfamiliar sign-in immediately preceding app registration, and block confirmed malicious infrastructure.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting AuditLogs, SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

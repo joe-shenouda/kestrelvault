@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Internal Mailbox Sending Burst of Identical External URLs. The rule analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Internal Mailbox Sending Burst of Identical External URLs using EmailEvents, EmailUrlInfo (MITRE ATT&CK T1078), correlating Account (SenderFromAddress); URL (Url).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender for Office 365
@@ -23,9 +23,9 @@ EmailUrlInfo
 | where Timestamp > ago(1h)
 | where UrlLocation has "Body"
 | join kind=inner (InternalSenders) on NetworkMessageId
-| summarize Messages = count(), Recipients = dcount(RecipientEmailAddress), SampleRecipient = any(RecipientEmailAddress) by SenderFromAddress, Url
+| summarize TimeGenerated = max(EmailTime), Messages = count(), Recipients = dcount(RecipientEmailAddress), SampleRecipient = any(RecipientEmailAddress) by SenderFromAddress, Url
 | where Messages >= 10
-| project TimeGenerated = now(), SenderFromAddress, SampleRecipient, Url, Messages, Recipients
+| project TimeGenerated, SenderFromAddress, SampleRecipient, Url, Messages, Recipients
 ```
 
 ## Tuning & Exclusions
@@ -33,9 +33,9 @@ EmailUrlInfo
 - **Guidance:** Exclude approved bulk-mail senders and marketing automation mailboxes listed in kv_approved_automation.
 
 ## Analyst Triage Steps
-1. Compare the internal mailbox sending burst of identical external urls change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering EmailEvents, EmailUrlInfo record(s) and pivot on SenderFromAddress, Url to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting EmailEvents, EmailUrlInfo evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Azure Bastion Session Established From Unrecognized Network. The rule analyzes MicrosoftAzureBastionAuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Azure Bastion Session Established From Unrecognized Network using MicrosoftAzureBastionAuditLogs (MITRE ATT&CK T1133, T1562.001), correlating Account (UserEmail); IP (ClientIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Bastion
@@ -27,9 +27,9 @@ MicrosoftAzureBastionAuditLogs
 - **Guidance:** Add known corporate and support-provider egress addresses to kv_trusted_ips after review.
 
 ## Analyst Triage Steps
-1. Review the azure bastion session established from unrecognized network network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering MicrosoftAzureBastionAuditLogs record(s) and pivot on UserEmail, ClientIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for azure bastion session established from unrecognized network.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting MicrosoftAzureBastionAuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

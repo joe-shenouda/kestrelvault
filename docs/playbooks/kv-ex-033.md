@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Bulk Deletion of Azure Storage Containers or Blobs. Analyzes StorageBlobLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Exfiltration detection for Bulk Deletion of Azure Storage Containers or Blobs using StorageBlobLogs (MITRE ATT&CK T1485), correlating IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Storage
@@ -18,9 +18,9 @@ Bulk Deletion of Azure Storage Containers or Blobs. Analyzes StorageBlobLogs tel
 StorageBlobLogs
 | where TimeGenerated > ago(1h)
 | where OperationName has_any ("DeleteBlob", "DeleteContainer", "DeleteBlobSnapshot") and StatusCode in (200, 202, 204)
-| summarize Deletions = count(), Objects = dcount(Uri), Containers = dcount(ObjectKey) by CallerIpAddress, AccountName, AuthenticationType
+| summarize TimeGenerated = max(TimeGenerated), Deletions = count(), Objects = dcount(Uri), Containers = dcount(ObjectKey) by CallerIpAddress, AccountName, AuthenticationType
 | where Deletions >= 20
-| project TimeGenerated = now(), CallerIpAddress, AccountName, Deletions, Objects, Containers
+| project TimeGenerated, CallerIpAddress, AccountName, Deletions, Objects, Containers
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ StorageBlobLogs
 - **Guidance:** Approved lifecycle expiration and data-retention jobs must be registered by storage owner and service principal.
 
 ## Analyst Triage Steps
-1. Compare the bulk deletion of azure storage containers or blobs control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering StorageBlobLogs record(s) and pivot on CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Quantify data volume, destination domains/IPs, and accessed files or mailboxes to scope potential data loss and identify staging artifacts.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to bulk deletion of azure storage containers or blobs, then verify logging and alerts remain enabled.
+1. Block egress destinations or revoke compromised OAuth/sharing tokens, disable affected accounts, and initiate data-breach preservation procedures.
+2. Document root cause, preserve supporting StorageBlobLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

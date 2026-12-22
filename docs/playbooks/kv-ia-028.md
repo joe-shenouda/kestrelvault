@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-First-Time External Enterprise App Sign-In Across Multiple Users. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for First-Time External Enterprise App Sign-In Across Multiple Users using SigninLogs (MITRE ATT&CK T1528, T1078.004), correlating CloudApplication (AppDisplayName); Account (SampleUser); IP (PrimaryIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -18,10 +18,10 @@ First-Time External Enterprise App Sign-In Across Multiple Users. The rule analy
 SigninLogs
 | where TimeGenerated > ago(1h) and ResultType == "0"
 | where AppOwnerTenantId != AADTenantId
-| summarize Users = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by AppDisplayName
+| summarize TimeGenerated = max(TimeGenerated), Users = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), IPs = dcount(IPAddress), IPList = make_set(IPAddress, 5) by AppDisplayName
 | where Users >= 3
 | extend SampleUser = tostring(UserList[0]), PrimaryIP = tostring(IPList[0])
-| project TimeGenerated = now(), AppDisplayName, SampleUser, PrimaryIP, Users, IPs
+| project TimeGenerated, AppDisplayName, SampleUser, PrimaryIP, Users, IPs
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ SigninLogs
 - **Guidance:** Register tenant-approved external SaaS applications in a governance inventory before tuning this rule.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the first-time external enterprise app sign-in across multiple users activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to first-time external enterprise app sign-in across multiple users.
+1. Inspect the triggering SigninLogs record(s) and pivot on AppDisplayName, SampleUser, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with first-time external enterprise app sign-in across multiple users, and block confirmed malicious infrastructure.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

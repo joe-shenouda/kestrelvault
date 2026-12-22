@@ -3,7 +3,7 @@ guid: 11111111-1111-5111-8111-000000000095
 name: Unapproved Atera or TacticalRMM Agent Deployment
 version: 1.0.0
 status: production
-description: Unapproved Atera or TacticalRMM Agent Deployment. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT InitialAccess detection for Unapproved Atera or TacticalRMM Agent Deployment using DeviceProcessEvents (MITRE ATT&CK T1219), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching unapproved atera or tacticalrmm agent deployment and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the unapproved atera or tacticalrmm agent deployment alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the unapproved atera or tacticalrmm agent deployment event to scope execution and lateral movement.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to unapproved atera or tacticalrmm agent deployment, then rotate credentials used on the host.
+  - Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

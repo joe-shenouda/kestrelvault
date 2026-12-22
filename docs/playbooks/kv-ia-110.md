@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Azure API Management Subscription Key Enumeration Burst. The rule analyzes ApiManagementGatewayLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Azure API Management Subscription Key Enumeration Burst using ApiManagementGatewayLogs (MITRE ATT&CK T1190, T1098.003), correlating IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure API Management
@@ -18,9 +18,9 @@ Azure API Management Subscription Key Enumeration Burst. The rule analyzes ApiMa
 ApiManagementGatewayLogs
 | where TimeGenerated > ago(1h)
 | where ResponseCode in (401, 403)
-| summarize Failures = count(), SubscriptionKeys = dcount(tostring(ApimSubscriptionId)), Operations = dcount(OperationName), Urls = dcount(Url) by CallerIpAddress
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), SubscriptionKeys = dcount(tostring(ApimSubscriptionId)), Operations = dcount(OperationName), Urls = dcount(Url) by CallerIpAddress
 | where Failures >= 20 and SubscriptionKeys >= 5
-| project TimeGenerated = now(), CallerIpAddress, Failures, SubscriptionKeys, Operations, Urls
+| project TimeGenerated, CallerIpAddress, Failures, SubscriptionKeys, Operations, Urls
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ ApiManagementGatewayLogs
 - **Guidance:** Penetration tests against API Management must be scheduled and allow-listed by source IP.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the azure api management subscription key enumeration burst alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the azure api management subscription key enumeration burst event to scope execution and lateral movement.
+1. Inspect the triggering ApiManagementGatewayLogs record(s) and pivot on CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to azure api management subscription key enumeration burst, then rotate credentials used on the host.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting ApiManagementGatewayLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Unverified OAuth App Granted SharePoint or OneDrive Access. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled InitialAccess detection for Unverified OAuth App Granted SharePoint or OneDrive Access using AuditLogs (MITRE ATT&CK T1528, T1078.004), correlating Account (UserPrincipalName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -31,9 +31,9 @@ AuditLogs
 - **Guidance:** Maintain sanctioned Microsoft 365 applications in kv_approved_oauth_apps after publisher verification.
 
 ## Analyst Triage Steps
-1. Compare the unverified oauth app granted sharepoint or onedrive access change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering AuditLogs record(s) and pivot on UserPrincipalName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Correlate the source IP, ASN/geolocation, user agent, and authentication or delivery telemetry to distinguish malicious entry from legitimate external access.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Block malicious source IPs/domains or sender infrastructure, revoke compromised sessions, and reset affected account credentials and MFA methods.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.
