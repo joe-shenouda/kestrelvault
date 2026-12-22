@@ -18,7 +18,7 @@ Near-real-time CredentialAccess detection for Command-Line Export of Local Accou
 DeviceProcessEvents
 | where FileName =~ "reg.exe"
 | where ProcessCommandLine has "save"
-| where ProcessCommandLine has_any ("hklm\sam", "hklm\security", "hklm\system", "\sam ", "\security ", "\system ")
+| where ProcessCommandLine has_any ("hklm\\sam", "hklm\\security", "hklm\\system", "\\sam ", "\\security ", "\\system ")
 | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
 ```
 

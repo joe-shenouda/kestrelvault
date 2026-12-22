@@ -17,7 +17,7 @@ Near-real-time CredentialAccess detection for Unsigned Driver Loaded Prior to Cr
 ```kql
 DeviceImageLoadEvents
 | where FileName endswith ".sys"
-| where FolderPath has_any ("\Temp\", "\Users\Public\", "\AppData\", "\Downloads\", "\ProgramData\")
+| where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\AppData\\", "\\Downloads\\", "\\ProgramData\\")
 | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, SHA256
 ```
 

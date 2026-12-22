@@ -18,7 +18,7 @@ Near-real-time CredentialAccess detection for Process Memory Dump File Written t
 DeviceFileEvents
 | where ActionType =~ "FileCreated"
 | where FileName endswith ".dmp" or FileName has_any ("lsass.dmp", "memory.dmp")
-| where FolderPath has_any ("\Temp\", "\Users\Public\", "\ProgramData\", "\AppData\Local\Temp\")
+| where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\ProgramData\\", "\\AppData\\Local\\Temp\\")
 | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, FileSize, SHA256
 ```
 

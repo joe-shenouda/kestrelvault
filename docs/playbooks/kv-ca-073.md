@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Unexpected Binary Reading Stored S
 ## Detection Query (KQL)
 ```kql
 DeviceFileEvents
-| where FileName =~ ".git-credentials" or (FileName in~ ("credentials", "config") and FolderPath has_any ("\.git\", "/.git/", "\.config\gh\", "/.config/gh/"))
+| where FileName =~ ".git-credentials" or (FileName in~ ("credentials", "config") and FolderPath has_any ("\\.git\\", "/.git/", "\\.config\\gh\\", "/.config/gh/"))
 | where InitiatingProcessFileName !in~ ("git.exe", "git", "gh.exe", "gh", "code.exe", "ssh.exe", "ssh")
 | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
 ```

@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Unauthorized Process Accessing Clo
 ## Detection Query (KQL)
 ```kql
 DeviceFileEvents
-| where FolderPath has_any ("\.azure\", "\.aws\", "\.config\gcloud\", "\.kube\")
+| where FolderPath has_any ("\\.azure\\", "\\.aws\\", "\\.config\\gcloud\\", "\\.kube\\")
 | where FileName in~ ("accessTokens.json", "msal_token_cache.json", "credentials", "credentials.json", "application_default_credentials.json", "config")
 | where InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe", "7z.exe", "WinRAR.exe", "curl.exe", "python.exe", "python3")
 | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine

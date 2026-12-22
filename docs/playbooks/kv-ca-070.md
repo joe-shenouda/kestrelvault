@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Authentication Policy Modified to 
 ## Detection Query (KQL)
 ```kql
 DeviceRegistryEvents
-| where RegistryKey has "\Control\SecurityProviders\WDigest"
+| where RegistryKey has "\\Control\\SecurityProviders\\WDigest"
 | where RegistryValueName =~ "UseLogonCredential"
 | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
 ```

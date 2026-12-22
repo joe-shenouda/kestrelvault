@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Anomalous Process Reading Protecte
 ## Detection Query (KQL)
 ```kql
 DeviceFileEvents
-| where FolderPath has_any ("\Microsoft\Protect\", "\Protect\S-1-5-21-")
+| where FolderPath has_any ("\\Microsoft\\Protect\\", "\\Protect\\S-1-5-21-")
 | where InitiatingProcessFileName !in~ ("lsass.exe", "svchost.exe", "explorer.exe", "dllhost.exe", "MsMpEng.exe")
 | summarize Timestamp = max(Timestamp), FileCount = dcount(FileName), Files = make_set(FileName, 5) by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName
 | where FileCount >= 3

@@ -20,7 +20,7 @@ tables:
 query: |
   DeviceProcessEvents
   | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe", "reg.exe", "rundll32.exe")
-  | where ProcessCommandLine has_any ("Microsoft\Credentials", "TERMSRV", "UnifiedCredentials", "cmdkey /list", "RDP Credentials")
+  | where ProcessCommandLine has_any ("Microsoft\\Credentials", "TERMSRV", "UnifiedCredentials", "cmdkey /list", "RDP Credentials")
   | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
 entity_mappings:
 - entity_type: Host

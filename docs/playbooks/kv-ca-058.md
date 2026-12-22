@@ -17,7 +17,7 @@ Near-real-time CredentialAccess detection for Unauthorized Read or Copy of Local
 ```kql
 DeviceFileEvents
 | where FileName matches regex @"(?i)\.(kdbx|psafe3|opvault|agilekeychain|1pux|keychain)$" or FileName in~ ("Login Data", "logins.json", "key4.db")
-| where FolderPath has_any ("\Temp\", "\Downloads\", "\Users\Public\", "\AppData\Local\Temp\")
+| where FolderPath has_any ("\\Temp\\", "\\Downloads\\", "\\Users\\Public\\", "\\AppData\\Local\\Temp\\")
 | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
 ```
 

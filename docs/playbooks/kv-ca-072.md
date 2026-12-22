@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Unauthorized Process Accessing Kub
 ## Detection Query (KQL)
 ```kql
 DeviceFileEvents
-| where FolderPath has_any ("\.kube\", "/.kube/")
+| where FolderPath has_any ("\\.kube\\", "/.kube/")
 | where FileName in~ ("config", "kubeconfig")
 | where InitiatingProcessFileName !in~ ("kubectl.exe", "kubectl", "helm.exe", "helm", "oc.exe", "code.exe", "docker.exe", "k9s.exe")
 | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine

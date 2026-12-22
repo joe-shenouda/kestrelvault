@@ -16,7 +16,7 @@ Near-real-time CredentialAccess detection for Non-SSH Process Bulk Reading User 
 ## Detection Query (KQL)
 ```kql
 DeviceFileEvents
-| where FolderPath has_any ("\.ssh\", "/.ssh/")
+| where FolderPath has_any ("\\.ssh\\", "/.ssh/")
 | where FileName in~ ("id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")
 | where not(FileName endswith ".pub")
 | where InitiatingProcessFileName !in~ ("ssh.exe", "sshd", "ssh-agent", "git.exe", "code.exe", "scp.exe")

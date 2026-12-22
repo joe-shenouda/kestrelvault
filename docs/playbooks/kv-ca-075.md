@@ -17,7 +17,7 @@ Near-real-time CredentialAccess detection for Non-Standard Process Extracting Sa
 ```kql
 DeviceProcessEvents
 | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe", "reg.exe", "rundll32.exe")
-| where ProcessCommandLine has_any ("Microsoft\Credentials", "TERMSRV", "UnifiedCredentials", "cmdkey /list", "RDP Credentials")
+| where ProcessCommandLine has_any ("Microsoft\\Credentials", "TERMSRV", "UnifiedCredentials", "cmdkey /list", "RDP Credentials")
 | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
 ```
 
