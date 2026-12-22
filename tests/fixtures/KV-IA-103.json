@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"192.0.2.20\", \"benign-host\", \"benign-httpmethod\", 99, \"benign-requestquery\", \"/api/v1/namespaces/default/pods\", datetime(2026-01-01T10:05:00Z), \"benign-wafmode\""
-  ]
+  ],
+  "behavioral": true
 }

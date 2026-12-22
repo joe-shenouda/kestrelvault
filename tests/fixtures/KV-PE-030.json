@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign-activity\", \"APP01\", 99, \"benign.user\", \"benign-membersid\", \"benign-subjectusername\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign-appid\", \"192.0.2.20\", \"benign-requestmethod\", \"/api/v1/namespaces/default/pods\", 99, \"benign-scopes\", datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\""
-  ]
+  ],
+  "behavioral": true
 }

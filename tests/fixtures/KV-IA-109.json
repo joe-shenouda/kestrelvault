@@ -3,9 +3,19 @@
   "table": "ContainerRegistryRepositoryEvents",
   "schema": "(CallerIpAddress:string, Identity:string, OperationName:string, Repository:string, Tag:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"203.0.113.10\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:00Z)"
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:00Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:01Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:02Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:03Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:04Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:05Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:06Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:07Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:08Z)",
+    "\"198.51.100.77\", \"anonymous\", \"Pull\", \"suspicious-repository\", \"suspicious-tag\", datetime(2026-01-01T10:00:09Z)"
   ],
   "negative_rows": [
     "\"192.0.2.20\", \"benign.admin@contoso.com\", \"BenignOperation\", \"benign-repository\", \"benign-tag\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign.user\", \"benign-activity\", \"notepad.exe readme.txt\", \"APP01\", 99, \"benign-subjectusername\", \"benign-targetsid\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

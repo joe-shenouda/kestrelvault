@@ -3,9 +3,10 @@
   "table": "PowerPlatformAdminActivity",
   "schema": "(ActorName:string, EnvironmentId:string, EventOriginalType:string, EventResult:string, Properties:dynamic, PropertyCollection:dynamic, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"admin\", \"suspicious-environmentid\", \"CustomConnector\", \"suspicious-eventresult\", dynamic({\"test\":true}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z)"
+    "\"admin\", \"suspicious-environmentid\", \"CustomConnector\", \"suspicious-eventresult\", dynamic({\"test\":true}), dynamic({\"test\":true,\"details\":\"http://\"}), datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
     "\"benign.admin\", \"benign-environmentid\", \"benign-eventoriginaltype\", \"benign-eventresult\", dynamic({\"benign\":\"test\"}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

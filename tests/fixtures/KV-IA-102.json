@@ -3,9 +3,19 @@
   "table": "StorageBlobLogs",
   "schema": "(TimeGenerated:datetime, AuthenticationType:string, OperationName:string, AccountName:string, CallerIpAddress:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"SAS\", \"Add member to role\", \"attacker\", \"203.0.113.10\""
+    "datetime(2026-01-01T10:00:00Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:01Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:02Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:03Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:04Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:05Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:06Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:07Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:08Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\"",
+    "datetime(2026-01-01T10:00:09Z), \"SAS\", \"Add member to role\", \"attacker\", \"198.51.100.77\""
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign-authenticationtype\", \"BenignOperation\", \"benign.user\", \"192.0.2.20\""
-  ]
+  ],
+  "behavioral": true
 }

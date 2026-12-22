@@ -3,9 +3,10 @@
   "table": "DeviceRegistryEvents",
   "schema": "(ActionType:string, DeviceName:string, InitiatingProcessFileName:string, RegistryKey:string, RegistryValueData:string, RegistryValueName:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"LogonSuccess\", \"wkst-01\", \"explorer.exe\", \"\\\\\\\\Microsoft\\\\\\\\NetSh\", \"\\\\\\\\Users\\\\\\\\\", \"Updater\", datetime(2026-01-01T10:00:00Z)"
+    "\"LogonSuccess\", \"wkst-01\", \"explorer.exe\", \"\\\\Microsoft\\\\NetSh\", \"item.dll\", \"Updater\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
     "\"LogonSuccess\", \"wkst-benign\", \"explorer.exe\", \"HKLM\\\\Software\\\\Vendor\\\\App\", \"enabled\", \"Setting\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

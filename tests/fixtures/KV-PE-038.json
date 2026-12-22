@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign-officeworkload\", \"BenignOperation\", \"benign.user@contoso.com\", \"192.0.2.20\", \"obj-900\", \"[{\\\"Name\\\":\\\"Identity\\\",\\\"Value\\\":\\\"benign.user\\\"}]\""
-  ]
+  ],
+  "behavioral": true
 }
