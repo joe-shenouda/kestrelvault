@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1053.005
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Near-real-time detection of scheduled task creation referencing scripts or user-writable folders.

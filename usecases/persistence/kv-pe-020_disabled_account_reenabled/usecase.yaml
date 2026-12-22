@@ -9,6 +9,9 @@ rule_kind: Scheduled
 severity: Medium
 tactics:
 - Persistence
+techniques:
+- T1136.001
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Entra ID
 tables:

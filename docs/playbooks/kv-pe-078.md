@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.004
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 SSH Authorized Keys File Modified by Unexpected Process. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

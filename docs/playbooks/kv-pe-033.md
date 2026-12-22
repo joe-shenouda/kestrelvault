@@ -3,7 +3,7 @@
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
 - **Techniques:** T1114.003
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects Set-Mailbox commands configuring SMTP forwarding to an external address.

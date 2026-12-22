@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1114.003
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects Exchange inbox rules configured to hide, delete, or forward incoming mail.

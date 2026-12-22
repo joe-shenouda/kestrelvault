@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Detects Exchange Online delegation changes granting FullAccess or SendAs permissions on a mailbox.

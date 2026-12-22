@@ -3,7 +3,7 @@
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
 - **Techniques:** T1543.002
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Near-real-time detection of new systemd service unit files written outside standard package managers.

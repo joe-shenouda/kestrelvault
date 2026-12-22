@@ -9,6 +9,11 @@ rule_kind: Scheduled
 severity: Medium
 tactics:
 - Persistence
+techniques:
+- T1550.001
+- T1528
+- T1098.001
+deployment_tier: standard
 required_data_connectors:
 - Azure DevOps
 tables:

@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1484.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Cross-Tenant Access Policy Modified to Trust External Tenant. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

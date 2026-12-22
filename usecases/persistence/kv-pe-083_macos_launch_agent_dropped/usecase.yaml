@@ -9,6 +9,10 @@ rule_kind: NRT
 severity: High
 tactics:
 - Persistence
+techniques:
+- T1543.001
+- T1543.004
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

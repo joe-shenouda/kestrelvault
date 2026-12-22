@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `Medium`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Unapproved AI Agent Published With Broad Data Connectors. The rule analyzes PowerPlatformAdminActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

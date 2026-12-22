@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.005, T1562.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Secondary MFA Device Registered From Unfamiliar Network. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

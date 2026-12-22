@@ -3,7 +3,7 @@
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
 - **Techniques:** T1098.003
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Alerts when an AKS audit log records a ClusterRoleBinding granting cluster-admin privileges.

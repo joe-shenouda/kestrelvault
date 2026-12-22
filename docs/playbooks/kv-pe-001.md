@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Alerts when a new key or secret credential is attached to an Entra ID application or service principal.

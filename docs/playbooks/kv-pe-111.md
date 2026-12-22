@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1552.004, T1098
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 VM Access Extension Used to Reset Local Admin or Add SSH Key. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
