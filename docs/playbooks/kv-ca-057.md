@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Scripted Enumeration of Windows Credential Manager Vault. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Near-real-time CredentialAccess detection for Scripted Enumeration of Windows Credential Manager Vault using DeviceProcessEvents (MITRE ATT&CK T1555.004), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching scripted enumeration of windows credential manager vault and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the scripted enumeration of windows credential manager vault alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the scripted enumeration of windows credential manager vault event to scope execution and lateral movement.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to scripted enumeration of windows credential manager vault, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

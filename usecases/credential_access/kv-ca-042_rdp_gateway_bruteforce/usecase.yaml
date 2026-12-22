@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000042
 name: Remote Desktop Gateway Credential Spraying Activity
 version: 1.0.0
 status: production
-description: Remote Desktop Gateway Credential Spraying Activity. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Remote Desktop Gateway Credential Spraying Activity using CommonSecurityLog (MITRE ATT&CK T1110.003, T1021.001), correlating IP (SourceIP); Account (SampleUser).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -27,10 +27,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where DestinationPort == 3389 or Activity has_any ("rdp", "remote desktop", "gateway") or DeviceEventClassID has_any ("rdp", "gateway")
   | where EventOutcome =~ "failure" or DeviceAction =~ "failure" or DeviceAction =~ "deny" or DeviceAction =~ "blocked"
-  | summarize Failures = count(), Targets = dcount(SourceUserName), UserList = make_set(SourceUserName, 5) by SourceIP
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(SourceUserName), UserList = make_set(SourceUserName, 5) by SourceIP
   | where Targets >= 8
   | extend SampleUser = tostring(UserList[0])
-  | project TimeGenerated = now(), SourceIP, SampleUser, Targets, Failures
+  | project TimeGenerated, SourceIP, SampleUser, Targets, Failures
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -45,8 +45,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching remote desktop gateway credential spraying activity and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the remote desktop gateway credential spraying activity network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering CommonSecurityLog record(s) and pivot on SourceIP, SampleUser to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for remote desktop gateway credential spraying activity.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting CommonSecurityLog evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000020
 name: Interactive Sign-In Followed by Token Replay Within 10 Minutes
 version: 1.0.0
 status: production
-description: Interactive Sign-In Followed by Token Replay Within 10 Minutes. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Interactive Sign-In Followed by Token Replay Within 10 Minutes using SigninLogs (MITRE ATT&CK T1550.001, T1528), correlating Account (UserPrincipalName); IP (PrimaryIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -48,8 +48,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching interactive sign-in followed by token replay within 10 minutes and record every approved exception in change control.
 response:
   triage_steps:
-  - Verify with the account owner whether the interactive sign-in followed by token replay within 10 minutes activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to interactive sign-in followed by token replay within 10 minutes.
+  - Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_asns.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with interactive sign-in followed by token replay within 10 minutes, and block confirmed malicious infrastructure.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

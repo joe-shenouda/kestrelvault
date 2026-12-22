@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Anomalous Mailbox Search Targeting Password and VPN Terms. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Anomalous Mailbox Search Targeting Password and VPN Terms using OfficeActivity (MITRE ATT&CK T1114.002), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -20,9 +20,9 @@ OfficeActivity
 | where OfficeWorkload =~ "Exchange"
 | where Operation in~ ("SearchQuery", "Search", "MailItemsAccessed")
 | where Parameters has_any ("password", "passwd", "vpn", "credential", "secret", "passphrase", "token")
-| summarize Searches = count(), DistinctQueries = dcount(Parameters) by UserId, ClientIP
+| summarize TimeGenerated = max(TimeGenerated), Searches = count(), DistinctQueries = dcount(Parameters) by UserId, ClientIP
 | where Searches >= 3
-| project TimeGenerated = now(), UserId, ClientIP, Searches, DistinctQueries
+| project TimeGenerated, UserId, ClientIP, Searches, DistinctQueries
 ```
 
 ## Tuning & Exclusions
@@ -30,9 +30,9 @@ OfficeActivity
 - **Guidance:** Security and eDiscovery mailbox searches require a documented case number before an exception is applied.
 
 ## Analyst Triage Steps
-1. Compare the anomalous mailbox search targeting password and vpn terms change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

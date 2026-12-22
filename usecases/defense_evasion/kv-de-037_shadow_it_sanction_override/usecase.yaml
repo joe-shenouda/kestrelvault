@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000037
 name: High-Risk Cloud App Manually Marked Sanctioned
 version: 1.0.0
 status: production
-description: High-Risk Cloud App Manually Marked Sanctioned. Analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled DefenseEvasion detection for High-Risk Cloud App Manually Marked Sanctioned using AuditLogs (MITRE ATT&CK T1562.001), correlating Account (Actor); IP (ActorIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Cloud app sanction overrides require an application-governance review and a documented business owner.
 response:
   triage_steps:
-  - Review the high-risk cloud app manually marked sanctioned alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate high-risk cloud app manually marked sanctioned and determine scope.
+  - Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Contain the affected entity associated with high-risk cloud app manually marked sanctioned using the least disruptive control and preserve evidence.
-  - Remediate the root cause for high-risk cloud app manually marked sanctioned, rotate exposed credentials, and document the validation outcome.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

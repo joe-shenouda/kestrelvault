@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Authentication Spray Targeting External Guest Identities. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Authentication Spray Targeting External Guest Identities using SigninLogs (MITRE ATT&CK T1078.004), correlating IP (IPAddress); Account (SampleUser).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -21,10 +21,10 @@ SigninLogs
 | where ResultType in ("50126", "50053")
 | where UserType =~ "Guest"
 | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
-| summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
 | where Targets >= 5
 | extend SampleUser = tostring(UserList[0])
-| project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+| project TimeGenerated, IPAddress, SampleUser, Targets, Failures
 ```
 
 ## Tuning & Exclusions
@@ -32,9 +32,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching authentication spray targeting external guest identities and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the authentication spray targeting external guest identities activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to authentication spray targeting external guest identities.
+1. Inspect the triggering SigninLogs record(s) and pivot on IPAddress, SampleUser to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_ips.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with authentication spray targeting external guest identities, and block confirmed malicious infrastructure.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

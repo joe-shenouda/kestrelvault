@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Active Session Shifted Across Incompatible Browsers. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Active Session Shifted Across Incompatible Browsers using SigninLogs (MITRE ATT&CK T1550.001), correlating Account (UserPrincipalName); IP (PrimaryIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -30,9 +30,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching active session shifted across incompatible browsers and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the active session shifted across incompatible browsers alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the active session shifted across incompatible browsers event to scope execution and lateral movement.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to active session shifted across incompatible browsers, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

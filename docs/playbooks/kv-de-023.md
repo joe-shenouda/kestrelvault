@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
-Microsoft 365 Unified Audit Logging Disabled. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled DefenseEvasion detection for Microsoft 365 Unified Audit Logging Disabled using OfficeActivity (MITRE ATT&CK T1562.008), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -28,9 +28,9 @@ OfficeActivity
 - **Guidance:** Exclude verified administrative workflows matching microsoft 365 unified audit logging disabled and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Confirm whether the microsoft 365 unified audit logging disabled change was approved and verify which security control, sensor, or policy was altered.
-2. Compare the mapped actor, host, and process lineage with recent administrative activity and audit-pipeline health.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Restore the tampered protection, logging, or policy setting tied to microsoft 365 unified audit logging disabled and verify enforcement from the management plane.
-2. Isolate the responsible host or suspend the actor, preserve volatile evidence, and review the change for wider tampering.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

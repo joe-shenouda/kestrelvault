@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Session Continuity From Compliant to Non-Compliant Host. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Session Continuity From Compliant to Non-Compliant Host using SigninLogs (MITRE ATT&CK T1550.001), correlating Account (UserPrincipalName); IP (PrimaryIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -30,9 +30,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching session continuity from compliant to non-compliant host and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the session continuity from compliant to non-compliant host activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to session continuity from compliant to non-compliant host.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, PrimaryIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with session continuity from compliant to non-compliant host, and block confirmed malicious infrastructure.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

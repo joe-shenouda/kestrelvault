@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000061
 name: Unauthorized Process Accessing Cloud CLI Credential Cache
 version: 1.0.0
 status: production
-description: Unauthorized Process Accessing Cloud CLI Credential Cache. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Unauthorized Process Accessing Cloud CLI Credential Cache using DeviceFileEvents (MITRE ATT&CK T1552.001), correlating Host (DeviceName); Account (InitiatingProcessAccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -18,7 +18,7 @@ tables:
 - DeviceFileEvents
 query: |
   DeviceFileEvents
-  | where FolderPath has_any ("\\.azure\\", "\\.aws\\", "\\.config\\gcloud\\", "\\.kube\\")
+  | where FolderPath has_any ("\.azure\", "\.aws\", "\.config\gcloud\", "\.kube\")
   | where FileName in~ ("accessTokens.json", "msal_token_cache.json", "credentials", "credentials.json", "application_default_credentials.json", "config")
   | where InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe", "7z.exe", "WinRAR.exe", "curl.exe", "python.exe", "python3")
   | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching unauthorized process accessing cloud cli credential cache and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the unauthorized process accessing cloud cli credential cache alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the unauthorized process accessing cloud cli credential cache event to scope execution and lateral movement.
+  - Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to unauthorized process accessing cloud cli credential cache, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

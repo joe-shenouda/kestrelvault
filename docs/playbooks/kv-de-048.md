@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Linux Audit Daemon Stopped or Rules Flushed. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT DefenseEvasion detection for Linux Audit Daemon Stopped or Rules Flushed using DeviceProcessEvents (MITRE ATT&CK T1562.002), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -26,9 +26,9 @@ DeviceProcessEvents
 - **Guidance:** Exclude verified administrative workflows matching linux audit daemon stopped or rules flushed and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the linux audit daemon stopped or rules flushed alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate linux audit daemon stopped or rules flushed and determine scope.
+1. Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
 
 ## Containment Steps
-1. Contain the affected entity associated with linux audit daemon stopped or rules flushed using the least disruptive control and preserve evidence.
-2. Remediate the root cause for linux audit daemon stopped or rules flushed, rotate exposed credentials, and document the validation outcome.
+1. Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+2. Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

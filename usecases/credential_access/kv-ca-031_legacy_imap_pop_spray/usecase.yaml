@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000031
 name: Password Spray Targeting Legacy Mail Protocols
 version: 1.0.0
 status: production
-description: Password Spray Targeting Legacy Mail Protocols. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Password Spray Targeting Legacy Mail Protocols using SigninLogs (MITRE ATT&CK T1110.003), correlating IP (IPAddress); Account (SampleUser).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -26,10 +26,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where ResultType in ("50126", "50053")
   | where ClientAppUsed in~ ("IMAP4", "POP3", "Authenticated SMTP", "SMTP")
-  | summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
   | where Targets >= 8 and Failures >= 15
   | extend SampleUser = tostring(UserList[0])
-  | project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+  | project TimeGenerated, IPAddress, SampleUser, Targets, Failures
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching password spray targeting legacy mail protocols and record every approved exception in change control.
 response:
   triage_steps:
-  - Verify with the account owner whether the password spray targeting legacy mail protocols activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to password spray targeting legacy mail protocols.
+  - Inspect the triggering SigninLogs record(s) and pivot on IPAddress, SampleUser to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with password spray targeting legacy mail protocols, and block confirmed malicious infrastructure.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

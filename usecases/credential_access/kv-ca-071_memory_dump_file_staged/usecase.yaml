@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000071
 name: Process Memory Dump File Written to Public or Temp Directory
 version: 1.0.0
 status: production
-description: Process Memory Dump File Written to Public or Temp Directory. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Process Memory Dump File Written to Public or Temp Directory using DeviceFileEvents (MITRE ATT&CK T1003.001), correlating Host (DeviceName); Account (InitiatingProcessAccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -20,7 +20,7 @@ query: |
   DeviceFileEvents
   | where ActionType =~ "FileCreated"
   | where FileName endswith ".dmp" or FileName has_any ("lsass.dmp", "memory.dmp")
-  | where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\ProgramData\\", "\\AppData\\Local\\Temp\\")
+  | where FolderPath has_any ("\Temp\", "\Users\Public\", "\ProgramData\", "\AppData\Local\Temp\")
   | project Timestamp, DeviceName, InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, FileSize, SHA256
 entity_mappings:
 - entity_type: Host
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching process memory dump file written to public or temp directory and record every approved exception in change control.
 response:
   triage_steps:
-  - Validate the process memory dump file written to public or temp directory directory or certificate event against authorized administrative work and change records.
-  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  - Inspect the triggering DeviceFileEvents record(s) and pivot on DeviceName, InitiatingProcessAccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceFileEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

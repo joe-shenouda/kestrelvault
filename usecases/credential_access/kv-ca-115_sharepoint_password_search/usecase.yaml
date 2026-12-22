@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000115
 name: High-Volume SharePoint Search Queries for Credential Keywords
 version: 1.0.0
 status: production
-description: High-Volume SharePoint Search Queries for Credential Keywords. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for High-Volume SharePoint Search Queries for Credential Keywords using OfficeActivity (MITRE ATT&CK T1213), correlating Account (UserId); IP (ClientIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -27,9 +27,9 @@ query: |
   | where OfficeWorkload =~ "SharePoint"
   | where Operation has_any ("Search", "SearchQuery")
   | where Parameters has_any ("password", "passwd", "vpn", "secret", "credential", "token", "connection string")
-  | summarize Searches = count(), DistinctQueries = dcount(Parameters) by UserId, ClientIP
+  | summarize TimeGenerated = max(TimeGenerated), Searches = count(), DistinctQueries = dcount(Parameters) by UserId, ClientIP
   | where Searches >= 10
-  | project TimeGenerated = now(), UserId, ClientIP, Searches, DistinctQueries
+  | project TimeGenerated, UserId, ClientIP, Searches, DistinctQueries
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Data-loss investigations and eDiscovery queries must be approved and logged by the compliance team.
 response:
   triage_steps:
-  - Compare the high-volume sharepoint search queries for credential keywords change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

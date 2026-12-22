@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000030
 name: Exchange Anti-Phishing Policy Weakened or Bypassed
 version: 1.0.0
 status: production
-description: Exchange Anti-Phishing Policy Weakened or Bypassed. Analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled DefenseEvasion detection for Exchange Anti-Phishing Policy Weakened or Bypassed using OfficeActivity (MITRE ATT&CK T1566.002, T1562.001), correlating Account (UserId); IP (ClientIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Anti-phishing policy changes require messaging-security approval and must not disable impersonation or mailbox intelligence protections.
 response:
   triage_steps:
-  - Review the delivered message or click tied to exchange anti-phishing policy weakened or bypassed for sender authentication, URL chain, and recipient scope.
-  - Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+  - Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-  - Revoke sessions and reset credentials for any user who interacted with the exchange anti-phishing policy weakened or bypassed lure.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Teams Client Token Replayed Outside Corporate Network. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Teams Client Token Replayed Outside Corporate Network using SigninLogs (MITRE ATT&CK T1550.001, T1528, T1562.001), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -31,9 +31,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching teams client token replayed outside corporate network and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the teams client token replayed outside corporate network change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_asns.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

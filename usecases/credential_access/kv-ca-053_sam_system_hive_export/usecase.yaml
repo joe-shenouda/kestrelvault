@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000053
 name: Command-Line Export of Local Account Security Hives
 version: 1.0.0
 status: production
-description: Command-Line Export of Local Account Security Hives. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Command-Line Export of Local Account Security Hives using DeviceProcessEvents (MITRE ATT&CK T1003.002), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -20,7 +20,7 @@ query: |
   DeviceProcessEvents
   | where FileName =~ "reg.exe"
   | where ProcessCommandLine has "save"
-  | where ProcessCommandLine has_any ("hklm\\sam", "hklm\\security", "hklm\\system", "\\sam ", "\\security ", "\\system ")
+  | where ProcessCommandLine has_any ("hklm\sam", "hklm\security", "hklm\system", "\sam ", "\security ", "\system ")
   | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
 entity_mappings:
 - entity_type: Host
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching command-line export of local account security hives and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the command-line export of local account security hives network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for command-line export of local account security hives.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

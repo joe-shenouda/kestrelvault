@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Repeated SMTP Submission Authentication Failures. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Repeated SMTP Submission Authentication Failures using SigninLogs (MITRE ATT&CK T1110.001), correlating IP (IPAddress); Account (SampleUser).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -21,10 +21,10 @@ SigninLogs
 | where ResultType in ("50126", "50053")
 | where ClientAppUsed in~ ("Authenticated SMTP", "SMTP")
 | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
-| summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
 | where Targets >= 6 and Failures >= 10
 | extend SampleUser = tostring(UserList[0])
-| project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+| project TimeGenerated, IPAddress, SampleUser, Targets, Failures
 ```
 
 ## Tuning & Exclusions
@@ -32,9 +32,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching repeated smtp submission authentication failures and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Review the repeated smtp submission authentication failures alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate repeated smtp submission authentication failures and determine scope.
+1. Inspect the triggering SigninLogs record(s) and pivot on IPAddress, SampleUser to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_ips.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Contain the affected entity associated with repeated smtp submission authentication failures using the least disruptive control and preserve evidence.
-2. Remediate the root cause for repeated smtp submission authentication failures, rotate exposed credentials, and document the validation outcome.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

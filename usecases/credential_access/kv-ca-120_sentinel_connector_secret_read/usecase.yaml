@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000120
 name: Workspace Shared Keys Listed by Non-Security Administrator
 version: 1.0.0
 status: production
-description: Workspace Shared Keys Listed by Non-Security Administrator. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Workspace Shared Keys Listed by Non-Security Administrator using AzureActivity (MITRE ATT&CK T1552.001), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Agent onboarding automation should use least-privilege identities and be registered in kv_approved_automation.
 response:
   triage_steps:
-  - Review the workspace shared keys listed by non-security administrator alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate workspace shared keys listed by non-security administrator and determine scope.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Contain the affected entity associated with workspace shared keys listed by non-security administrator using the least disruptive control and preserve evidence.
-  - Remediate the root cause for workspace shared keys listed by non-security administrator, rotate exposed credentials, and document the validation outcome.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

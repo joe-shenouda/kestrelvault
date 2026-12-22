@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000069
 name: Unsigned Driver Loaded Prior to Credential Process Access
 version: 1.0.0
 status: production
-description: Unsigned Driver Loaded Prior to Credential Process Access. The rule analyzes DeviceImageLoadEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Unsigned Driver Loaded Prior to Credential Process Access using DeviceImageLoadEvents (MITRE ATT&CK T1014), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -19,7 +19,7 @@ tables:
 query: |
   DeviceImageLoadEvents
   | where FileName endswith ".sys"
-  | where FolderPath has_any ("\\Temp\\", "\\Users\\Public\\", "\\AppData\\", "\\Downloads\\", "\\ProgramData\\")
+  | where FolderPath has_any ("\Temp\", "\Users\Public\", "\AppData\", "\Downloads\", "\ProgramData\")
   | project Timestamp, DeviceName, AccountName = InitiatingProcessAccountName, FileName, FolderPath, InitiatingProcessFileName, SHA256
 entity_mappings:
 - entity_type: Host
@@ -35,8 +35,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching unsigned driver loaded prior to credential process access and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the unsigned driver loaded prior to credential process access alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the unsigned driver loaded prior to credential process access event to scope execution and lateral movement.
+  - Inspect the triggering DeviceImageLoadEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to unsigned driver loaded prior to credential process access, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceImageLoadEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

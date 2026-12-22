@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000116
 name: Automated Graph API Scraping of Teams Messages for Secrets
 version: 1.0.0
 status: production
-description: Automated Graph API Scraping of Teams Messages for Secrets. The rule analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Automated Graph API Scraping of Teams Messages for Secrets using MicrosoftGraphActivityLogs (MITRE ATT&CK T1213, T1566.002), correlating Account (UserId); IP (IPAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -27,9 +27,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where RequestMethod =~ "GET"
   | where RequestUri has_any ("/chats/", "/messages", "/channels/", "/teams/")
-  | summarize Requests = count(), URIs = dcount(RequestUri), Apps = dcount(AppId) by UserId, IPAddress
+  | summarize TimeGenerated = max(TimeGenerated), Requests = count(), URIs = dcount(RequestUri), Apps = dcount(AppId) by UserId, IPAddress
   | where Requests >= 100
-  | project TimeGenerated = now(), UserId, IPAddress, Requests, URIs, Apps
+  | project TimeGenerated, UserId, IPAddress, Requests, URIs, Apps
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Approve Teams backup, compliance, and archiving applications by AppId in kv_approved_automation.
 response:
   triage_steps:
-  - Compare the automated graph api scraping of teams messages for secrets change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering MicrosoftGraphActivityLogs record(s) and pivot on UserId, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting MicrosoftGraphActivityLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000040
 name: Perimeter VPN Authentication Failures Across Distinct Users
 version: 1.0.0
 status: production
-description: Perimeter VPN Authentication Failures Across Distinct Users. The rule analyzes CommonSecurityLog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Perimeter VPN Authentication Failures Across Distinct Users using CommonSecurityLog (MITRE ATT&CK T1552), correlating Account (SampleUser); IP (DestinationIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -26,10 +26,10 @@ query: |
   | where TimeGenerated > ago(1h)
   | where Activity has_any ("login", "authentication", "vpn") or DeviceEventClassID has_any ("auth", "vpn", "login")
   | where EventOutcome =~ "failure" or DeviceAction =~ "failure" or DeviceAction =~ "deny" or DeviceAction =~ "blocked"
-  | summarize Failures = count(), Users = dcount(SourceUserName), UserList = make_set(SourceUserName, 5), Sources = dcount(SourceIP) by DestinationIP, DeviceName
+  | summarize TimeGenerated = max(TimeGenerated), Failures = count(), Users = dcount(SourceUserName), UserList = make_set(SourceUserName, 5), Sources = dcount(SourceIP) by DestinationIP, DeviceName
   | where Users >= 10
   | extend SampleUser = tostring(UserList[0])
-  | project TimeGenerated = now(), DestinationIP, DeviceName, SampleUser, Failures, Users, Sources
+  | project TimeGenerated, DestinationIP, DeviceName, SampleUser, Failures, Users, Sources
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -44,8 +44,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching perimeter vpn authentication failures across distinct users and record every approved exception in change control.
 response:
   triage_steps:
-  - Review the perimeter vpn authentication failures across distinct users network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering CommonSecurityLog record(s) and pivot on SampleUser, DestinationIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for perimeter vpn authentication failures across distinct users.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting CommonSecurityLog evidence for incident response, and add vetted exclusions only after owner sign-off.

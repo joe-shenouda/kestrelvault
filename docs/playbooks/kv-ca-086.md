@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Group Managed Service Account Password Read From Unusual Host. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Group Managed Service Account Password Read From Unusual Host using SecurityEvent (MITRE ATT&CK T1552), correlating Account (SubjectUserName); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -19,9 +19,9 @@ SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4662
 | where Properties has "msDS-ManagedPassword"
-| summarize Reads = count(), Targets = dcount(ObjectName) by SubjectUserName, Computer
+| summarize TimeGenerated = max(TimeGenerated), Reads = count(), Targets = dcount(ObjectName) by SubjectUserName, Computer
 | where Reads >= 3
-| project TimeGenerated = now(), SubjectUserName, Computer, Reads, Targets
+| project TimeGenerated, SubjectUserName, Computer, Reads, Targets
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ SecurityEvent
 - **Guidance:** Exclude verified administrative workflows matching group managed service account password read from unusual host and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the group managed service account password read from unusual host alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the group managed service account password read from unusual host event to scope execution and lateral movement.
+1. Inspect the triggering SecurityEvent record(s) and pivot on SubjectUserName, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to group managed service account password read from unusual host, then rotate credentials used on the host.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

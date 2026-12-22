@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000065
 name: Bulk Script Search for Cleartext Passwords in Config Files
 version: 1.0.0
 status: production
-description: Bulk Script Search for Cleartext Passwords in Config Files. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time CredentialAccess detection for Bulk Script Search for Cleartext Passwords in Config Files using DeviceProcessEvents (MITRE ATT&CK T1552.001), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: Medium
@@ -21,9 +21,9 @@ query: |
   | where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "findstr.exe", "grep.exe", "grep", "rg.exe", "awk.exe", "awk")
   | where ProcessCommandLine has_any ("password=", "passwd=", "apikey", "api_key", "secret=", "connectionstring", "pwd=", "pass=")
   | where ProcessCommandLine has_any ("findstr", "Select-String", "grep", "-r ", "/s ", "Get-ChildItem", "rg ")
-  | summarize Commands = count() by DeviceName, AccountName, FileName
+  | summarize Timestamp = max(Timestamp), Commands = count() by DeviceName, AccountName, FileName
   | where Commands >= 3
-  | project Timestamp = now(), DeviceName, AccountName, FileName, Commands
+  | project Timestamp, DeviceName, AccountName, FileName, Commands
 entity_mappings:
 - entity_type: Host
   field_mappings:
@@ -38,8 +38,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching bulk script search for cleartext passwords in config files and record every approved exception in change control.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the bulk script search for cleartext passwords in config files alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the bulk script search for cleartext passwords in config files event to scope execution and lateral movement.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to bulk script search for cleartext passwords in config files, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000105
 name: Bulk Retrieval of App Service Application Settings and Secrets
 version: 1.0.0
 status: production
-description: Bulk Retrieval of App Service Application Settings and Secrets. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Bulk Retrieval of App Service Application Settings and Secrets using AzureActivity (MITRE ATT&CK T1552.001), correlating Account (Caller); IP (CallerIpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -26,9 +26,9 @@ query: |
   | where TimeGenerated > ago(1h)
   | where OperationNameValue has_any ("MICROSOFT.WEB/SITES/CONFIG/LIST/ACTION", "MICROSOFT.WEB/SITES/CONFIG/LISTAZUREDEFAULTS/ACTION", "MICROSOFT.WEB/SITES/PUBLISHXML/LIST/ACTION", "MICROSOFT.WEB/SITES/FUNCTIONS/LISTSECRETS/ACTION")
   | where ActivityStatusValue in~ ("Succeeded", "Success", "Accepted")
-  | summarize SecretListings = count(), Apps = dcount(Resource), AppList = make_set(Resource, 5) by Caller, CallerIpAddress
+  | summarize TimeGenerated = max(TimeGenerated), SecretListings = count(), Apps = dcount(Resource), AppList = make_set(Resource, 5) by Caller, CallerIpAddress
   | where SecretListings >= 2
-  | project TimeGenerated = now(), Caller, CallerIpAddress, SecretListings, Apps, AppList
+  | project TimeGenerated, Caller, CallerIpAddress, SecretListings, Apps, AppList
 entity_mappings:
 - entity_type: Account
   field_mappings:
@@ -43,8 +43,8 @@ tuning:
   exclusion_guidance: Approved deployment pipelines that read app settings should use managed identities and documented automation accounts.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the bulk retrieval of app service application settings and secrets alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the bulk retrieval of app service application settings and secrets event to scope execution and lateral movement.
+  - Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to bulk retrieval of app service application settings and secrets, then rotate credentials used on the host.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

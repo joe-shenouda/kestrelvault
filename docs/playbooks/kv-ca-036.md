@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Low-and-Slow Password Spray Clustered by Hosting ASN. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Low-and-Slow Password Spray Clustered by Hosting ASN using SigninLogs (MITRE ATT&CK T1110.003), correlating Account (SampleUser).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -21,10 +21,10 @@ SigninLogs
 | where ResultType in ("50126", "50053")
 | extend ASN = tostring(AutonomousSystemNumber)
 | where isnotempty(ASN) and ASN !in (TrustedASNs)
-| summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), DistinctIPs = dcount(IPAddress) by ASN
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5), DistinctIPs = dcount(IPAddress) by ASN
 | where Targets >= 25 and Failures >= 40
 | extend SampleUser = tostring(UserList[0])
-| project TimeGenerated = now(), ASN, SampleUser, Targets, Failures, DistinctIPs
+| project TimeGenerated, ASN, SampleUser, Targets, Failures, DistinctIPs
 ```
 
 ## Tuning & Exclusions
@@ -32,9 +32,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching low-and-slow password spray clustered by hosting asn and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the low-and-slow password spray clustered by hosting asn control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering SigninLogs record(s) and pivot on SampleUser to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_asns.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to low-and-slow password spray clustered by hosting asn, then verify logging and alerts remain enabled.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

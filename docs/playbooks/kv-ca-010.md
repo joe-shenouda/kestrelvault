@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-High-Volume Non-Interactive Token Refresh Across Apps. The rule analyzes AADNonInteractiveUserSignInLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for High-Volume Non-Interactive Token Refresh Across Apps using AADNonInteractiveUserSignInLogs (MITRE ATT&CK T1078.004), correlating Account (UserPrincipalName); IP (IPAddress).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -17,9 +17,9 @@ High-Volume Non-Interactive Token Refresh Across Apps. The rule analyzes AADNonI
 ```kql
 AADNonInteractiveUserSignInLogs
 | where TimeGenerated > ago(1h) and ResultType == "0"
-| summarize Refreshes = count(), Apps = dcount(AppDisplayName), AppList = make_set(AppDisplayName, 5) by UserPrincipalName, IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Refreshes = count(), Apps = dcount(AppDisplayName), AppList = make_set(AppDisplayName, 5) by UserPrincipalName, IPAddress
 | where Refreshes >= 50 and Apps >= 5
-| project TimeGenerated = now(), UserPrincipalName, IPAddress, Refreshes, Apps, AppList
+| project TimeGenerated, UserPrincipalName, IPAddress, Refreshes, Apps, AppList
 ```
 
 ## Tuning & Exclusions
@@ -27,9 +27,9 @@ AADNonInteractiveUserSignInLogs
 - **Guidance:** Baseline approved long-lived application refresh patterns before raising the Refreshes threshold.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the high-volume non-interactive token refresh across apps activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to high-volume non-interactive token refresh across apps.
+1. Inspect the triggering AADNonInteractiveUserSignInLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with high-volume non-interactive token refresh across apps, and block confirmed malicious infrastructure.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting AADNonInteractiveUserSignInLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

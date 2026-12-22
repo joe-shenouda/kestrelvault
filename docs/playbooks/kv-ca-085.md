@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Single Principal Reading Bulk LAPS Local Administrator Passwords. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Single Principal Reading Bulk LAPS Local Administrator Passwords using SecurityEvent (MITRE ATT&CK T1552), correlating Account (SubjectUserName).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -19,9 +19,9 @@ SecurityEvent
 | where TimeGenerated > ago(1h)
 | where EventID == 4662
 | where Properties has_any ("ms-Mcs-AdmPwd", "msLAPS-Password", "msLAPS-EncryptedPassword")
-| summarize Reads = count(), Targets = dcount(ObjectName), TargetList = make_set(ObjectName, 5) by SubjectUserName
+| summarize TimeGenerated = max(TimeGenerated), Reads = count(), Targets = dcount(ObjectName), TargetList = make_set(ObjectName, 5) by SubjectUserName
 | where Targets >= 3
-| project TimeGenerated = now(), SubjectUserName, Reads, Targets, TargetList
+| project TimeGenerated, SubjectUserName, Reads, Targets, TargetList
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ SecurityEvent
 - **Guidance:** Approved LAPS management tools must be identified by service account and scoped to their managed OU.
 
 ## Analyst Triage Steps
-1. Validate the single principal reading bulk laps local administrator passwords directory or certificate event against authorized administrative work and change records.
-2. Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+1. Inspect the triggering SecurityEvent record(s) and pivot on SubjectUserName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-2. Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

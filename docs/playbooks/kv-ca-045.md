@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Exchange Web Services Targeted Password Spray. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Exchange Web Services Targeted Password Spray using SigninLogs (MITRE ATT&CK T1110.003), correlating IP (IPAddress); Account (SampleUser).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -21,10 +21,10 @@ SigninLogs
 | where ResultType in ("50126", "50053")
 | where AppDisplayName has_any ("Exchange Online", "Office 365 Exchange Online", "Exchange Web Services")
 | where isnotempty(IPAddress) and IPAddress !in (TrustedIPs)
-| summarize Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), Targets = dcount(UserPrincipalName), UserList = make_set(UserPrincipalName, 5) by IPAddress
 | where Targets >= 6
 | extend SampleUser = tostring(UserList[0])
-| project TimeGenerated = now(), IPAddress, SampleUser, Targets, Failures
+| project TimeGenerated, IPAddress, SampleUser, Targets, Failures
 ```
 
 ## Tuning & Exclusions
@@ -32,9 +32,9 @@ SigninLogs
 - **Guidance:** Exclude verified administrative workflows matching exchange web services targeted password spray and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the exchange web services targeted password spray change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering SigninLogs record(s) and pivot on IPAddress, SampleUser to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_ips.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

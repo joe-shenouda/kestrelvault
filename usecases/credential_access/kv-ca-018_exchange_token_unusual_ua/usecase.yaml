@@ -3,7 +3,7 @@ guid: 22222222-2222-5222-8222-000000000018
 name: Exchange Access Token Used With Rare User-Agent
 version: 1.0.0
 status: production
-description: Exchange Access Token Used With Rare User-Agent. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled CredentialAccess detection for Exchange Access Token Used With Rare User-Agent using SigninLogs (MITRE ATT&CK T1550.001, T1528), correlating Account (UserPrincipalName); IP (IPAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -46,8 +46,8 @@ tuning:
   exclusion_guidance: Exclude verified administrative workflows matching exchange access token used with rare user-agent and record every approved exception in change control.
 response:
   triage_steps:
-  - Compare the exchange access token used with rare user-agent change with approved mailbox, Teams, or workflow administration for the mapped user.
-  - Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+  - Inspect the triggering SigninLogs record(s) and pivot on UserPrincipalName, IPAddress to validate whether the activity matches an approved change or expected administrative workflow. Check allowlist alignment against kv_trusted_asns.
+  - Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
   containment_steps:
-  - Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-  - Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+  - Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+  - Document root cause, preserve supporting SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

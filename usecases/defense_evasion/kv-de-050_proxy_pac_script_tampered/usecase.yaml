@@ -3,7 +3,7 @@ guid: 44444444-4444-5444-8444-000000000050
 name: System Proxy Auto-Config Modified to Unknown Host
 version: 1.0.0
 status: production
-description: System Proxy Auto-Config Modified to Unknown Host. Analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT DefenseEvasion detection for System Proxy Auto-Config Modified to Unknown Host using DeviceRegistryEvents (MITRE ATT&CK T1090), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -32,8 +32,8 @@ tuning:
   exclusion_guidance: Enterprise proxy changes must be delivered by signed management policy with an approved PAC URL.
 response:
   triage_steps:
-  - Review the system proxy auto-config modified to unknown host network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Check for concurrent logging disablement, security tool tampering, process masquerading, or policy modification on the same host or tenant.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for system proxy auto-config modified to unknown host.
+  - Restore disabled security controls, audit policies, or telemetry pipelines, isolate tampered hosts, and preserve forensic artifacts before remediation.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

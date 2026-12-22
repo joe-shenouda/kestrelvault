@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Repeated Failed Logins Against Privileged SQL Accounts. The rule analyzes SQLSecurityAuditEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled CredentialAccess detection for Repeated Failed Logins Against Privileged SQL Accounts using SQLSecurityAuditEvents (MITRE ATT&CK T1110.001), correlating IP (ClientIp); Account (ServerPrincipalName).
 
 ## Required Telemetry
 - **Connectors:** Azure SQL
@@ -18,9 +18,9 @@ Repeated Failed Logins Against Privileged SQL Accounts. The rule analyzes SQLSec
 SQLSecurityAuditEvents
 | where TimeGenerated > ago(1h)
 | where Succeeded == false and ServerPrincipalName =~ "sa"
-| summarize Failures = count(), Databases = dcount(DatabaseName) by ClientIp, ServerPrincipalName
+| summarize TimeGenerated = max(TimeGenerated), Failures = count(), Databases = dcount(DatabaseName) by ClientIp, ServerPrincipalName
 | where Failures >= 5
-| project TimeGenerated = now(), ClientIp, ServerPrincipalName, Failures, Databases
+| project TimeGenerated, ClientIp, ServerPrincipalName, Failures, Databases
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ SQLSecurityAuditEvents
 - **Guidance:** Exclude verified administrative workflows matching repeated failed logins against privileged sql accounts and record every approved exception in change control.
 
 ## Analyst Triage Steps
-1. Compare the repeated failed logins against privileged sql accounts control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering SQLSecurityAuditEvents record(s) and pivot on ClientIp, ServerPrincipalName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Audit subsequent sign-ins, Kerberos/NTLM logons, and privilege changes for the mapped principal to determine whether stolen tokens, hashes, or secrets were replayed.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to repeated failed logins against privileged sql accounts, then verify logging and alerts remain enabled.
+1. Revoke active tokens and refresh sessions, force a credential/secret reset (or double KRBTGT reset if directory-wide), and isolate compromised endpoints.
+2. Document root cause, preserve supporting SQLSecurityAuditEvents evidence for incident response, and add vetted exclusions only after owner sign-off.
