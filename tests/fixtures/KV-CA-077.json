@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"APP01\", 99, \"192.0.2.20\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-servicename\", \"New\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

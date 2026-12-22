@@ -3,9 +3,14 @@
   "table": "FunctionAppLogs",
   "schema": "(AppName:string, FunctionName:string, HostInstanceId:string, Level:string, Message:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:00Z)"
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:00Z)",
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:01Z)",
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:02Z)",
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:03Z)",
+    "\"suspicious-appname\", \"suspicious-functionname\", \"suspicious-hostinstanceid\", \"Error\", \"admin\", datetime(2026-01-01T10:00:04Z)"
   ],
   "negative_rows": [
     "\"benign-appname\", \"benign-functionname\", \"benign-hostinstanceid\", \"benign-level\", \"benign-message\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

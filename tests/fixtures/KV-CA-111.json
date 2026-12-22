@@ -3,9 +3,11 @@
   "table": "AzureActivity",
   "schema": "(TimeGenerated:datetime, OperationNameValue:string, ActivityStatusValue:string, Caller:string, CallerIpAddress:string, SubscriptionId:string, ResourceGroup:string, Resource:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.DOCUMENTDB/DATABASEACCOUNTS/LISTKEYS/ACTION\", \"Succeeded\", \"admin@contoso.com\", \"203.0.113.10\", \"sub-001\", \"rg-prod\", \"vm-01\""
+    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.DOCUMENTDB/DATABASEACCOUNTS/LISTKEYS/ACTION\", \"Succeeded\", \"admin@contoso.com\", \"198.51.100.77\", \"sub-001\", \"rg-prod\", \"vm-01-1\"",
+    "datetime(2026-01-01T10:00:01Z), \"MICROSOFT.DOCUMENTDB/DATABASEACCOUNTS/LISTKEYS/ACTION\", \"Succeeded\", \"admin@contoso.com\", \"198.51.100.77\", \"sub-001\", \"rg-prod\", \"vm-01-2\""
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"MICROSOFT.COMPUTE/VIRTUALMACHINES/READ\", \"Success\", \"benign.admin@contoso.com\", \"192.0.2.20\", \"sub-001\", \"rg-approved\", \"app-01\""
-  ]
+  ],
+  "behavioral": true
 }

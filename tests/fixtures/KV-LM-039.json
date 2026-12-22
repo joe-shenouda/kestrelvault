@@ -3,9 +3,14 @@
   "table": "DeviceLogonEvents",
   "schema": "(AccountName:string, ActionType:string, DeviceName:string, Protocol:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"attacker\", \"LogonSuccess\", \"wkst-01\", \"Ssh\", datetime(2026-01-01T10:00:00Z)"
+    "\"attacker\", \"LogonSuccess\", \"wkst-01-1\", \"Ssh\", datetime(2026-01-01T10:00:00Z)",
+    "\"attacker\", \"LogonSuccess\", \"wkst-01-2\", \"Ssh\", datetime(2026-01-01T10:00:01Z)",
+    "\"attacker\", \"LogonSuccess\", \"wkst-01-3\", \"Ssh\", datetime(2026-01-01T10:00:02Z)",
+    "\"attacker\", \"LogonSuccess\", \"wkst-01-4\", \"Ssh\", datetime(2026-01-01T10:00:03Z)",
+    "\"attacker\", \"LogonSuccess\", \"wkst-01-5\", \"Ssh\", datetime(2026-01-01T10:00:04Z)"
   ],
   "negative_rows": [
     "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", \"Kerberos\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

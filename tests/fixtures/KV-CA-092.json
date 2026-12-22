@@ -3,9 +3,12 @@
   "table": "SecurityEvent",
   "schema": "(EventID:int, IpAddress:string, RelativeTargetName:string, ShareName:string, SubjectUserName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "5145, \"203.0.113.10\", \"Groups.xml\", \"SYSVOL\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
+    "5145, \"198.51.100.77\", \"Groups.xml\", \"SYSVOL\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)",
+    "5145, \"198.51.100.77\", \"Groups.xml\", \"SYSVOL\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:01Z)",
+    "5145, \"198.51.100.77\", \"Groups.xml\", \"SYSVOL\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:02Z)"
   ],
   "negative_rows": [
     "99, \"192.0.2.20\", \"reports.xlsx\", \"Share01\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

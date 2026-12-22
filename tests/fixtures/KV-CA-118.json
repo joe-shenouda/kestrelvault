@@ -3,9 +3,11 @@
   "table": "AzureDevOpsAuditing",
   "schema": "(ActorUPN:string, Area:string, Details:string, IpAddress:string, OperationName:string, ProjectName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"admin@contoso.com\", \"ServiceConnection\", \"token\", \"203.0.113.10\", \"ServiceConnection\", \"suspicious-projectname\", datetime(2026-01-01T10:00:00Z)"
+    "\"admin@contoso.com\", \"ServiceConnection\", \"token\", \"198.51.100.77\", \"ServiceConnection\", \"suspicious-projectname\", datetime(2026-01-01T10:00:00Z)",
+    "\"admin@contoso.com\", \"ServiceConnection\", \"token\", \"198.51.100.77\", \"ServiceConnection\", \"suspicious-projectname\", datetime(2026-01-01T10:00:01Z)"
   ],
   "negative_rows": [
     "\"benign.admin@contoso.com\", \"Git\", \"routine change approved\", \"192.0.2.20\", \"BenignOperation\", \"benign-projectname\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

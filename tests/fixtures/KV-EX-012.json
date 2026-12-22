@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"MICROSOFT.COMPUTE/VIRTUALMACHINES/READ\", \"Success\", \"benign.admin@contoso.com\", \"192.0.2.20\", \"sub-001\", \"rg-approved\", \"app-01\", \"PreAuthType: 1 benign \\\"enabled\\\":true\""
-  ]
+  ],
+  "behavioral": true
 }

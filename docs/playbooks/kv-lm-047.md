@@ -20,7 +20,7 @@ SecurityEvent
 | where EventID in (5140, 5145)
 | where ShareName has_any ("ADMIN$", "C$", "IPC$")
 | where not(SubjectUserName endswith "$") and isnotempty(IpAddress)
-| where Computer matches regex @"(?i)(^|[-.])(dc\\d*|domaincontroller)([-.]|$)"
+| where Computer matches regex @"(?i)(^|[-.])(dc\d*|domaincontroller)([-.]|$)"
 | project TimeGenerated, Computer, SubjectUserName, IpAddress, ShareName, RelativeTargetName
 ```
 

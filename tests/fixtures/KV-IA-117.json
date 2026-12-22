@@ -3,9 +3,10 @@
   "table": "CommonSecurityLog",
   "schema": "(Activity:string, DestinationIP:string, DeviceAction:string, DeviceEventCategory:string, DeviceEventClassID:string, DeviceName:string, DeviceProduct:string, DeviceVendor:string, Message:string, SourceIP:string, ThreatSeverity:int, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"suspicious-activity\", \"suspicious-destinationip\", \"allow\", \"intrusion\", \"suspicious-deviceeventclassid\", \"wkst-01\", \"suspicious-deviceproduct\", \"suspicious-devicevendor\", \"suspicious-message\", \"203.0.113.10\", 1, datetime(2026-01-01T10:00:00Z)"
+    "\"CVE-2024-3400 Exploit Attempt\", \"10.10.5.10\", \"drop\", \"intrusion\", \"91001\", \"fw-edge-01\", \"PAN-OS\", \"Palo Alto Networks\", \"Command injection blocked\", \"198.51.100.77\", 9, datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
-    "\"benign-activity\", \"benign-destinationip\", \"benign-deviceaction\", \"benign-deviceeventcategory\", \"benign-deviceeventclassid\", \"wkst-benign\", \"benign-deviceproduct\", \"benign-devicevendor\", \"benign-message\", \"192.0.2.20\", 99, datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"HTTPS Traffic\", \"10.10.5.10\", \"allow\", \"traffic\", \"10001\", \"fw-edge-01\", \"PAN-OS\", \"Palo Alto Networks\", \"Permitted TLS session\", \"192.0.2.20\", 1, datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

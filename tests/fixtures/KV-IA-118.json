@@ -3,9 +3,20 @@
   "table": "Syslog",
   "schema": "(HostName:string, ProcessName:string, SyslogMessage:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"srv-01\", \"sshd\", \"Failed password\", datetime(2026-01-01T10:00:00Z)"
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50000 ssh2\", datetime(2026-01-01T10:00:00Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50001 ssh2\", datetime(2026-01-01T10:00:01Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50002 ssh2\", datetime(2026-01-01T10:00:02Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50003 ssh2\", datetime(2026-01-01T10:00:03Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50004 ssh2\", datetime(2026-01-01T10:00:04Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50005 ssh2\", datetime(2026-01-01T10:00:05Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50006 ssh2\", datetime(2026-01-01T10:00:06Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50007 ssh2\", datetime(2026-01-01T10:00:07Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50008 ssh2\", datetime(2026-01-01T10:00:08Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Failed password for root from 198.51.100.77 port 50009 ssh2\", datetime(2026-01-01T10:00:09Z)",
+    "\"lnx-bastion-01\", \"sshd\", \"Accepted password for root from 198.51.100.77 port 50099 ssh2\", datetime(2026-01-01T10:01:00Z)"
   ],
   "negative_rows": [
-    "\"app-01\", \"benign-processname\", \"benign-syslogmessage\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"lnx-app-01\", \"sshd\", \"Accepted publickey for deploy from 10.10.20.15 port 44120 ssh2\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,10 @@
   "table": "DeviceProcessEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, FolderPath:string, ProcessCommandLine:string, InitiatingProcessFileName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"AnyDesk.exe\", \"\\\\\\\\Users\\\\\\\\\", \"powershell.exe -nop -w hidden -enc SQBFAFgA\", \"AnyDesk.exe\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"jdoe\", \"AnyDesk.exe\", \"C:\\\\Users\\\\jdoe\\\\Downloads\\\\AnyDesk.exe\", \"C:\\\\Users\\\\jdoe\\\\Downloads\\\\AnyDesk.exe\", \"explorer.exe\", \"explorer.exe\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.user\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"notepad.exe readme.txt\", \"explorer.exe\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"itadmin\", \"AnyDesk.exe\", \"C:\\\\Program Files (x86)\\\\AnyDesk\\\\AnyDesk.exe\", \"AnyDesk.exe --service\", \"services.exe\", \"services.exe\""
+  ],
+  "behavioral": true
 }

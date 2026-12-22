@@ -3,9 +3,10 @@
   "table": "EmailEvents",
   "schema": "(AttachmentCount:int, DetectionMethods:string, EmailDirection:string, NetworkMessageId:string, RecipientEmailAddress:string, SenderFromAddress:string, SenderFromDomain:string, Subject:string, ThreatTypes:string, Timestamp:datetime, UrlCount:int)",
   "positive_rows": [
-    "1, \"Phish\", \"Inbound\", \"suspicious-networkmessageid\", \"victim@contoso.com\", \"attacker@external.example\", \"evil.example\", \"Urgent invoice\", \"Phish\", datetime(2026-01-01T10:00:00Z), 1"
+    "1, \"Phish\", \"Inbound\", \"msg-001\", \"victim@contoso.com\", \"attacker@external.example\", \"external.example\", \"Re: Urgent Q4 wire transfer\", \"Phish\", datetime(2026-01-01T10:00:00Z), 2"
   ],
   "negative_rows": [
-    "99, \"benign-detectionmethods\", \"benign-emaildirection\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"newsletter@contoso.com\", \"contoso.com\", \"Weekly status update\", \"\", datetime(2026-01-01T10:05:00Z), 99"
-  ]
+    "0, \"\", \"Inbound\", \"msg-900\", \"jdoe@contoso.com\", \"colleague@contoso.com\", \"contoso.com\", \"Weekly status update\", \"\", datetime(2026-01-01T10:05:00Z), 0"
+  ],
+  "behavioral": true
 }

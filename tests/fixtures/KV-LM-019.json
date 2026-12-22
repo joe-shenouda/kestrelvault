@@ -3,9 +3,12 @@
   "table": "DeviceNetworkEvents",
   "schema": "(ActionType:string, DeviceName:string, LocalPort:int, RemoteIP:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"InboundConnectionAccepted\", \"wkst-01\", 5985, \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+    "\"InboundConnectionAccepted\", \"srv-app-01\", 5985, \"198.51.100.77\", datetime(2026-01-01T10:00:00Z)",
+    "\"InboundConnectionAccepted\", \"srv-app-02\", 5985, \"198.51.100.77\", datetime(2026-01-01T10:00:01Z)",
+    "\"InboundConnectionAccepted\", \"srv-app-03\", 5985, \"198.51.100.77\", datetime(2026-01-01T10:00:02Z)"
   ],
   "negative_rows": [
-    "\"LogonSuccess\", \"wkst-benign\", 99, \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"InboundConnectionAccepted\", \"srv-app-01\", 5985, \"10.10.20.15\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"BenignOperation\", \"benign-result\", dynamic({\"user\":{\"userPrincipalName\":\"benign.admin@contoso.com\",\"ipAddress\":\"192.0.2.20\",\"userType\":\"Member\"},\"app\":{\"displayName\":\"Approved Automation\"}}), dynamic([{\"displayName\":\"Benign Group\",\"userPrincipalName\":\"benign.user@contoso.com\",\"modifiedProperties\":[{\"displayName\":\"Role.DisplayName\",\"newValue\":\"\\\"Benign Role\\\"\"}]}])"
-  ]
+  ],
+  "behavioral": true
 }

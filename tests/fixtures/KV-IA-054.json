@@ -3,9 +3,10 @@
   "table": "EmailEvents",
   "schema": "(EmailDirection:string, NetworkMessageId:string, RecipientEmailAddress:string, SenderDisplayName:string, SenderFromAddress:string, SenderFromDomain:string, Subject:string, ThreatTypes:string, Timestamp:datetime, UrlCount:int)",
   "positive_rows": [
-    "\"Inbound\", \"suspicious-networkmessageid\", \"victim@contoso.com\", \"DocuSign\", \"attacker@external.example\", \"docusign.net\", \"Urgent invoice\", \"Phish\", datetime(2026-01-01T10:00:00Z), 1"
+    "\"Inbound\", \"suspicious-networkmessageid\", \"victim@contoso.com\", \"DocuSign\", \"attacker@external.example\", \"unapproved_value\", \"Urgent invoice\", \"Phish\", datetime(2026-01-01T10:00:00Z), 1"
   ],
   "negative_rows": [
     "\"benign-emaildirection\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"Contoso Newsletter\", \"newsletter@contoso.com\", \"contoso.com\", \"Weekly status update\", \"\", datetime(2026-01-01T10:05:00Z), 99"
-  ]
+  ],
+  "behavioral": true
 }

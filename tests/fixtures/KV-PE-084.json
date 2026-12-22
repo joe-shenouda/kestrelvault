@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.user\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"notepad.exe readme.txt\", \"explorer.exe\", \"explorer.exe\""
-  ]
+  ],
+  "behavioral": true
 }

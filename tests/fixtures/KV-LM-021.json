@@ -3,9 +3,14 @@
   "table": "DeviceLogonEvents",
   "schema": "(AccountName:string, ActionType:string, DeviceName:string, IsLocalAdmin:boolean, Protocol:string, RemoteIP:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"attacker\", \"LogonSuccess\", \"wkst-01\", true, \"NTLM\", \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+    "\"localadmin\", \"LogonSuccess\", \"srv-node-01\", true, \"NTLM\", \"10.10.5.99\", datetime(2026-01-01T10:00:00Z)",
+    "\"localadmin\", \"LogonSuccess\", \"srv-node-02\", true, \"NTLM\", \"10.10.5.99\", datetime(2026-01-01T10:00:01Z)",
+    "\"localadmin\", \"LogonSuccess\", \"srv-node-03\", true, \"NTLM\", \"10.10.5.99\", datetime(2026-01-01T10:00:02Z)",
+    "\"localadmin\", \"LogonSuccess\", \"srv-node-04\", true, \"NTLM\", \"10.10.5.99\", datetime(2026-01-01T10:00:03Z)",
+    "\"localadmin\", \"LogonSuccess\", \"srv-node-05\", true, \"NTLM\", \"10.10.5.99\", datetime(2026-01-01T10:00:04Z)"
   ],
   "negative_rows": [
-    "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", false, \"Kerberos\", \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"jdoe\", \"LogonSuccess\", \"wkst-01\", false, \"Kerberos\", \"10.10.5.10\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

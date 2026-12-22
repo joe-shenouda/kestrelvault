@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign.user\", \"LogonSuccess\", \"benign\", \"wkst-benign\", \"explorer.exe\", \"explorer.exe\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,10 @@
   "table": "AKSAudit",
   "schema": "(RequestUri:string, ResponseStatus:dynamic, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, UserAgent:string, Verb:string)",
   "positive_rows": [
-    "\"kubernetes-dashboard\", dynamic({\"test\":true}), dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"suspicious-useragent\", \"create\""
+    "\"/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/\", dynamic({\"code\":200}), dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:00Z), dynamic({\"username\":\"dev-user@contoso.com\"}), \"Mozilla/5.0\", \"get\""
   ],
   "negative_rows": [
-    "\"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"benign-useragent\", \"get\""
-  ]
+    "\"/api/v1/namespaces/default/pods\", dynamic({\"code\":200}), dynamic([\"10.0.0.5\"]), datetime(2026-01-01T10:05:00Z), dynamic({\"username\":\"aks-admin@contoso.com\"}), \"kubectl/v1.30\", \"get\""
+  ],
+  "behavioral": true
 }

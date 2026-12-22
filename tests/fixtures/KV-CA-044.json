@@ -3,9 +3,14 @@
   "table": "SQLSecurityAuditEvents",
   "schema": "(ClientIp:string, DatabaseName:string, ServerPrincipalName:string, Succeeded:bool, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"203.0.113.10\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:00Z)"
+    "\"198.51.100.77\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:00Z)",
+    "\"198.51.100.77\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:01Z)",
+    "\"198.51.100.77\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:02Z)",
+    "\"198.51.100.77\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:03Z)",
+    "\"198.51.100.77\", \"suspicious-databasename\", \"sa\", false, datetime(2026-01-01T10:00:04Z)"
   ],
   "negative_rows": [
     "\"192.0.2.20\", \"benign-databasename\", \"benign-serverprincipalname\", false, datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

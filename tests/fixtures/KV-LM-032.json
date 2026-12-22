@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign-actionname\", \"192.0.2.20\", \"benign-databasename\", \"benign-serverprincipalname\", \"benign-statement\", false, datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

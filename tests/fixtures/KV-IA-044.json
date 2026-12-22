@@ -3,9 +3,19 @@
   "table": "EmailEvents",
   "schema": "(AttachmentCount:int, EmailDirection:string, RecipientEmailAddress:string, SenderFromAddress:string, Subject:string, Timestamp:datetime)",
   "positive_rows": [
-    "1, \"Inbound\", \"victim@contoso.com\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:00Z)"
+    "1, \"Inbound\", \"198.51.100.10\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:00Z)",
+    "1, \"Inbound\", \"198.51.100.11\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:01Z)",
+    "1, \"Inbound\", \"198.51.100.12\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:02Z)",
+    "1, \"Inbound\", \"198.51.100.13\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:03Z)",
+    "1, \"Inbound\", \"198.51.100.14\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:04Z)",
+    "1, \"Inbound\", \"198.51.100.15\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:05Z)",
+    "1, \"Inbound\", \"198.51.100.16\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:06Z)",
+    "1, \"Inbound\", \"198.51.100.17\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:07Z)",
+    "1, \"Inbound\", \"198.51.100.18\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:08Z)",
+    "1, \"Inbound\", \"198.51.100.19\", \"attacker@external.example\", \"Urgent invoice\", datetime(2026-01-01T10:00:09Z)"
   ],
   "negative_rows": [
     "99, \"benign-emaildirection\", \"benign.user@contoso.com\", \"newsletter@contoso.com\", \"Weekly status update\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

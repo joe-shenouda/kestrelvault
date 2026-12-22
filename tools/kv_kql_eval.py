@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import ipaddress
 import json
 import re
 from pathlib import Path
@@ -361,7 +362,7 @@ def _lookup_value(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: d
             if isinstance(val, bool):
                 return "true" if val else "false"
             if isinstance(val, (dict, list)):
-                return json.dumps(val)
+                return json.dumps(val, separators=(",", ":"))
             return "" if val is None else str(val)
         if fn == "tolower":
             return str(args[0] or "").lower()
@@ -385,6 +386,17 @@ def _lookup_value(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: d
                 if a is not None and a != "":
                     return a
             return None
+        if fn == "ipv4_is_private":
+            raw_ip = str(args[0] or "").strip() if args else ""
+            try:
+                addr = ipaddress.IPv4Address(raw_ip)
+                return (
+                    addr in ipaddress.IPv4Network("10.0.0.0/8")
+                    or addr in ipaddress.IPv4Network("172.16.0.0/12")
+                    or addr in ipaddress.IPv4Network("192.168.0.0/16")
+                )
+            except ValueError:
+                return False
         if fn == "dynamic":
             return parse_kql_literal(s)
         if fn == "not":
@@ -588,7 +600,12 @@ def eval_expr(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: dt.da
             return hit if op == "in" else (not hit)
         rv = _lookup_value(right_s, row, env, now_dt)
         if op == "matches_regex":
-            return bool(re.search(str(rv or ""), str(lv or "")))
+            pat = str(rv or "")
+            flags = 0
+            if "(?i)" in pat:
+                pat = pat.replace("(?i)", "")
+                flags |= re.IGNORECASE
+            return bool(re.search(pat, str(lv or ""), flags))
         if op == "has":
             return _kql_has(lv, rv, case_sensitive=False)
         if op == "!has":
@@ -738,13 +755,24 @@ def _run_pipeline(
                 raise ValueError(f"Unsupported join syntax: {body}")
             kind = (jm.group(1) or "innerunique").lower()
             right_expr = jm.group(2).strip()
-            on_cols = [c.strip() for c in _split_top_level(jm.group(3), ",") if c.strip()]
+            on_specs = [c.strip() for c in _split_top_level(jm.group(3), ",") if c.strip()]
+            on_pairs: list[tuple[str, str]] = []
+            for spec in on_specs:
+                eq_m = re.match(
+                    r"^\$left\.([A-Za-z_][A-Za-z0-9_]*)\s*==\s*\$right\.([A-Za-z_][A-Za-z0-9_]*)$",
+                    spec,
+                    re.IGNORECASE,
+                )
+                if eq_m:
+                    on_pairs.append((eq_m.group(1), eq_m.group(2)))
+                else:
+                    on_pairs.append((spec, spec))
             right_rows = _run_pipeline(right_expr, table_name, base_rows, env, now_dt)
             joined: list[dict[str, Any]] = []
             for lr in current:
                 matched = False
                 for rr in right_rows:
-                    if all(lr.get(c) == rr.get(c) for c in on_cols):
+                    if all(lr.get(lc) == rr.get(rc) for lc, rc in on_pairs):
                         matched = True
                         merged = dict(lr)
                         for k, v in rr.items():

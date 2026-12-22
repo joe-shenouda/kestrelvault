@@ -3,9 +3,10 @@
   "table": "SecurityEvent",
   "schema": "(Computer:string, EventID:int, IpAddress:string, RelativeTargetName:string, ShareName:string, SubjectUserName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"DC01\", 5140, \"203.0.113.10\", \"payload.exe\", \"ADMIN$\", \"$\", datetime(2026-01-01T10:00:00Z)"
+    "\"DC01.contoso.local\", 5140, \"10.10.5.99\", \"beacon.exe\", \"\\\\\\\\*\\\\ADMIN$\", \"compromised_admin\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
-    "\"APP01\", 99, \"192.0.2.20\", \"reports.xlsx\", \"Share01\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"APP01.contoso.local\", 5140, \"10.10.5.10\", \"report.xlsx\", \"\\\\\\\\*\\\\SharedDocs\", \"jdoe\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

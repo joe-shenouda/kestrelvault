@@ -3,9 +3,10 @@
   "table": "DeviceFileEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string, SHA256:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"powershell.exe\", \"\\\\\\\\Microsoft\\\\\\\\Word\\\\\\\\STARTUP\\\\\\\\\", \"explorer.exe\", \"attacker\", \"explorer.exe\", \"suspicious-sha256\""
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"powershell.exe\", \"\\\\Microsoft\\\\Word\\\\STARTUP\\\\\", \"explorer.exe\", \"attacker\", \"explorer.exe\", \"suspicious-sha256\""
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\", \"benign-sha256\""
-  ]
+  ],
+  "behavioral": true
 }

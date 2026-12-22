@@ -3,9 +3,20 @@
   "table": "SQLSecurityAuditEvents",
   "schema": "(ApplicationName:string, ClientIp:string, DatabaseName:string, LogicalServerName:string, ServerPrincipalName:string, Succeeded:bool, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"suspicious-applicationname\", \"203.0.113.10\", \"suspicious-databasename\", \"suspicious-logicalservername\", \"suspicious-serverprincipalname\", false, datetime(2026-01-01T10:00:00Z)"
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:00Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:01Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:02Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:03Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:04Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:05Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:06Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:07Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:08Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", false, datetime(2026-01-01T10:00:09Z)",
+    "\"sqlcmd\", \"198.51.100.77\", \"FinanceDB\", \"sql-prod-01\", \"sa\", true, datetime(2026-01-01T10:02:00Z)"
   ],
   "negative_rows": [
-    "\"benign-applicationname\", \"192.0.2.20\", \"benign-databasename\", \"benign-logicalservername\", \"benign-serverprincipalname\", false, datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"SSMS\", \"203.0.113.10\", \"FinanceDB\", \"sql-prod-01\", \"dba_admin\", true, datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,10 @@
   "table": "MicrosoftAzureBastionAuditLogs",
   "schema": "(ClientIpAddress:string, OperationName:string, TargetResourceId:string, TargetVMIPAddress:string, TimeGenerated:datetime, UserEmail:string, UserName:string)",
   "positive_rows": [
-    "\"203.0.113.10\", \"Add member to role\", \"suspicious-targetresourceid\", \"suspicious-targetvmipaddress\", datetime(2026-01-01T10:00:00Z), \"suspicious-useremail\", \"attacker\""
+    "\"198.51.100.77\", \"Connect\", \"/subscriptions/sub-1/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/vm-01\", \"10.10.5.20\", datetime(2026-01-01T10:00:00Z), \"admin@contoso.com\", \"admin\""
   ],
   "negative_rows": [
-    "\"192.0.2.20\", \"BenignOperation\", \"benign-targetresourceid\", \"benign-targetvmipaddress\", datetime(2026-01-01T10:05:00Z), \"benign-useremail\", \"benign.user\""
-  ]
+    "\"203.0.113.10\", \"Connect\", \"/subscriptions/sub-1/resourceGroups/rg-prod/providers/Microsoft.Compute/virtualMachines/vm-01\", \"10.10.5.20\", datetime(2026-01-01T10:05:00Z), \"admin@contoso.com\", \"admin\""
+  ],
+  "behavioral": true
 }

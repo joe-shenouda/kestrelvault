@@ -3,9 +3,10 @@
   "table": "DeviceLogonEvents",
   "schema": "(AccountName:string, ActionType:string, DeviceName:string, LogonType:string, RemoteIP:string, Timestamp:datetime)",
   "positive_rows": [
-    "\"attacker\", \"LogonSuccess\", \"wkst-01\", \"RemoteInteractive\", \"203.0.113.10\", datetime(2026-01-01T10:00:00Z)"
+    "\"compromised_admin\", \"LogonSuccess\", \"srv-sql-01.contoso.local\", \"RemoteInteractive\", \"198.51.100.77\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
-    "\"benign.user\", \"LogonSuccess\", \"wkst-benign\", \"Interactive\", \"192.0.2.20\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"itadmin\", \"LogonSuccess\", \"srv-sql-01.contoso.local\", \"RemoteInteractive\", \"203.0.113.10\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

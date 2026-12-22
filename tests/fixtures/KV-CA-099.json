@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"dNSName=app.contoso.com\", \"benign-cacertificatehash\", \"benign-certificatedatabasehash\", \"APP01\", 99, \"192.0.2.20\", \"New\", \"benign-subjectkeyidentifier\", \"benign.user\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }
