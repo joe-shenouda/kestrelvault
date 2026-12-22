@@ -3,9 +3,10 @@
   "table": "DeviceProcessEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, FolderPath:string, ProcessCommandLine:string, InitiatingProcessFileName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"reg.exe\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"hklm\\\\\\\\sam\", \"explorer.exe\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"reg.exe\", \"C:\\\\Windows\\\\System32\\\\reg.exe\", \"reg.exe save HKLM\\\\SAM C:\\\\Windows\\\\Temp\\\\sam.hiv /y\", \"cmd.exe\", \"cmd.exe /c reg save\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.user\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"notepad.exe readme.txt\", \"explorer.exe\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.admin\", \"reg.exe\", \"C:\\\\Windows\\\\System32\\\\reg.exe\", \"reg.exe query HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\", \"powershell.exe\", \"powershell.exe -File inventory.ps1\""
+  ],
+  "behavioral": true
 }

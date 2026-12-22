@@ -3,9 +3,12 @@
   "table": "DeviceFileEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"powershell.exe\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"explorer.exe\", \"attacker\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"srv-file-01\", \"FileCreated\", \"README_DECRYPT.txt\", \"C:\\\\Shares\\\\Finance\", \"locker.exe\", \"svc_backup\", \"C:\\\\ProgramData\\\\locker.exe --encrypt\"",
+    "datetime(2026-01-01T10:00:05Z), \"srv-file-01\", \"FileCreated\", \"README_DECRYPT.txt\", \"C:\\\\Shares\\\\HR\", \"locker.exe\", \"svc_backup\", \"C:\\\\ProgramData\\\\locker.exe --encrypt\"",
+    "datetime(2026-01-01T10:00:10Z), \"srv-file-01\", \"FileCreated\", \"HOW_TO_RESTORE.html\", \"C:\\\\Shares\\\\Legal\", \"locker.exe\", \"svc_backup\", \"C:\\\\ProgramData\\\\locker.exe --encrypt\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"wkst-dev-01\", \"FileCreated\", \"README.txt\", \"C:\\\\Projects\\\\demo\", \"code.exe\", \"dev.user\", \"code.exe\""
+  ],
+  "behavioral": true
 }

