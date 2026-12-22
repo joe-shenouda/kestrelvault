@@ -3,7 +3,7 @@
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Exfiltration
 - **Techniques:** T1490
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Near-real-time detection of commands deleting Windows Volume Shadow Copies prior to ransomware encryption.

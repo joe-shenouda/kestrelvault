@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1609
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Interactive Shell Exec Invoked Across Multiple AKS Pods. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

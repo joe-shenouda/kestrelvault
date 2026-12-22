@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1021
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Single Account Authenticating to Unusual Host Count. Analyzes IdentityLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Single Account Authenticating to Unusual Host Count. Analyzes IdentityLogonEvent
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `IdentityLogonEvents`
-- **Entity mappings:** Account:FullName -> `AccountName`, Host:HostName -> `DeviceName`
+- **Entity mappings:** Account:Name -> `AccountName`, Host:HostName -> `DeviceName`
 
 ## Detection Query (KQL)
 ```kql

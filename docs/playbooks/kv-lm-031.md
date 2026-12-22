@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1021
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Cloud Admin Account Triggering On-Premises Arc Command. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

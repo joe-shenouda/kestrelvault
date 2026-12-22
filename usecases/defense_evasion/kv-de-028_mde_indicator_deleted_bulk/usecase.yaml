@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - DefenseEvasion
+techniques:
+- T1562.001
+- T1485
+deployment_tier: tuning_required
 required_data_connectors:
 - Microsoft Defender for Cloud Apps
 tables:

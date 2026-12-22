@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1053.005, T1484.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Group Policy Modified to Push Immediate Scheduled Task. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

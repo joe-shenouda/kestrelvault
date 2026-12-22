@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1572, T1021.004
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 SSH Client Establishing Local Port Forward to Server. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ SSH Client Establishing Local Port Forward to Server. Analyzes DeviceProcessEven
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

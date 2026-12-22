@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1555.006, T1562.008
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Azure Key Vault Diagnostic Settings Removed. Analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Exfiltration
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1530
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 High-Volume Blob Exfiltration to Untrusted External IP. Analyzes StorageBlobLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

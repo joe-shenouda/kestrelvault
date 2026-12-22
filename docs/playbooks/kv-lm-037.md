@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1021.002, T1570
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Directory Host Enumeration Followed by SMB Admin Mount. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Directory Host Enumeration Followed by SMB Admin Mount. Analyzes DeviceProcessEv
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR, Windows Security Events via AMA
 - **Tables:** `DeviceProcessEvents`, `SecurityEvent`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

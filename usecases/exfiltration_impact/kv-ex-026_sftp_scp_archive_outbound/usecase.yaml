@@ -9,6 +9,9 @@ rule_kind: NRT
 severity: High
 tactics:
 - Exfiltration
+techniques:
+- T1048.002
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Defender XDR
 tables:
@@ -26,7 +29,7 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []

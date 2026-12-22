@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1550.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Single Source Triggering NTLM Admin Logons Across Fleet. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Single Source Triggering NTLM Admin Logons Across Fleet. Analyzes DeviceLogonEve
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceLogonEvents`
-- **Entity mappings:** IP:Address -> `RemoteIP`, Account:FullName -> `AccountName`
+- **Entity mappings:** IP:Address -> `RemoteIP`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

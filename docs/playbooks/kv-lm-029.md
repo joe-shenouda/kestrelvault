@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1611
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Privileged Host-Namespace Pod Deployed in AKS Cluster. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

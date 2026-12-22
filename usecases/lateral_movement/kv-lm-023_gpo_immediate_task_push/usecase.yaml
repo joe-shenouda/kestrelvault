@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - LateralMovement
+techniques:
+- T1053.005
+- T1484.001
+deployment_tier: standard
 required_data_connectors:
 - Windows Security Events via AMA
 tables:

@@ -11,29 +11,157 @@
     "Exfiltration": 50
   },
   "techniques": {
-    "T1003.001": 1,
+    "T1003.001": 3,
+    "T1003.002": 4,
+    "T1003.003": 2,
     "T1003.006": 1,
-    "T1047": 1,
+    "T1003.008": 1,
+    "T1014": 2,
+    "T1021": 6,
+    "T1021.001": 8,
+    "T1021.002": 8,
+    "T1021.003": 2,
+    "T1021.004": 3,
+    "T1021.005": 1,
+    "T1021.006": 6,
+    "T1021.007": 3,
+    "T1027": 3,
+    "T1036.005": 1,
+    "T1037.001": 1,
+    "T1047": 3,
+    "T1048.001": 1,
+    "T1048.002": 1,
+    "T1048.003": 3,
+    "T1052.001": 1,
+    "T1053.003": 1,
+    "T1053.005": 3,
+    "T1055.012": 1,
+    "T1056.002": 1,
+    "T1059": 18,
+    "T1059.001": 3,
     "T1059.004": 1,
-    "T1098": 3,
-    "T1098.001": 1,
-    "T1098.003": 1,
-    "T1105": 1,
-    "T1114.003": 2,
-    "T1490": 1,
-    "T1528": 2,
+    "T1070.001": 1,
+    "T1070.003": 1,
+    "T1070.006": 1,
+    "T1072": 3,
+    "T1078": 4,
+    "T1078.004": 40,
+    "T1090": 1,
+    "T1091": 1,
+    "T1098": 21,
+    "T1098.001": 13,
+    "T1098.002": 2,
+    "T1098.003": 22,
+    "T1098.004": 1,
+    "T1098.005": 5,
+    "T1105": 4,
+    "T1110.001": 9,
+    "T1110.003": 14,
+    "T1110.004": 1,
+    "T1112": 1,
+    "T1114.002": 3,
+    "T1114.003": 6,
+    "T1115": 1,
+    "T1127.001": 1,
+    "T1133": 3,
+    "T1136.001": 2,
+    "T1136.003": 1,
+    "T1137.001": 1,
+    "T1137.006": 1,
+    "T1140": 1,
+    "T1176": 2,
+    "T1190": 14,
+    "T1195.002": 2,
+    "T1197": 2,
+    "T1202": 2,
+    "T1204.002": 11,
+    "T1213": 2,
+    "T1213.003": 2,
+    "T1218.001": 1,
+    "T1218.003": 1,
+    "T1218.004": 1,
+    "T1218.005": 1,
+    "T1218.007": 3,
+    "T1218.010": 1,
+    "T1218.011": 1,
+    "T1219": 12,
+    "T1220": 1,
+    "T1484.001": 1,
+    "T1484.002": 6,
+    "T1485": 12,
+    "T1486": 4,
+    "T1489": 2,
+    "T1490": 6,
+    "T1496": 1,
+    "T1525": 1,
+    "T1528": 24,
+    "T1530": 7,
+    "T1537": 1,
+    "T1539": 2,
+    "T1543.001": 1,
     "T1543.002": 1,
+    "T1543.003": 3,
+    "T1543.004": 1,
     "T1546.003": 1,
+    "T1546.004": 1,
+    "T1546.007": 2,
+    "T1546.008": 1,
+    "T1546.010": 1,
+    "T1546.012": 1,
+    "T1546.013": 1,
     "T1546.015": 1,
-    "T1550.001": 1,
-    "T1550.004": 1,
-    "T1553.001": 1,
-    "T1555.006": 1,
-    "T1556.006": 1,
-    "T1558.003": 1,
-    "T1562.001": 2,
-    "T1566.002": 1,
-    "T1567": 1
+    "T1547": 1,
+    "T1547.001": 3,
+    "T1547.003": 1,
+    "T1547.004": 1,
+    "T1547.005": 1,
+    "T1547.009": 1,
+    "T1547.010": 1,
+    "T1547.015": 1,
+    "T1548.002": 1,
+    "T1550.001": 16,
+    "T1550.002": 3,
+    "T1550.004": 2,
+    "T1552": 7,
+    "T1552.001": 19,
+    "T1552.004": 4,
+    "T1552.005": 1,
+    "T1553.001": 2,
+    "T1555.001": 1,
+    "T1555.003": 2,
+    "T1555.004": 3,
+    "T1555.006": 6,
+    "T1556.006": 2,
+    "T1557.001": 2,
+    "T1558": 1,
+    "T1558.001": 4,
+    "T1558.003": 4,
+    "T1558.004": 1,
+    "T1560.001": 2,
+    "T1562.001": 47,
+    "T1562.002": 2,
+    "T1562.004": 1,
+    "T1562.007": 3,
+    "T1562.008": 10,
+    "T1563.002": 2,
+    "T1564.002": 1,
+    "T1564.004": 1,
+    "T1566.001": 4,
+    "T1566.002": 20,
+    "T1567": 1,
+    "T1567.002": 7,
+    "T1569.002": 2,
+    "T1570": 10,
+    "T1572": 8,
+    "T1574.002": 2,
+    "T1574.006": 1,
+    "T1574.012": 1,
+    "T1584.002": 1,
+    "T1609": 1,
+    "T1610": 1,
+    "T1611": 2,
+    "T1621": 5,
+    "T1649": 6
   },
   "platforms": {
     "sentinel": 229,
@@ -44,6 +172,11 @@
     "Scheduled": 339,
     "NRT": 171
   },
+  "deploymentTiers": {
+    "core": 87,
+    "standard": 321,
+    "tuning_required": 102
+  },
   "rules": [
     {
       "id": "KV-CA-001",
@@ -53,12 +186,17 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess",
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.004",
+        "T1528",
+        "T1003.002"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -79,11 +217,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1621",
+        "T1003.002"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -102,6 +244,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
@@ -128,11 +271,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -153,11 +300,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1621"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -176,11 +326,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -199,11 +353,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1621"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -222,11 +379,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -245,11 +405,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -270,11 +433,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AADNonInteractiveUserSignInLogs"
       ],
@@ -293,11 +459,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -316,11 +485,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1556.006"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -341,11 +513,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -366,11 +542,16 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528",
+        "T1562.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -391,11 +572,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -416,11 +601,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1621"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -439,11 +627,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -464,11 +655,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -489,11 +684,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -514,11 +713,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -539,11 +742,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -564,11 +771,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1539"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -589,11 +799,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1621"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -612,11 +825,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -635,11 +852,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528"
+      ],
       "tables": [
         "AuditLogs",
         "SigninLogs"
@@ -659,11 +880,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -684,11 +908,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -709,11 +936,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -732,11 +962,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -755,11 +988,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "AADServicePrincipalSignInLogs"
       ],
@@ -778,11 +1014,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -801,11 +1040,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -824,11 +1066,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -847,11 +1092,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003",
+        "T1098.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -870,11 +1119,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -893,11 +1145,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -918,11 +1173,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -941,11 +1199,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -966,11 +1227,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -991,11 +1255,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552"
+      ],
       "tables": [
         "CommonSecurityLog"
       ],
@@ -1014,11 +1281,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -1039,11 +1309,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003",
+        "T1021.001"
+      ],
       "tables": [
         "CommonSecurityLog"
       ],
@@ -1062,11 +1336,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552"
+      ],
       "tables": [
         "Syslog"
       ],
@@ -1085,11 +1362,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SQLSecurityAuditEvents"
       ],
@@ -1108,11 +1388,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -1133,11 +1416,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -1156,11 +1442,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -1181,11 +1470,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003",
+        "T1562.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -1206,11 +1499,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SecurityEvent",
         "SigninLogs"
@@ -1231,11 +1527,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001",
+        "T1098.003"
+      ],
       "tables": [
         "ApiManagementGatewayLogs"
       ],
@@ -1254,11 +1554,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.003"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1277,6 +1580,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
@@ -1302,11 +1606,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1325,11 +1632,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1348,11 +1658,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1371,11 +1684,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.004"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1394,11 +1710,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.004"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1417,11 +1736,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.003"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1440,11 +1762,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1539"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1463,11 +1788,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.004"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1486,11 +1814,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1509,11 +1840,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1532,11 +1866,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1555,11 +1892,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.008"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1578,11 +1918,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1601,11 +1944,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1624,11 +1970,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1647,11 +1997,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1056.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1670,11 +2023,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1014"
+      ],
       "tables": [
         "DeviceImageLoadEvents"
       ],
@@ -1693,11 +2049,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552",
+        "T1003.001",
+        "T1112"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -1716,11 +2077,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1739,11 +2103,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1762,11 +2129,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -1785,11 +2155,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1115"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1808,11 +2181,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.004",
+        "T1021.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -1831,11 +2208,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.003"
+      ],
       "tables": [
         "IdentityLogonEvents"
       ],
@@ -1856,11 +2236,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.003"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -1879,11 +2262,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.004"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -1902,6 +2288,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
@@ -1929,11 +2316,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1649"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -1952,11 +2342,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1649"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -1975,6 +2368,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess",
@@ -2002,11 +2396,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2025,11 +2422,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1649",
+        "T1550.002"
+      ],
       "tables": [
         "W3CIISLog"
       ],
@@ -2048,11 +2449,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2071,11 +2475,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2094,11 +2501,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -2117,11 +2527,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.003"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2140,11 +2553,16 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1557.001",
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2163,11 +2581,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1557.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2186,11 +2607,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2209,11 +2633,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2232,11 +2659,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.004",
+        "T1649"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -2255,11 +2686,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2278,6 +2712,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess",
@@ -2305,11 +2740,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1649"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2328,11 +2766,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2351,11 +2792,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.002",
+        "T1562.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2374,11 +2819,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1649"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2397,11 +2845,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1558.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -2420,11 +2871,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.006"
+      ],
       "tables": [
         "AzureDiagnostics"
       ],
@@ -2445,11 +2899,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.005"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -2468,6 +2925,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "CredentialAccess",
@@ -2499,11 +2957,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2522,11 +2983,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2545,11 +3009,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -2568,11 +3035,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001",
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2591,11 +3062,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -2614,11 +3088,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.006"
+      ],
       "tables": [
         "AzureDiagnostics"
       ],
@@ -2639,11 +3116,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.006",
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity",
         "AzureDiagnostics"
@@ -2664,11 +3145,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2687,11 +3171,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2710,11 +3197,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2733,11 +3223,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2756,11 +3249,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1213"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -2779,11 +3275,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1213",
+        "T1566.002"
+      ],
       "tables": [
         "MicrosoftGraphActivityLogs"
       ],
@@ -2802,11 +3302,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.002"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -2825,11 +3328,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -2848,11 +3354,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2871,11 +3380,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "CredentialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -2894,6 +3406,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
@@ -2919,11 +3432,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -2942,11 +3458,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1070.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -2965,11 +3484,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -2988,11 +3510,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.007",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3011,11 +3537,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3034,11 +3563,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1574.002",
+        "T1218.011"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3057,11 +3590,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.010"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3080,11 +3616,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1140",
+        "T1105"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3103,11 +3643,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1070.006"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3126,11 +3669,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.004"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3149,11 +3695,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059.001",
+        "T1027"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3172,11 +3722,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1036.005"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3195,11 +3748,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1055.012"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3218,11 +3774,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1014"
+      ],
       "tables": [
         "DeviceImageLoadEvents"
       ],
@@ -3241,11 +3800,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1070.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3264,11 +3826,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1553.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3287,11 +3852,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3310,11 +3878,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1548.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3333,11 +3904,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1220",
+        "T1047"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3356,11 +3931,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3381,11 +3959,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3406,11 +3987,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -3429,11 +4013,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3452,11 +4040,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3475,11 +4066,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.006",
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3498,11 +4093,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -3521,11 +4119,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1485"
+      ],
       "tables": [
         "CloudAppEvents"
       ],
@@ -3544,11 +4146,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002",
+        "T1562.001"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -3567,11 +4173,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002",
+        "T1562.001"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -3590,11 +4200,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "SecurityAlert"
       ],
@@ -3613,11 +4226,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3636,11 +4252,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3659,11 +4278,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190",
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3682,11 +4305,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.007"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3705,11 +4331,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -3728,11 +4357,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -3751,11 +4383,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -3774,11 +4409,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -3797,11 +4435,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -3820,11 +4461,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1197"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3843,11 +4487,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1564.004"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3866,11 +4513,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1127.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3889,11 +4539,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.004"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3912,11 +4565,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3935,11 +4591,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1202"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3958,11 +4617,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1202"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -3981,11 +4643,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4004,11 +4669,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1611"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4027,11 +4695,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "DefenseEvasion"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1090"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -4050,6 +4721,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
@@ -4075,11 +4747,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1490"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4098,11 +4773,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1490"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4121,11 +4799,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1486"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -4144,11 +4825,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4167,11 +4851,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1560.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4190,11 +4877,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -4213,11 +4903,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.002"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -4236,11 +4929,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "StorageBlobLogs"
       ],
@@ -4261,11 +4957,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1490"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4284,11 +4983,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1490"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4307,11 +5009,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4330,11 +5035,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1537"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4353,11 +5061,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1555.006",
+        "T1490"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4376,11 +5088,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4399,11 +5114,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1048.001"
+      ],
       "tables": [
         "DnsEvents"
       ],
@@ -4422,11 +5140,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1560.001",
+        "T1048.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4445,11 +5167,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4468,11 +5193,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1052.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -4491,11 +5219,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4514,11 +5245,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -4537,11 +5271,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001",
+        "T1114.002"
+      ],
       "tables": [
         "MicrosoftGraphActivityLogs"
       ],
@@ -4560,11 +5298,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "PowerBIActivity"
       ],
@@ -4583,11 +5324,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1213.003"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -4606,11 +5350,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1213.003"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -4629,11 +5376,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1048.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4652,11 +5402,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4675,11 +5428,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4698,11 +5454,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4721,11 +5480,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4744,11 +5506,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1489"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4767,11 +5532,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1486"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -4790,11 +5558,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "StorageBlobLogs"
       ],
@@ -4813,11 +5584,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -4836,11 +5610,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "IntuneAuditLogs"
       ],
@@ -4859,11 +5636,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -4882,11 +5662,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001",
+        "T1485"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -4905,11 +5689,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -4928,11 +5715,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -4951,11 +5741,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.001",
+        "T1048.003"
+      ],
       "tables": [
         "EmailAttachmentInfo",
         "EmailEvents"
@@ -4975,11 +5769,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1567.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -4998,11 +5795,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1048.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -5021,11 +5821,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.001"
+      ],
       "tables": [
         "MicrosoftGraphActivityLogs"
       ],
@@ -5044,11 +5847,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1486"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -5067,11 +5873,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1489"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -5090,11 +5899,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -5113,11 +5925,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1485"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -5136,11 +5951,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1486"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -5159,11 +5977,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1530"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -5184,11 +6005,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Exfiltration"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1496"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -5207,11 +6031,16 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004",
+        "T1562.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5232,11 +6061,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1003.002",
+        "T1562.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5257,11 +6090,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5282,11 +6118,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5307,11 +6146,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5332,11 +6174,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5357,11 +6202,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5382,11 +6230,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "IdentityInfo",
         "SigninLogs"
@@ -5406,11 +6257,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5431,11 +6285,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5456,11 +6313,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5481,11 +6341,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5506,11 +6369,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5532,11 +6398,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5557,11 +6426,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5580,11 +6452,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5603,11 +6478,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5628,11 +6506,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5651,11 +6532,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5676,11 +6560,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5701,11 +6588,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -5726,11 +6617,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -5751,11 +6646,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -5776,11 +6675,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5799,11 +6702,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5824,11 +6730,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5849,11 +6758,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -5872,11 +6784,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5895,11 +6811,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5920,11 +6839,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -5945,6 +6867,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess",
@@ -5974,11 +6897,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AADServicePrincipalSignInLogs"
       ],
@@ -6000,11 +6926,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AADServicePrincipalSignInLogs"
       ],
@@ -6023,11 +6952,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AADManagedIdentitySignInLogs"
       ],
@@ -6046,11 +6978,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -6071,11 +7006,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -6094,11 +7033,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1528",
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -6117,11 +7060,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AADServicePrincipalSignInLogs"
       ],
@@ -6140,11 +7086,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.003"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -6165,11 +7114,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "tables": [
         "AuditLogs",
         "SigninLogs"
@@ -6189,11 +7141,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "SigninLogs",
         "UrlClickEvents"
@@ -6214,11 +7169,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "UrlClickEvents"
       ],
@@ -6237,11 +7195,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailPostDeliveryEvents",
         "UrlClickEvents"
@@ -6261,11 +7222,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6284,11 +7248,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.001"
+      ],
       "tables": [
         "EmailAttachmentInfo"
       ],
@@ -6307,6 +7274,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
@@ -6332,11 +7300,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "MessageEvents"
       ],
@@ -6355,11 +7326,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents",
         "EmailUrlInfo"
@@ -6379,11 +7353,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "UrlClickEvents"
       ],
@@ -6402,11 +7379,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6425,11 +7405,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6450,11 +7433,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents",
         "EmailUrlInfo"
@@ -6474,11 +7460,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -6497,11 +7486,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6520,11 +7512,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6543,11 +7538,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.001"
+      ],
       "tables": [
         "EmailAttachmentInfo",
         "EmailEvents"
@@ -6567,11 +7565,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents",
         "EmailUrlInfo"
@@ -6591,11 +7592,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents",
         "EmailUrlInfo"
@@ -6615,11 +7619,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078"
+      ],
       "tables": [
         "EmailEvents",
         "EmailUrlInfo"
@@ -6639,11 +7646,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.002"
+      ],
       "tables": [
         "EmailEvents"
       ],
@@ -6662,11 +7672,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6685,11 +7699,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6708,11 +7726,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6731,11 +7753,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6754,11 +7780,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6777,11 +7807,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -6800,11 +7835,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.005"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6823,11 +7861,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.007"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6846,11 +7887,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6869,11 +7914,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6892,11 +7941,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1566.001",
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6915,11 +7969,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6938,11 +7996,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -6961,11 +8022,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1204.002",
+        "T1059"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -6984,11 +8049,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1091"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7007,11 +8075,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1105"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7030,11 +8101,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1105"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7053,11 +8127,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7076,6 +8153,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
@@ -7101,6 +8179,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
@@ -7127,11 +8206,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7150,11 +8232,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7173,11 +8258,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7196,11 +8284,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -7219,11 +8311,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7242,11 +8337,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7265,11 +8363,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7288,11 +8389,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7311,11 +8415,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7334,11 +8441,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1133"
+      ],
       "tables": [
         "DeviceLogonEvents"
       ],
@@ -7357,11 +8467,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1133"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7380,11 +8493,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7403,11 +8519,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7426,11 +8545,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7449,11 +8571,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7472,11 +8597,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1218.007",
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7495,11 +8624,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7518,11 +8650,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7541,11 +8676,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.006"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -7564,11 +8703,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7587,11 +8729,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "StorageBlobLogs"
       ],
@@ -7610,11 +8755,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "StorageBlobLogs"
       ],
@@ -7635,11 +8783,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "AGWAccessLogs"
       ],
@@ -7658,11 +8809,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "SQLSecurityAuditEvents"
       ],
@@ -7683,11 +8837,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.007",
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -7706,11 +8864,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "AppServiceHTTPLogs"
       ],
@@ -7731,11 +8892,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -7754,11 +8918,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -7777,11 +8944,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "ContainerRegistryRepositoryEvents"
       ],
@@ -7802,11 +8972,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190",
+        "T1098.003"
+      ],
       "tables": [
         "ApiManagementGatewayLogs"
       ],
@@ -7825,11 +8999,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190",
+        "T1562.001"
+      ],
       "tables": [
         "FunctionAppLogs"
       ],
@@ -7848,11 +9026,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -7871,11 +9052,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -7894,11 +9078,16 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528",
+        "T1098.001"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -7919,11 +9108,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1195.002"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -7942,11 +9134,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1078"
+      ],
       "tables": [
         "CommonSecurityLog"
       ],
@@ -7965,11 +9160,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "CommonSecurityLog"
       ],
@@ -7988,11 +9186,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1110.001"
+      ],
       "tables": [
         "Syslog"
       ],
@@ -8011,11 +9212,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1133",
+        "T1562.001"
+      ],
       "tables": [
         "MicrosoftAzureBastionAuditLogs"
       ],
@@ -8036,11 +9241,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "InitialAccess"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1190"
+      ],
       "tables": [
         "AGWAccessLogs"
       ],
@@ -8059,11 +9267,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1569.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8082,6 +9294,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
@@ -8107,11 +9320,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.006"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8130,11 +9346,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8153,11 +9373,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1053.005"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8176,11 +9399,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1543.003",
+        "T1569.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8199,11 +9427,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8222,11 +9453,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.001",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -8245,11 +9480,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1563.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8268,11 +9506,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.004"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -8291,11 +9533,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8314,11 +9561,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8337,11 +9588,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059.001",
+        "T1027",
+        "T1047"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8360,11 +9616,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.006"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8383,11 +9642,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001",
+        "T1021.001",
+        "T1563.002"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8406,11 +9670,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8429,11 +9696,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572",
+        "T1546.007"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8452,11 +9723,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1572",
+        "T1021.004"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8475,11 +9750,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.006"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -8498,11 +9777,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "IdentityLogonEvents"
       ],
@@ -8521,11 +9803,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.002"
+      ],
       "tables": [
         "DeviceLogonEvents"
       ],
@@ -8544,11 +9829,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1072"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8567,11 +9855,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1053.005",
+        "T1484.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -8590,11 +9882,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1072"
+      ],
       "tables": [
         "IntuneAuditLogs"
       ],
@@ -8613,11 +9908,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -8636,11 +9934,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.007"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -8659,11 +9960,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.001"
+      ],
       "tables": [
         "MicrosoftAzureBastionAuditLogs"
       ],
@@ -8682,11 +9986,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1609"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -8705,11 +10012,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1611"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -8728,11 +10038,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.007"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -8751,11 +10064,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -8776,11 +10092,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "SQLSecurityAuditEvents"
       ],
@@ -8799,11 +10118,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "SQLSecurityAuditEvents"
       ],
@@ -8822,11 +10144,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.005"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -8845,11 +10171,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1219"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8868,11 +10197,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceEvents"
       ],
@@ -8891,11 +10224,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents",
         "SecurityEvent"
@@ -8916,11 +10253,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.001"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -8939,11 +10279,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.004",
+        "T1021.004"
+      ],
       "tables": [
         "DeviceLogonEvents"
       ],
@@ -8962,11 +10306,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1072"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -8985,11 +10332,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.006"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -9008,11 +10358,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -9031,11 +10384,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -9054,11 +10411,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "SigninLogs"
       ],
@@ -9077,11 +10437,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001",
+        "T1021.007"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -9100,11 +10464,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.006"
+      ],
       "tables": [
         "W3CIISLog"
       ],
@@ -9123,11 +10490,15 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.002",
+        "T1570"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -9146,11 +10517,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -9169,11 +10543,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "DeviceNetworkEvents"
       ],
@@ -9192,11 +10569,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "LateralMovement"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.001"
+      ],
       "tables": [
         "DeviceLogonEvents"
       ],
@@ -9217,11 +10597,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9240,11 +10623,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9263,11 +10649,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9286,11 +10675,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.005",
+        "T1562.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9311,11 +10704,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9334,11 +10730,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9357,11 +10756,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001",
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9380,6 +10783,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -9407,11 +10811,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9430,11 +10837,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9453,11 +10863,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9476,11 +10889,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9499,11 +10915,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1136.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9522,11 +10941,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9545,11 +10967,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.005"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9568,11 +10993,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.005"
+      ],
       "tables": [
         "AuditLogs",
         "SigninLogs"
@@ -9592,11 +11020,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9615,11 +11046,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -9638,11 +11072,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9661,11 +11098,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1136.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9684,11 +11124,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.005"
+      ],
       "tables": [
         "AuditLogs",
         "SigninLogs"
@@ -9708,11 +11151,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9731,11 +11177,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "tuning_required",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.005"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9756,11 +11205,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9779,11 +11231,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9802,11 +11257,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9825,11 +11283,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9848,11 +11309,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9871,11 +11335,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -9894,11 +11361,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "SecurityEvent"
       ],
@@ -9917,11 +11387,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -9940,11 +11413,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.002"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -9963,6 +11439,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -9988,11 +11465,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10011,11 +11491,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.002"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10034,6 +11517,7 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -10060,11 +11544,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1137.006"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10083,11 +11570,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10106,11 +11596,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10129,11 +11622,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -10152,11 +11648,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10175,11 +11674,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "AuditLogs"
       ],
@@ -10198,11 +11700,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10221,11 +11726,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10244,11 +11752,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1176"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10267,11 +11778,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10290,11 +11804,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10313,11 +11830,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10336,11 +11856,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "PowerPlatformAdminActivity"
       ],
@@ -10359,11 +11882,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "MicrosoftGraphActivityLogs"
       ],
@@ -10382,11 +11908,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "PowerPlatformAdminActivity"
       ],
@@ -10405,11 +11934,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10428,11 +11960,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10451,11 +11986,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10474,11 +12012,14 @@
       "status": "production",
       "platform": "m365_with_sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1114.003"
+      ],
       "tables": [
         "OfficeActivity"
       ],
@@ -10497,11 +12038,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1053.005"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -10520,11 +12064,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1543.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -10543,11 +12090,16 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.001",
+        "T1059.001",
+        "T1027"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10566,11 +12118,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -10589,6 +12144,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -10614,11 +12170,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1136.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -10637,11 +12196,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.013"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -10660,6 +12222,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -10685,11 +12248,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.012"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10708,11 +12274,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.004"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10731,11 +12300,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1574.002"
+      ],
       "tables": [
         "DeviceImageLoadEvents"
       ],
@@ -10754,11 +12326,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1197"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -10777,11 +12352,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.005"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10800,11 +12378,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.010"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10823,11 +12404,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1543.003"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10846,11 +12430,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1176"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -10869,11 +12456,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1137.001"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -10892,11 +12482,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.001"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10915,11 +12508,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.007",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10938,11 +12535,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.010"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10961,11 +12561,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1574.012"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -10984,11 +12587,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1037.001"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -11007,11 +12613,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.004"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -11030,11 +12639,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1053.003"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -11053,6 +12665,7 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -11078,11 +12691,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.004",
+        "T1562.001"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -11101,11 +12718,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1574.006"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -11124,11 +12744,15 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1543.001",
+        "T1543.004"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -11147,11 +12771,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.015"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -11170,11 +12797,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1021.001"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -11193,11 +12823,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1564.002"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -11216,11 +12849,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1546.008"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -11239,11 +12875,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.003"
+      ],
       "tables": [
         "DeviceRegistryEvents"
       ],
@@ -11262,11 +12901,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547"
+      ],
       "tables": [
         "DeviceProcessEvents"
       ],
@@ -11285,11 +12927,14 @@
       "status": "production",
       "platform": "m365",
       "rule_kind": "NRT",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1547.009"
+      ],
       "tables": [
         "DeviceFileEvents"
       ],
@@ -11308,11 +12953,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11333,11 +12981,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11356,11 +13007,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11379,11 +13033,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11402,11 +13059,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11425,11 +13085,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11448,11 +13111,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11473,11 +13139,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11496,11 +13165,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1484.002"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11519,11 +13191,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11542,11 +13217,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11565,11 +13243,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11588,11 +13269,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11611,6 +13295,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -11636,11 +13321,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1610"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -11659,11 +13347,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AKSAudit"
       ],
@@ -11682,11 +13373,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1525"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11705,11 +13399,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11728,11 +13425,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.003"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11751,11 +13451,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.007"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11774,11 +13477,15 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1552.004",
+        "T1098"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11797,6 +13504,7 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "core",
       "severity": "High",
       "tactics": [
         "Persistence"
@@ -11824,11 +13532,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.008"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11847,11 +13558,16 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1550.001",
+        "T1528",
+        "T1098.001"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -11870,11 +13586,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1195.002"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -11893,11 +13612,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1098.001"
+      ],
       "tables": [
         "AzureDevOpsAuditing"
       ],
@@ -11916,11 +13638,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11939,11 +13664,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1584.002"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11962,11 +13690,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "High",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],
@@ -11985,11 +13716,14 @@
       "status": "production",
       "platform": "sentinel",
       "rule_kind": "Scheduled",
+      "deployment_tier": "standard",
       "severity": "Medium",
       "tactics": [
         "Persistence"
       ],
-      "techniques": [],
+      "techniques": [
+        "T1562.001"
+      ],
       "tables": [
         "AzureActivity"
       ],

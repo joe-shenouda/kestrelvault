@@ -11,6 +11,7 @@ tactics:
 - Exfiltration
 techniques:
 - T1490
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

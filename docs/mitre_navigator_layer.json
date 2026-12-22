@@ -14,7 +14,7 @@
       "#2ec4b6"
     ],
     "minValue": 0,
-    "maxValue": 3
+    "maxValue": 47
   },
   "metadata": [
     {
@@ -45,8 +45,20 @@
   "techniques": [
     {
       "techniqueID": "T1003.001",
-      "score": 1,
-      "comment": "Covered by 1 rule(s): KV-CA-052",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-CA-052, KV-CA-070, KV-CA-071",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-CA-001, KV-CA-002, KV-CA-053, KV-IA-002",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.003",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-054, KV-CA-055",
       "enabled": true
     },
     {
@@ -56,9 +68,147 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1047",
+      "techniqueID": "T1003.008",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-LM-002",
+      "comment": "Covered by 1 rule(s): KV-CA-064",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1014",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-069, KV-DE-015",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-LM-020, KV-LM-031, KV-LM-032, KV-LM-033, KV-LM-044, KV-LM-048",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "score": 8,
+      "comment": "Covered by 8 rule(s): KV-CA-042, KV-CA-075, KV-LM-008, KV-LM-015, KV-LM-027, KV-LM-038, KV-LM-050, KV-PE-085",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 8,
+      "comment": "Covered by 8 rule(s): KV-CA-089, KV-LM-004, KV-LM-011, KV-LM-012, KV-LM-036, KV-LM-037, KV-LM-043, KV-LM-047",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.003",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-LM-007, KV-LM-042",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.004",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-LM-010, KV-LM-018, KV-LM-039",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.005",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-LM-034",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.006",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-IA-099, KV-LM-003, KV-LM-014, KV-LM-019, KV-LM-041, KV-LM-046",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.007",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-LM-026, KV-LM-030, KV-LM-045",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-DE-012, KV-LM-013, KV-PE-058",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1036.005",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-013",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1037.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-077",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1047",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-DE-020, KV-LM-002, KV-LM-013",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1048.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-EX-016",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1048.002",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-EX-026",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-EX-017, KV-EX-040, KV-EX-042",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1052.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-EX-019",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.003",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-079",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-LM-005, KV-LM-023, KV-PE-056",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1055.012",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-014",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1056.002",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-CA-068",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 18,
+      "comment": "Covered by 18 rule(s): KV-CA-107, KV-IA-061, KV-IA-062, KV-IA-063, KV-IA-064, KV-IA-065, KV-IA-066, KV-IA-069, KV-IA-070, KV-IA-071, KV-IA-072, KV-IA-074, KV-LM-025, KV-PE-091, KV-PE-093, KV-PE-094, KV-PE-096, KV-PE-097",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-DE-012, KV-LM-013, KV-PE-058",
       "enabled": true
     },
     {
@@ -68,45 +218,357 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1098",
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-003",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-016",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.006",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-010",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1072",
       "score": 3,
-      "comment": "Covered by 3 rule(s): KV-CA-082, KV-CA-095, KV-CA-103",
+      "comment": "Covered by 3 rule(s): KV-LM-022, KV-LM-024, KV-LM-040",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-IA-027, KV-IA-059, KV-IA-098, KV-IA-116",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 40,
+      "comment": "Covered by 40 rule(s): KV-CA-010, KV-CA-017, KV-CA-037, KV-CA-047, KV-CA-049, KV-CA-087, KV-IA-001, KV-IA-003, KV-IA-004, KV-IA-005, KV-IA-006, KV-IA-007, KV-IA-008, KV-IA-009, KV-IA-010, KV-IA-012, KV-IA-013, KV-IA-014, KV-IA-016, KV-IA-017, KV-IA-018, KV-IA-019, KV-IA-020, KV-IA-021, KV-IA-022, KV-IA-023, KV-IA-024, KV-IA-025, KV-IA-026, KV-IA-028, KV-IA-029, KV-IA-030, KV-IA-032, KV-IA-033, KV-IA-034, KV-IA-035, KV-IA-036, KV-IA-037, KV-IA-038, KV-IA-040",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1090",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-050",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1091",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-IA-075",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 21,
+      "comment": "Covered by 21 rule(s): KV-CA-082, KV-CA-095, KV-CA-103, KV-PE-006, KV-PE-026, KV-PE-038, KV-PE-043, KV-PE-044, KV-PE-046, KV-PE-047, KV-PE-049, KV-PE-050, KV-PE-051, KV-PE-052, KV-PE-053, KV-PE-095, KV-PE-102, KV-PE-103, KV-PE-106, KV-PE-108, KV-PE-111",
       "enabled": true
     },
     {
       "techniqueID": "T1098.001",
-      "score": 1,
-      "comment": "Covered by 1 rule(s): KV-PE-008",
+      "score": 13,
+      "comment": "Covered by 13 rule(s): KV-CA-009, KV-CA-034, KV-EX-022, KV-IA-114, KV-LM-015, KV-PE-001, KV-PE-007, KV-PE-008, KV-PE-019, KV-PE-029, KV-PE-042, KV-PE-114, KV-PE-116",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.002",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-PE-032, KV-PE-035",
       "enabled": true
     },
     {
       "techniqueID": "T1098.003",
+      "score": 22,
+      "comment": "Covered by 22 rule(s): KV-CA-050, KV-IA-110, KV-PE-002, KV-PE-007, KV-PE-009, KV-PE-010, KV-PE-011, KV-PE-012, KV-PE-017, KV-PE-022, KV-PE-024, KV-PE-028, KV-PE-030, KV-PE-039, KV-PE-040, KV-PE-041, KV-PE-092, KV-PE-098, KV-PE-100, KV-PE-101, KV-PE-104, KV-PE-109",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.004",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-PE-104",
+      "comment": "Covered by 1 rule(s): KV-PE-078",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098.005",
+      "score": 5,
+      "comment": "Covered by 5 rule(s): KV-PE-004, KV-PE-015, KV-PE-016, KV-PE-021, KV-PE-023",
       "enabled": true
     },
     {
       "techniqueID": "T1105",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-DE-009, KV-IA-076, KV-IA-077, KV-IA-080",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 9,
+      "comment": "Covered by 9 rule(s): KV-CA-030, KV-CA-033, KV-CA-041, KV-CA-044, KV-CA-046, KV-CA-050, KV-IA-015, KV-IA-104, KV-IA-118",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 14,
+      "comment": "Covered by 14 rule(s): KV-CA-026, KV-CA-027, KV-CA-028, KV-CA-031, KV-CA-032, KV-CA-034, KV-CA-035, KV-CA-036, KV-CA-038, KV-CA-039, KV-CA-042, KV-CA-045, KV-CA-048, KV-IA-039",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.004",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-IA-080",
+      "comment": "Covered by 1 rule(s): KV-CA-029",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1112",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-CA-070",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1114.002",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-CA-117, KV-EX-008, KV-EX-022",
       "enabled": true
     },
     {
       "techniqueID": "T1114.003",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-PE-031, KV-PE-033, KV-PE-034, KV-PE-036, KV-PE-054, KV-PE-055",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1115",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-CA-074",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1127.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-043",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1133",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-IA-090, KV-IA-091, KV-IA-119",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
       "score": 2,
-      "comment": "Covered by 2 rule(s): KV-PE-033, KV-PE-036",
+      "comment": "Covered by 2 rule(s): KV-PE-020, KV-PE-061",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.003",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-013",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1137.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-072",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1137.006",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-037",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-009",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1176",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-PE-045, KV-PE-071",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 14,
+      "comment": "Covered by 14 rule(s): KV-DE-034, KV-IA-101, KV-IA-102, KV-IA-103, KV-IA-106, KV-IA-107, KV-IA-108, KV-IA-109, KV-IA-110, KV-IA-111, KV-IA-112, KV-IA-113, KV-IA-117, KV-IA-120",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1195.002",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-IA-115, KV-PE-115",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-DE-041, KV-PE-067",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1202",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-DE-046, KV-DE-047",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 11,
+      "comment": "Covered by 11 rule(s): KV-IA-061, KV-IA-062, KV-IA-063, KV-IA-064, KV-IA-065, KV-IA-066, KV-IA-069, KV-IA-070, KV-IA-071, KV-IA-072, KV-IA-074",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1213",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-115, KV-CA-116",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1213.003",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-EX-024, KV-EX-025",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-IA-078",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.003",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-045",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-044",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-IA-067",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.007",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-DE-005, KV-IA-068, KV-IA-096",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.010",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-008",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.011",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-007",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1219",
+      "score": 12,
+      "comment": "Covered by 12 rule(s): KV-IA-081, KV-IA-082, KV-IA-083, KV-IA-084, KV-IA-088, KV-IA-092, KV-IA-093, KV-IA-094, KV-IA-095, KV-IA-096, KV-IA-100, KV-LM-035",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1220",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-020",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1484.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-LM-023",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1484.002",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-PE-003, KV-PE-014, KV-PE-018, KV-PE-025, KV-PE-027, KV-PE-099",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1485",
+      "score": 12,
+      "comment": "Covered by 12 rule(s): KV-DE-028, KV-EX-015, KV-EX-029, KV-EX-030, KV-EX-033, KV-EX-034, KV-EX-035, KV-EX-036, KV-EX-037, KV-EX-038, KV-EX-046, KV-EX-047",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-EX-004, KV-EX-032, KV-EX-044, KV-EX-048",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1489",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-EX-031, KV-EX-045",
       "enabled": true
     },
     {
       "techniqueID": "T1490",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-EX-001, KV-EX-002, KV-EX-003, KV-EX-010, KV-EX-011, KV-EX-014",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1496",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-EX-001",
+      "comment": "Covered by 1 rule(s): KV-EX-050",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1525",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-107",
       "enabled": true
     },
     {
       "techniqueID": "T1528",
+      "score": 24,
+      "comment": "Covered by 24 rule(s): KV-CA-001, KV-CA-003, KV-CA-004, KV-CA-006, KV-CA-013, KV-CA-014, KV-CA-015, KV-CA-018, KV-CA-019, KV-CA-020, KV-CA-021, KV-CA-024, KV-CA-025, KV-IA-001, KV-IA-021, KV-IA-022, KV-IA-023, KV-IA-024, KV-IA-028, KV-IA-031, KV-IA-036, KV-IA-037, KV-IA-114, KV-PE-114",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1530",
+      "score": 7,
+      "comment": "Covered by 7 rule(s): KV-CA-114, KV-EX-007, KV-EX-009, KV-EX-012, KV-EX-021, KV-EX-023, KV-EX-049",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1537",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-EX-013",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1539",
       "score": 2,
-      "comment": "Covered by 2 rule(s): KV-CA-003, KV-IA-031",
+      "comment": "Covered by 2 rule(s): KV-CA-022, KV-CA-059",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.001",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-083",
       "enabled": true
     },
     {
@@ -116,9 +578,57 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1543.003",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-LM-006, KV-PE-057, KV-PE-070",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-083",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1546.003",
       "score": 1,
       "comment": "Covered by 1 rule(s): KV-PE-060",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-081",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.007",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-LM-017, KV-PE-074",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.008",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-087",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.010",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-075",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.012",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-064",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1546.013",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-062",
       "enabled": true
     },
     {
@@ -128,57 +638,315 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1550.001",
+      "techniqueID": "T1547",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-IA-031",
+      "comment": "Covered by 1 rule(s): KV-PE-089",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-PE-058, KV-PE-059, KV-PE-073",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.003",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-088",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-065",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.005",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-068",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.009",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-090",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.010",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-069",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.015",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-084",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.002",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-019",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550.001",
+      "score": 16,
+      "comment": "Covered by 16 rule(s): KV-CA-004, KV-CA-006, KV-CA-008, KV-CA-011, KV-CA-013, KV-CA-014, KV-CA-015, KV-CA-018, KV-CA-019, KV-CA-020, KV-CA-021, KV-CA-024, KV-CA-025, KV-IA-031, KV-IA-114, KV-PE-114",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550.002",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-CA-084, KV-CA-098, KV-LM-021",
       "enabled": true
     },
     {
       "techniqueID": "T1550.004",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-001, KV-CA-003",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1552",
+      "score": 7,
+      "comment": "Covered by 7 rule(s): KV-CA-040, KV-CA-043, KV-CA-067, KV-CA-070, KV-CA-085, KV-CA-086, KV-CA-091",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1552.001",
+      "score": 19,
+      "comment": "Covered by 19 rule(s): KV-CA-061, KV-CA-065, KV-CA-066, KV-CA-072, KV-CA-073, KV-CA-092, KV-CA-104, KV-CA-105, KV-CA-106, KV-CA-107, KV-CA-108, KV-CA-111, KV-CA-112, KV-CA-113, KV-CA-118, KV-CA-119, KV-CA-120, KV-EX-037, KV-EX-043",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1552.004",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-CA-060, KV-CA-093, KV-LM-039, KV-PE-111",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1552.005",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-CA-003",
+      "comment": "Covered by 1 rule(s): KV-CA-102",
       "enabled": true
     },
     {
       "techniqueID": "T1553.001",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-DE-017, KV-IA-079",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555.001",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-IA-079",
+      "comment": "Covered by 1 rule(s): KV-CA-063",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555.003",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-051, KV-CA-058",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555.004",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-CA-056, KV-CA-057, KV-CA-075",
       "enabled": true
     },
     {
       "techniqueID": "T1555.006",
-      "score": 1,
-      "comment": "Covered by 1 rule(s): KV-CA-103",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-CA-101, KV-CA-103, KV-CA-109, KV-CA-110, KV-DE-026, KV-EX-014",
       "enabled": true
     },
     {
       "techniqueID": "T1556.006",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-012, KV-CA-082",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1557.001",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-CA-089, KV-CA-090",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1558",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-CA-082",
+      "comment": "Covered by 1 rule(s): KV-CA-062",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1558.001",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-CA-083, KV-CA-094, KV-CA-097, KV-CA-100",
       "enabled": true
     },
     {
       "techniqueID": "T1558.003",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-CA-076, KV-CA-077, KV-CA-088, KV-CA-095",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1558.004",
       "score": 1,
-      "comment": "Covered by 1 rule(s): KV-CA-095",
+      "comment": "Covered by 1 rule(s): KV-CA-078",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1560.001",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-EX-006, KV-EX-017",
       "enabled": true
     },
     {
       "techniqueID": "T1562.001",
+      "score": 47,
+      "comment": "Covered by 47 rule(s): KV-CA-014, KV-CA-048, KV-CA-067, KV-CA-098, KV-CA-110, KV-DE-001, KV-DE-002, KV-DE-005, KV-DE-006, KV-DE-018, KV-DE-021, KV-DE-024, KV-DE-027, KV-DE-028, KV-DE-029, KV-DE-030, KV-DE-031, KV-DE-032, KV-DE-034, KV-DE-036, KV-DE-037, KV-DE-038, KV-IA-001, KV-IA-002, KV-IA-011, KV-IA-066, KV-IA-073, KV-IA-084, KV-IA-099, KV-IA-105, KV-IA-111, KV-IA-119, KV-LM-008, KV-LM-010, KV-LM-011, KV-LM-019, KV-LM-034, KV-LM-045, KV-LM-049, KV-PE-004, KV-PE-005, KV-PE-074, KV-PE-081, KV-PE-112, KV-PE-117, KV-PE-119, KV-PE-120",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.002",
       "score": 2,
-      "comment": "Covered by 2 rule(s): KV-DE-001, KV-PE-112",
+      "comment": "Covered by 2 rule(s): KV-DE-004, KV-DE-048",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-011",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.007",
+      "score": 3,
+      "comment": "Covered by 3 rule(s): KV-DE-035, KV-IA-105, KV-PE-110",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.008",
+      "score": 10,
+      "comment": "Covered by 10 rule(s): KV-DE-022, KV-DE-023, KV-DE-024, KV-DE-025, KV-DE-026, KV-DE-033, KV-DE-039, KV-DE-040, KV-PE-048, KV-PE-113",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1563.002",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-LM-009, KV-LM-015",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1564.002",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-086",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1564.004",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-DE-042",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 4,
+      "comment": "Covered by 4 rule(s): KV-EX-040, KV-IA-045, KV-IA-056, KV-IA-071",
       "enabled": true
     },
     {
       "techniqueID": "T1566.002",
-      "score": 1,
-      "comment": "Covered by 1 rule(s): KV-IA-046",
+      "score": 20,
+      "comment": "Covered by 20 rule(s): KV-CA-116, KV-DE-029, KV-DE-030, KV-IA-041, KV-IA-042, KV-IA-043, KV-IA-044, KV-IA-046, KV-IA-047, KV-IA-048, KV-IA-049, KV-IA-050, KV-IA-051, KV-IA-052, KV-IA-053, KV-IA-054, KV-IA-055, KV-IA-057, KV-IA-058, KV-IA-060",
       "enabled": true
     },
     {
       "techniqueID": "T1567",
       "score": 1,
       "comment": "Covered by 1 rule(s): KV-PE-036",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "score": 7,
+      "comment": "Covered by 7 rule(s): KV-EX-005, KV-EX-018, KV-EX-020, KV-EX-027, KV-EX-028, KV-EX-039, KV-EX-041",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-LM-001, KV-LM-006",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1570",
+      "score": 10,
+      "comment": "Covered by 10 rule(s): KV-CA-089, KV-LM-001, KV-LM-004, KV-LM-006, KV-LM-011, KV-LM-012, KV-LM-036, KV-LM-037, KV-LM-043, KV-LM-047",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1572",
+      "score": 8,
+      "comment": "Covered by 8 rule(s): KV-IA-085, KV-IA-086, KV-IA-087, KV-IA-089, KV-IA-097, KV-LM-016, KV-LM-017, KV-LM-018",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1574.002",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-DE-007, KV-PE-066",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1574.006",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-082",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1574.012",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-076",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1584.002",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-118",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1609",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-LM-028",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1610",
+      "score": 1,
+      "comment": "Covered by 1 rule(s): KV-PE-105",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1611",
+      "score": 2,
+      "comment": "Covered by 2 rule(s): KV-DE-049, KV-LM-029",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1621",
+      "score": 5,
+      "comment": "Covered by 5 rule(s): KV-CA-002, KV-CA-005, KV-CA-007, KV-CA-016, KV-CA-023",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1649",
+      "score": 6,
+      "comment": "Covered by 6 rule(s): KV-CA-080, KV-CA-081, KV-CA-084, KV-CA-093, KV-CA-096, KV-CA-099",
       "enabled": true
     }
   ]

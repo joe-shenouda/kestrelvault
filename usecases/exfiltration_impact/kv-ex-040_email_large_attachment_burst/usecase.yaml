@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - Exfiltration
+techniques:
+- T1566.001
+- T1048.003
+deployment_tier: tuning_required
 required_data_connectors:
 - Microsoft Defender for Office 365
 tables:

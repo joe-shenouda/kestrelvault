@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000001
 name: PsExec or Remote Service Execution Across Endpoints
 version: 1.0.0
 status: production
-description: PsExec or Remote Service Execution Across Endpoints. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Near-real-time detection of PsExec/PAExec binaries or remote sc.exe service creation targeting UNC host paths for lateral movement.
 platform: m365
 rule_kind: NRT
 severity: High
@@ -16,7 +16,7 @@ tables:
 query: |
   DeviceProcessEvents
   | where FileName in~ ("psexec.exe", "psexesvc.exe", "paexec.exe", "paexecsvc.exe", "PsExec64.exe")
-      or (FileName =~ "sc.exe" and ProcessCommandLine has "\\\\" and ProcessCommandLine has "create")
+      or (FileName =~ "sc.exe" and ProcessCommandLine has "\\" and ProcessCommandLine has "create")
   | project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine, InitiatingProcessFileName
 entity_mappings:
 - entity_type: Host
@@ -25,15 +25,19 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []
   exclusion_guidance: Sanctioned remote administration servers and signed deployment tools require a named host exception.
 response:
   triage_steps:
-  - Collect the process tree, command line, and signed parent for the psexec or remote service execution across endpoints alert on the mapped host.
-  - Review file origin, hash reputation, and outbound connections around the psexec or remote service execution across endpoints event to scope execution and lateral movement.
+  - Inspect ProcessCommandLine to identify the target host (\\<target>), service name, and remote binary path, and verify whether the initiating account is an authorized administrator.
+  - Pivot to the target host's DeviceProcessEvents and SecurityEvent (4697/7045) around Timestamp to determine what payload executed under SYSTEM.
   containment_steps:
-  - Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-  - Remove the persistence artifact or quarantine the binary tied to psexec or remote service execution across endpoints, then rotate credentials used on the host.
+  - Isolate both the source workstation and target endpoint in Microsoft Defender for Endpoint if the remote service execution is unauthorized.
+  - Stop and delete the rogue Windows service, remove staged binaries from ADMIN$/C$, and rotate credentials for the initiating AccountName.
+techniques:
+- T1569.002
+- T1570
+deployment_tier: core
