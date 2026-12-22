@@ -3,9 +3,19 @@
   "table": "DeviceNetworkEvents",
   "schema": "(ActionType:string, DeviceName:string, InitiatingProcessAccountName:string, InitiatingProcessFileName:string, RemoteIP:string, RemotePort:int, Timestamp:datetime)",
   "positive_rows": [
-    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"203.0.113.10\", 22, datetime(2026-01-01T10:00:00Z)"
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.1\", 22, datetime(2026-01-01T10:00:00Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.2\", 22, datetime(2026-01-01T10:00:01Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.3\", 22, datetime(2026-01-01T10:00:02Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.4\", 22, datetime(2026-01-01T10:00:03Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.5\", 22, datetime(2026-01-01T10:00:04Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.6\", 22, datetime(2026-01-01T10:00:05Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.7\", 22, datetime(2026-01-01T10:00:06Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.8\", 22, datetime(2026-01-01T10:00:07Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.9\", 22, datetime(2026-01-01T10:00:08Z)",
+    "\"ConnectionSuccess\", \"wkst-01\", \"attacker\", \"ssh.exe\", \"198.51.100.10\", 22, datetime(2026-01-01T10:00:09Z)"
   ],
   "negative_rows": [
     "\"LogonSuccess\", \"wkst-benign\", \"benign.user\", \"explorer.exe\", \"192.0.2.20\", 99, datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

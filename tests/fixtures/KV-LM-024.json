@@ -3,9 +3,10 @@
   "table": "IntuneAuditLogs",
   "schema": "(Identity:string, OperationName:string, Properties:string, ResultType:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"admin@contoso.com\", \"Script\", \"0x40810000 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 PreAuthType: 0 password\", \"0\", datetime(2026-01-01T10:00:00Z)"
+    "\"admin@contoso.com\", \"Script\", \"powershell\", \"0\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
     "\"benign.admin@contoso.com\", \"BenignOperation\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"0\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

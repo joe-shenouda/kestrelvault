@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"notepad.exe\", \"benign-filetype\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"benign-sha256\", \"newsletter@contoso.com\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

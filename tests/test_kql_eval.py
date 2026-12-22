@@ -124,6 +124,27 @@ def test_eval_query_ipv4_is_private_and_left_right_join():
     assert eval_query(lr_q, "AuditLogs", lr_schema, lr_neg) == []
 
 
+def test_eval_query_datetime_part_and_array_length():
+    q = (
+        "SigninLogs\n"
+        '| where datetime_part("Hour", TimeGenerated) < 7 or datetime_part("Hour", TimeGenerated) >= 19\n'
+        "| summarize Countries = make_set(Country, 5) by UserPrincipalName\n"
+        "| where array_length(Countries) > 1\n"
+        "| project UserPrincipalName, Countries\n"
+    )
+    schema = "(TimeGenerated:datetime, UserPrincipalName:string, Country:string)"
+    pos = [
+        'datetime(2026-01-01T02:00:00Z), "vip@contoso.com", "NL"',
+        'datetime(2026-01-01T02:10:00Z), "vip@contoso.com", "RU"',
+    ]
+    neg = [
+        'datetime(2026-01-01T10:00:00Z), "vip@contoso.com", "NL"',
+        'datetime(2026-01-01T10:10:00Z), "vip@contoso.com", "RU"',
+    ]
+    assert len(eval_query(q, "SigninLogs", schema, pos)) == 1
+    assert eval_query(q, "SigninLogs", schema, neg) == []
+
+
 def test_all_repo_behavioral_fixtures_pass():
     import yaml
 
@@ -139,4 +160,4 @@ def test_all_repo_behavioral_fixtures_pass():
             checked += 1
             errs = verify_fixture_behavior(rules[fx["rule_id"]], fx, watchlists)
             assert errs == [], f"{fx['rule_id']}: {errs}"
-    assert checked >= 390
+    assert checked >= 490

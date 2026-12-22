@@ -397,6 +397,24 @@ def _lookup_value(expr: str, row: dict[str, Any], env: dict[str, Any], now_dt: d
                 )
             except ValueError:
                 return False
+        if fn == "datetime_part":
+            if len(args) >= 2 and isinstance(args[1], dt.datetime):
+                part = str(args[0] or "").lower()
+                dval = args[1]
+                part_map = {
+                    "year": dval.year,
+                    "month": dval.month,
+                    "day": dval.day,
+                    "hour": dval.hour,
+                    "minute": dval.minute,
+                    "second": dval.second,
+                    "dayofweek": (dval.weekday() + 1) % 7,
+                }
+                return part_map.get(part)
+            return None
+        if fn == "array_length":
+            val = args[0] if args else None
+            return len(val) if isinstance(val, list) else 0
         if fn == "dynamic":
             return parse_kql_literal(s)
         if fn == "not":

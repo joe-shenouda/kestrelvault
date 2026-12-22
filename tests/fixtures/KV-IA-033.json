@@ -3,9 +3,14 @@
   "table": "AADServicePrincipalSignInLogs",
   "schema": "(IPAddress:string, ResourceDisplayName:string, ResultType:string, ServicePrincipalName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"203.0.113.10\", \"suspicious-resourcedisplayname\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)"
+    "\"198.51.100.77\", \"suspicious-resourcedisplayname-1\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)",
+    "\"198.51.100.77\", \"suspicious-resourcedisplayname-2\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:01Z)",
+    "\"198.51.100.77\", \"suspicious-resourcedisplayname-3\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:02Z)",
+    "\"198.51.100.77\", \"suspicious-resourcedisplayname-4\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:03Z)",
+    "\"198.51.100.77\", \"suspicious-resourcedisplayname-5\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:04Z)"
   ],
   "negative_rows": [
     "\"192.0.2.20\", \"benign-resourcedisplayname\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

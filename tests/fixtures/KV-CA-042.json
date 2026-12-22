@@ -3,9 +3,17 @@
   "table": "CommonSecurityLog",
   "schema": "(Activity:string, DestinationPort:int, DeviceAction:string, DeviceEventClassID:string, EventOutcome:string, SourceIP:string, SourceUserName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"203.0.113.10\", \"suspicious-sourceusername\", datetime(2026-01-01T10:00:00Z)"
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target1@contoso.com\", datetime(2026-01-01T10:00:00Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target2@contoso.com\", datetime(2026-01-01T10:00:01Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target3@contoso.com\", datetime(2026-01-01T10:00:02Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target4@contoso.com\", datetime(2026-01-01T10:00:03Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target5@contoso.com\", datetime(2026-01-01T10:00:04Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target6@contoso.com\", datetime(2026-01-01T10:00:05Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target7@contoso.com\", datetime(2026-01-01T10:00:06Z)",
+    "\"rdp\", 3389, \"failure\", \"rdp\", \"failure\", \"198.51.100.77\", \"target8@contoso.com\", datetime(2026-01-01T10:00:07Z)"
   ],
   "negative_rows": [
     "\"benign-activity\", 99, \"benign-deviceaction\", \"benign-deviceeventclassid\", \"benign-eventoutcome\", \"192.0.2.20\", \"benign-sourceusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,29 @@
   "table": "PowerBIActivity",
   "schema": "(Activity:string, ActorName:string, DatasetName:string, EventOriginalType:string, ReportName:string, SrcIpAddr:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:00Z)"
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:00Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:01Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:02Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:03Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:04Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:05Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:06Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:07Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:08Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:09Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:10Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:11Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:12Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:13Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:14Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:15Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:16Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:17Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:18Z)",
+    "\"ExportReport\", \"admin\", \"suspicious-datasetname\", \"ExportReport\", \"suspicious-reportname\", \"suspicious-srcipaddr\", datetime(2026-01-01T10:00:19Z)"
   ],
   "negative_rows": [
     "\"benign-activity\", \"benign.admin\", \"benign-datasetname\", \"benign-eventoriginaltype\", \"benign-reportname\", \"benign-srcipaddr\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

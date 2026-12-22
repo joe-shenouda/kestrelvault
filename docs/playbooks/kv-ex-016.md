@@ -17,7 +17,7 @@ Scheduled Exfiltration detection for High-Volume Long Subdomain DNS Queries From
 ```kql
 DnsEvents
 | where TimeGenerated > ago(1h)
-| where strlen(Name) >= 80 or Name matches regex @"^[a-z0-9_-]{30,}\\."
+| where strlen(Name) >= 80 or Name matches regex @"^[a-z0-9_-]{30,}\."
 | summarize TimeGenerated = max(TimeGenerated), Queries = count(), Domains = dcount(Name), SampleDomain = any(Name) by ClientIP, Computer
 | where Queries >= 50
 | project TimeGenerated, ClientIP, Computer, Queries, Domains, SampleDomain

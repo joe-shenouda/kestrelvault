@@ -3,9 +3,12 @@
   "table": "MessageEvents",
   "schema": "(IsExternalThread:boolean, IsOwnedThread:boolean, RecipientDetails:dynamic, SenderEmailAddress:string, ThreadId:string, Timestamp:datetime)",
   "positive_rows": [
-    "true, false, dynamic({\"test\":true}), \"suspicious-senderemailaddress\", \"suspicious-threadid\", datetime(2026-01-01T10:00:00Z)"
+    "true, false, dynamic([{\"RecipientEmail\":\"victim0@contoso.com\"}]), \"attacker@external-tenant.example\", \"thread-00\", datetime(2026-01-01T10:00:00Z)",
+    "true, false, dynamic([{\"RecipientEmail\":\"victim1@contoso.com\"}]), \"attacker@external-tenant.example\", \"thread-01\", datetime(2026-01-01T10:00:01Z)",
+    "true, false, dynamic([{\"RecipientEmail\":\"victim2@contoso.com\"}]), \"attacker@external-tenant.example\", \"thread-02\", datetime(2026-01-01T10:00:02Z)"
   ],
   "negative_rows": [
-    "false, false, dynamic({\"benign\":\"test\"}), \"benign-senderemailaddress\", \"benign-threadid\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "false, true, dynamic([{\"RecipientEmail\":\"jdoe@contoso.com\"}]), \"colleague@contoso.com\", \"thread-900\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }
