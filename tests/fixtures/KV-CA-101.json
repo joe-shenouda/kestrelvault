@@ -3,9 +3,24 @@
   "table": "AzureDiagnostics",
   "schema": "(TimeGenerated:datetime, ResourceProvider:string, OperationName:string, ResultType:string, Resource:string, CallerIPAddress:string, identity_claim_upn_s:string, id_s:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s\""
+    "datetime(2026-01-01T10:00:00Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-1\"",
+    "datetime(2026-01-01T10:00:01Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-2\"",
+    "datetime(2026-01-01T10:00:02Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-3\"",
+    "datetime(2026-01-01T10:00:03Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-4\"",
+    "datetime(2026-01-01T10:00:04Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-5\"",
+    "datetime(2026-01-01T10:00:05Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-6\"",
+    "datetime(2026-01-01T10:00:06Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-7\"",
+    "datetime(2026-01-01T10:00:07Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-8\"",
+    "datetime(2026-01-01T10:00:08Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-9\"",
+    "datetime(2026-01-01T10:00:09Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-10\"",
+    "datetime(2026-01-01T10:00:10Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-11\"",
+    "datetime(2026-01-01T10:00:11Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-12\"",
+    "datetime(2026-01-01T10:00:12Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-13\"",
+    "datetime(2026-01-01T10:00:13Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-14\"",
+    "datetime(2026-01-01T10:00:14Z), \"MICROSOFT.KEYVAULT\", \"SecretGet\", \"Success\", \"vm-01\", \"suspicious-calleripaddress\", \"suspicious-identity-claim-upn-s\", \"suspicious-id-s-15\""
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign-resourceprovider\", \"BenignOperation\", \"0\", \"app-01\", \"benign-calleripaddress\", \"benign-identity-claim-upn-s\", \"benign-id-s\""
-  ]
+  ],
+  "behavioral": true
 }

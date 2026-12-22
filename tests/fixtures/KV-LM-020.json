@@ -3,9 +3,24 @@
   "table": "IdentityLogonEvents",
   "schema": "(Timestamp:datetime, AccountName:string, DeviceName:string, DestinationDeviceName:string, IPAddress:string, Protocol:string, ActionType:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename\", \"203.0.113.10\", \"Kerberos\", \"LogonSuccess\""
+    "datetime(2026-01-01T10:00:00Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-1\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:01Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-2\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:02Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-3\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:03Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-4\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:04Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-5\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:05Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-6\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:06Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-7\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:07Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-8\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:08Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-9\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:09Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-10\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:10Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-11\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:11Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-12\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:12Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-13\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:13Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-14\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:14Z), \"attacker\", \"wkst-01\", \"suspicious-destinationdevicename-15\", \"198.51.100.77\", \"Kerberos\", \"LogonSuccess\""
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign.user\", \"wkst-benign\", \"benign-destinationdevicename\", \"192.0.2.20\", \"Kerberos\", \"LogonSuccess\""
-  ]
+  ],
+  "behavioral": true
 }

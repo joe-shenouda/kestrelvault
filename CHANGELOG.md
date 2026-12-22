@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- `deployment_tier` (`core`: 87, `standard`: 321, `tuning_required`: 102) across JSON Schema v2, all 510 rules, playbooks, `docs/catalog.json`, `tools/kv_coverage_report.py`, and `--tier` / `--disabled` compiler flags (#18).
+- Deterministic local KQL behavioral evaluator (`tools/kv_kql_eval.py`) and `--eval-behavior` flag in `tools/kv_test_runner.py`, expanded to **492 / 492 single-table rules (96.5% of catalog)** across `core` (86), `standard` (310), and `tuning_required` (96) with CI enforcement in `tests/test_kql_eval.py` (#18, #19, #20, #21).
+- Sentinel compiler overlap suppression (`suppressionEnabled`/`suppressionDuration`) + entity-grouped `incidentConfiguration`, Defender XDR `impactedAssets`, and non-blocking hygiene warning checks in `tools/kv_verify.py` (#18).
+
+### Changed
+
+- Mapped all **510 / 510** rules to **151 unique MITRE ATT&CK v15 techniques** in `usecases/` and `docs/mitre_navigator_layer.json` (#18).
+- Fixed 137 endpoint `AccountName` entity mappings (`FullName` -> `Name`), hardened `KV-EX-004` and `KV-LM-001`, replaced all 104 `now()` timestamp projections with `max(Timestamp)` / `max(TimeGenerated)` / `max(EmailTime)` for **0 verification warnings** across all 510 rules, and replaced all remaining templated descriptions and boilerplate playbooks (#18, #19).
+- Fixed double-escaped verbatim KQL regexes in `KV-LM-047`, `KV-LM-050`, and `KV-EX-016` caught during behavioral evaluation, aligned `KV-EX-009` fixture `StatusCode` type to `int`, and refreshed `README.md` and operator docs (#20, #21).
+
 ## 1.1.0 — 2026-12-22
 
 ### Added

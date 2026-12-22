@@ -3,9 +3,12 @@
   "table": "MicrosoftAzureBastionAuditLogs",
   "schema": "(ClientIpAddress:string, TargetResourceId:string, TimeGenerated:datetime, UserEmail:string)",
   "positive_rows": [
-    "\"203.0.113.10\", \"suspicious-targetresourceid\", datetime(2026-01-01T10:00:00Z), \"suspicious-useremail\""
+    "\"198.51.100.77\", \"suspicious-targetresourceid-1\", datetime(2026-01-01T10:00:00Z), \"suspicious-useremail\"",
+    "\"198.51.100.77\", \"suspicious-targetresourceid-2\", datetime(2026-01-01T10:00:01Z), \"suspicious-useremail\"",
+    "\"198.51.100.77\", \"suspicious-targetresourceid-3\", datetime(2026-01-01T10:00:02Z), \"suspicious-useremail\""
   ],
   "negative_rows": [
     "\"192.0.2.20\", \"benign-targetresourceid\", datetime(2026-01-01T10:05:00Z), \"benign-useremail\""
-  ]
+  ],
+  "behavioral": true
 }

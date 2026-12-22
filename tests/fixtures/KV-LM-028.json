@@ -3,9 +3,12 @@
   "table": "AKSAudit",
   "schema": "(PodName:string, RequestUri:string, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic)",
   "positive_rows": [
-    "\"suspicious-podname\", \"/exec\", dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true})"
+    "\"pod-prod-01\", \"/api/v1/namespaces/prod/pods/pod-prod-01/exec\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:00Z), dynamic({\"username\":\"compromised-dev@contoso.com\"})",
+    "\"pod-prod-02\", \"/api/v1/namespaces/prod/pods/pod-prod-02/exec\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:01Z), dynamic({\"username\":\"compromised-dev@contoso.com\"})",
+    "\"pod-prod-03\", \"/api/v1/namespaces/prod/pods/pod-prod-03/exec\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:02Z), dynamic({\"username\":\"compromised-dev@contoso.com\"})"
   ],
   "negative_rows": [
-    "\"benign-podname\", \"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"})"
-  ]
+    "\"pod-dev-01\", \"/api/v1/namespaces/dev/pods/pod-dev-01/logs\", dynamic([\"10.0.0.5\"]), datetime(2026-01-01T10:05:00Z), dynamic({\"username\":\"ci-deployer\"})"
+  ],
+  "behavioral": true
 }

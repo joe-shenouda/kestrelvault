@@ -168,7 +168,11 @@ def render_docs(root: Path) -> dict[Path, str]:
     index_lines = [
         "# KestrelVault Documentation",
         "",
-        "KestrelVault is a 510-rule detection catalog for Microsoft Sentinel and Microsoft Defender XDR, validated against JSON Schema v2 and the KQLAnalyzer REST API.",
+        (
+            f"KestrelVault is a {len(rules)}-rule Detection-as-Code catalog for Microsoft Sentinel and Microsoft Defender XDR, "
+            f"mapped to {len(technique_rules)} MITRE ATT&CK v15 techniques and validated against JSON Schema v2, "
+            "the KQLAnalyzer REST API, and local behavioral KQL evaluation."
+        ),
         "",
         "## Coverage",
         "",
@@ -179,21 +183,31 @@ def render_docs(root: Path) -> dict[Path, str]:
         index_lines.append(f"| {tactic} | {count} |")
     index_lines += [
         "",
-        f"**Total rules:** {len(rules)}",
+        "## Deployment Tiers",
+        "",
+        "| Tier | Rules |",
+        "| :--- | :---: |",
+    ]
+    for tier_name in ("core", "standard", "tuning_required"):
+        if tier_name in tier_counts:
+            index_lines.append(f"| `{tier_name}` | {tier_counts[tier_name]} |")
+    index_lines += [
+        "",
+        f"**Total rules:** {len(rules)} | **MITRE ATT&CK v15 techniques:** {len(technique_rules)}",
         "",
         "## Start Here",
         "",
         "- [Project page](https://www.shenouda.nl/kestrelvault/) - public overview on shenouda.nl.",
         "- [Full Detection Catalog](CATALOG.md) - every rule with a per-rule analyst playbook.",
         "- [Architecture](architecture.md) - source tree, compilers, validation pipeline and quality model.",
-        "- [Rule Authoring Guide](rule-authoring.md) - schema v2 fields, NRT constraints and the fixture workflow.",
+        "- [Rule Authoring Guide](rule-authoring.md) - schema v2 fields, deployment tiers, NRT constraints and the fixture workflow.",
         "- [Deployment Guide](deployment.md) - Sentinel, Defender XDR, watchlists, SOAR playbooks and workbook.",
         "- [Interoperability](interoperability.md) - KQLAnalyzer, FalconForge-style pipelines and Graph Security payloads.",
         "- [Watchlists](watchlists.md) - CSV templates and one-command Bicep provisioning.",
-        "- [Testing and Fixtures](testing.md) - 510 paired fixtures, test runner and repair queue.",
+        "- [Testing and Fixtures](testing.md) - 510 paired fixtures (492/492 single-table behavioral KQL tests), test runner and repair queue.",
         "- [SOC Health and Tuning](SOC_HEALTH_AND_TUNING.md) - deployable workbook and tuning workflow.",
         "- [Purple Team Validation](PURPLE_TEAM_VALIDATION.md) - non-destructive lab checks for selected rules.",
-        "- [MITRE Navigator Layer](mitre_navigator_layer.json) - ATT&CK Navigator v4.5 coverage heatmap.",
+        "- [MITRE Navigator Layer](mitre_navigator_layer.json) - ATT&CK Navigator v4.5 coverage heatmap across all 510 rules.",
         "- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, deployment tier, required data connector and MITRE technique.",
         "",
     ]

@@ -3,9 +3,24 @@
   "table": "IdentityLogonEvents",
   "schema": "(Timestamp:datetime, AccountName:string, DeviceName:string, DestinationDeviceName:string, IPAddress:string, Protocol:string, ActionType:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"$\", \"wkst-01\", \"suspicious-destinationdevicename\", \"203.0.113.10\", \"Kerberos\", \"LogonSuccess\""
+    "datetime(2026-01-01T10:00:00Z), \"compromised_user\", \"wkst-01\", \"srv-target-00\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:01Z), \"compromised_user\", \"wkst-01\", \"srv-target-01\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:02Z), \"compromised_user\", \"wkst-01\", \"srv-target-02\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:03Z), \"compromised_user\", \"wkst-01\", \"srv-target-03\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:04Z), \"compromised_user\", \"wkst-01\", \"srv-target-04\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:05Z), \"compromised_user\", \"wkst-01\", \"srv-target-05\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:06Z), \"compromised_user\", \"wkst-01\", \"srv-target-06\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:07Z), \"compromised_user\", \"wkst-01\", \"srv-target-07\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:08Z), \"compromised_user\", \"wkst-01\", \"srv-target-08\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:09Z), \"compromised_user\", \"wkst-01\", \"srv-target-09\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:10Z), \"compromised_user\", \"wkst-01\", \"srv-target-10\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:11Z), \"compromised_user\", \"wkst-01\", \"srv-target-11\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:12Z), \"compromised_user\", \"wkst-01\", \"srv-target-12\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:13Z), \"compromised_user\", \"wkst-01\", \"srv-target-13\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\"",
+    "datetime(2026-01-01T10:00:14Z), \"compromised_user\", \"wkst-01\", \"srv-target-14\", \"10.10.5.99\", \"Kerberos\", \"LogonSuccess\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"benign.user\", \"wkst-benign\", \"benign-destinationdevicename\", \"192.0.2.20\", \"Kerberos\", \"LogonSuccess\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"jdoe\", \"wkst-02\", \"srv-file-01\", \"10.10.5.10\", \"Kerberos\", \"LogonSuccess\""
+  ],
+  "behavioral": true
 }

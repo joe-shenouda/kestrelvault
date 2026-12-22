@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"benign-accessmask\", \"APP01\", 99, \"CN=Benign Group,CN=Users,DC=contoso,DC=com\", \"Group\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

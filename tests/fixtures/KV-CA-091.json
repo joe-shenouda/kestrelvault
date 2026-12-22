@@ -3,9 +3,10 @@
   "table": "SecurityEvent",
   "schema": "(Computer:string, EventID:int, ObjectName:string, Properties:string, SubjectUserName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"DC01\", 1644, \"CN=Global Admin,CN=Users,DC=contoso,DC=com\", \"0x40810000 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 PreAuthType: 0 password\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
+    "\"DC01\", 1644, \"CN=Global Admin,CN=Users,DC=contoso,DC=com\", \"description password\", \"suspicious-subjectusername\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
     "\"APP01\", 99, \"CN=Benign Group,CN=Users,DC=contoso,DC=com\", \"PreAuthType: 1 benign \\\"enabled\\\":true\", \"benign-subjectusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

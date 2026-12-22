@@ -3,9 +3,34 @@
   "table": "DeviceFileEvents",
   "schema": "(Timestamp:datetime, DeviceName:string, ActionType:string, FileName:string, FolderPath:string, InitiatingProcessFileName:string, InitiatingProcessAccountName:string, InitiatingProcessCommandLine:string)",
   "positive_rows": [
-    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"powershell.exe\", \"C:\\\\Users\\\\jdoe\\\\AppData\\\\Local\\\\Temp\\\\payload.exe\", \"explorer.exe\", \"attacker\", \"explorer.exe\""
+    "datetime(2026-01-01T10:00:00Z), \"wkst-01\", \"FileCreated\", \"confidential_00.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:01Z), \"wkst-01\", \"FileCreated\", \"confidential_01.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:02Z), \"wkst-01\", \"FileCreated\", \"confidential_02.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:03Z), \"wkst-01\", \"FileCreated\", \"confidential_03.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:04Z), \"wkst-01\", \"FileCreated\", \"confidential_04.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:05Z), \"wkst-01\", \"FileCreated\", \"confidential_05.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:06Z), \"wkst-01\", \"FileCreated\", \"confidential_06.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:07Z), \"wkst-01\", \"FileCreated\", \"confidential_07.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:08Z), \"wkst-01\", \"FileCreated\", \"confidential_08.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:09Z), \"wkst-01\", \"FileCreated\", \"confidential_09.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:10Z), \"wkst-01\", \"FileCreated\", \"confidential_10.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:11Z), \"wkst-01\", \"FileCreated\", \"confidential_11.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:12Z), \"wkst-01\", \"FileCreated\", \"confidential_12.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:13Z), \"wkst-01\", \"FileCreated\", \"confidential_13.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:14Z), \"wkst-01\", \"FileCreated\", \"confidential_14.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:15Z), \"wkst-01\", \"FileCreated\", \"confidential_15.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:16Z), \"wkst-01\", \"FileCreated\", \"confidential_16.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:17Z), \"wkst-01\", \"FileCreated\", \"confidential_17.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:18Z), \"wkst-01\", \"FileCreated\", \"confidential_18.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:19Z), \"wkst-01\", \"FileCreated\", \"confidential_19.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:20Z), \"wkst-01\", \"FileCreated\", \"confidential_20.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:21Z), \"wkst-01\", \"FileCreated\", \"confidential_21.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:22Z), \"wkst-01\", \"FileCreated\", \"confidential_22.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:23Z), \"wkst-01\", \"FileCreated\", \"confidential_23.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\"",
+    "datetime(2026-01-01T10:00:24Z), \"wkst-01\", \"FileCreated\", \"confidential_24.pdf\", \"E:\\\\USB_Export\\\\\", \"explorer.exe\", \"jdoe\", \"explorer.exe\""
   ],
   "negative_rows": [
-    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"LogonSuccess\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"explorer.exe\", \"benign.user\", \"explorer.exe\""
-  ]
+    "datetime(2026-01-01T10:05:00Z), \"wkst-benign\", \"FileCreated\", \"notes.txt\", \"C:\\\\Users\\\\jdoe\\\\Documents\\\\\", \"notepad.exe\", \"jdoe\", \"notepad.exe\""
+  ],
+  "behavioral": true
 }
