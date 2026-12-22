@@ -3,9 +3,19 @@
   "table": "AADServicePrincipalSignInLogs",
   "schema": "(ClientCredentialType:string, IPAddress:string, ResultType:string, ServicePrincipalName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"clientSecret\", \"203.0.113.10\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)"
+    "\"clientSecret\", \"198.51.100.10\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:00Z)",
+    "\"clientSecret\", \"198.51.100.11\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:01Z)",
+    "\"clientSecret\", \"198.51.100.12\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:02Z)",
+    "\"clientSecret\", \"198.51.100.13\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:03Z)",
+    "\"clientSecret\", \"198.51.100.14\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:04Z)",
+    "\"clientSecret\", \"198.51.100.15\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:05Z)",
+    "\"clientSecret\", \"198.51.100.16\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:06Z)",
+    "\"clientSecret\", \"198.51.100.17\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:07Z)",
+    "\"clientSecret\", \"198.51.100.18\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:08Z)",
+    "\"clientSecret\", \"198.51.100.19\", \"7000215\", \"sp-prod-billing\", datetime(2026-01-01T10:00:09Z)"
   ],
   "negative_rows": [
-    "\"benign-clientcredentialtype\", \"192.0.2.20\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"clientSecret\", \"192.0.2.20\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

@@ -3,9 +3,19 @@
   "table": "CommonSecurityLog",
   "schema": "(Activity:string, DestinationIP:string, DeviceAction:string, DeviceEventClassID:string, DeviceName:string, EventOutcome:string, SourceIP:string, SourceUserName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"203.0.113.10\", \"suspicious-sourceusername\", datetime(2026-01-01T10:00:00Z)"
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target1@contoso.com\", datetime(2026-01-01T10:00:00Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target2@contoso.com\", datetime(2026-01-01T10:00:01Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target3@contoso.com\", datetime(2026-01-01T10:00:02Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target4@contoso.com\", datetime(2026-01-01T10:00:03Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target5@contoso.com\", datetime(2026-01-01T10:00:04Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target6@contoso.com\", datetime(2026-01-01T10:00:05Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target7@contoso.com\", datetime(2026-01-01T10:00:06Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target8@contoso.com\", datetime(2026-01-01T10:00:07Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target9@contoso.com\", datetime(2026-01-01T10:00:08Z)",
+    "\"login\", \"suspicious-destinationip\", \"failure\", \"auth\", \"wkst-01\", \"failure\", \"198.51.100.77\", \"target10@contoso.com\", datetime(2026-01-01T10:00:09Z)"
   ],
   "negative_rows": [
     "\"benign-activity\", \"benign-destinationip\", \"benign-deviceaction\", \"benign-deviceeventclassid\", \"wkst-benign\", \"benign-eventoutcome\", \"192.0.2.20\", \"benign-sourceusername\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

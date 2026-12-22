@@ -99,6 +99,31 @@ def test_eval_query_mv_expand_trim_and_self_join():
     assert eval_query(join_query, "SigninLogs", j_schema, j_neg) == []
 
 
+def test_eval_query_ipv4_is_private_and_left_right_join():
+    ip_q = (
+        "DeviceLogonEvents\n"
+        '| where ActionType =~ "LogonSuccess" and ipv4_is_private(RemoteIP) == false\n'
+        "| project Timestamp, DeviceName, RemoteIP\n"
+    )
+    ip_schema = "(Timestamp:datetime, DeviceName:string, ActionType:string, RemoteIP:string)"
+    assert len(eval_query(ip_q, "DeviceLogonEvents", ip_schema, ['datetime(2026-01-01T10:00:00Z), "srv-1", "LogonSuccess", "198.51.100.77"'])) == 1
+    assert eval_query(ip_q, "DeviceLogonEvents", ip_schema, ['datetime(2026-01-01T10:00:00Z), "srv-1", "LogonSuccess", "10.10.20.15"']) == []
+
+    lr_q = (
+        'let A = AuditLogs | where OperationName == "Add user" | project T1 = TimeGenerated, NewUpn = tolower(User);\n'
+        'let B = AuditLogs | where OperationName == "Add role" | project T2 = TimeGenerated, Target = tolower(User);\n'
+        "A | join kind=inner (B) on $left.NewUpn == $right.Target | where T2 > T1 | project NewUpn, T1, T2\n"
+    )
+    lr_schema = "(TimeGenerated:datetime, OperationName:string, User:string)"
+    lr_pos = [
+        'datetime(2026-01-01T10:00:00Z), "Add user", "Backdoor@contoso.com"',
+        'datetime(2026-01-01T10:05:00Z), "Add role", "backdoor@contoso.com"',
+    ]
+    lr_neg = ['datetime(2026-01-01T10:00:00Z), "Add user", "newhire@contoso.com"']
+    assert len(eval_query(lr_q, "AuditLogs", lr_schema, lr_pos)) == 1
+    assert eval_query(lr_q, "AuditLogs", lr_schema, lr_neg) == []
+
+
 def test_all_repo_behavioral_fixtures_pass():
     import yaml
 
@@ -114,4 +139,4 @@ def test_all_repo_behavioral_fixtures_pass():
             checked += 1
             errs = verify_fixture_behavior(rules[fx["rule_id"]], fx, watchlists)
             assert errs == [], f"{fx['rule_id']}: {errs}"
-    assert checked >= 85
+    assert checked >= 390

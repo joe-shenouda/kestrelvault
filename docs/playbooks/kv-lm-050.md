@@ -20,7 +20,7 @@ DeviceLogonEvents
 | where Timestamp > ago(1h)
 | where ActionType =~ "LogonSuccess" and LogonType in~ ("RemoteInteractive", "10")
 | where isnotempty(RemoteIP) and RemoteIP !in (TrustedIPs)
-| where DeviceName matches regex @"(?i)(^|[-.])(srv|server|dc\\d*|app|sql)([-.]|$)"
+| where DeviceName matches regex @"(?i)(^|[-.])(srv|server|dc\d*|app|sql)([-.]|$)"
 | summarize Timestamp = max(Timestamp), Logons = count() by DeviceName, RemoteIP, AccountName
 | project Timestamp, DeviceName, RemoteIP, AccountName, Logons
 ```

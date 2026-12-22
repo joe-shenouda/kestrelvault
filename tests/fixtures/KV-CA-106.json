@@ -3,9 +3,12 @@
   "table": "AKSAudit",
   "schema": "(ObjectRef:dynamic, RequestUri:string, SourceIps:dynamic, TimeGenerated:datetime, User:dynamic, Verb:string)",
   "positive_rows": [
-    "dynamic({\"resource\":\"clusterrolebindings\",\"name\":\"prod\",\"namespace\":\"default\"}), \"secrets\", dynamic({\"test\":true}), datetime(2026-01-01T10:00:00Z), dynamic({\"test\":true}), \"list\""
+    "dynamic({\"resource\":\"secrets\",\"name\":\"\",\"namespace\":\"ns-0\"}), \"/api/v1/namespaces/ns-0/secrets\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:00Z), dynamic({\"username\":\"dev-compromised@contoso.com\"}), \"list\"",
+    "dynamic({\"resource\":\"secrets\",\"name\":\"\",\"namespace\":\"ns-1\"}), \"/api/v1/namespaces/ns-1/secrets\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:01Z), dynamic({\"username\":\"dev-compromised@contoso.com\"}), \"list\"",
+    "dynamic({\"resource\":\"secrets\",\"name\":\"\",\"namespace\":\"ns-2\"}), \"/api/v1/namespaces/ns-2/secrets\", dynamic([\"198.51.100.77\"]), datetime(2026-01-01T10:00:02Z), dynamic({\"username\":\"dev-compromised@contoso.com\"}), \"list\""
   ],
   "negative_rows": [
-    "dynamic({\"resource\":\"pods\",\"name\":\"app-01\",\"namespace\":\"default\"}), \"/api/v1/namespaces/default/pods\", dynamic({\"benign\":\"test\"}), datetime(2026-01-01T10:05:00Z), dynamic({\"benign\":\"test\"}), \"get\""
-  ]
+    "dynamic({\"resource\":\"secrets\",\"name\":\"\",\"namespace\":\"kube-system\"}), \"/api/v1/namespaces/kube-system/secrets\", dynamic([\"10.0.0.5\"]), datetime(2026-01-01T10:05:00Z), dynamic({\"username\":\"system:serviceaccount:kube-system:controller\"}), \"list\""
+  ],
+  "behavioral": true
 }

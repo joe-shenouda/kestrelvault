@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"APP01\", datetime(2026-01-01T10:05:00Z), \"192.0.2.20\", \"benign-csmethod\", \"benign-csuristem\", \"benign-csusername\", \"benign-scstatus\""
-  ]
+  ],
+  "behavioral": true
 }

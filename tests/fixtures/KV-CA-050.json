@@ -3,9 +3,34 @@
   "table": "ApiManagementGatewayLogs",
   "schema": "(ApimSubscriptionId:string, CallerIpAddress:string, OperationName:string, ResponseCode:int, TimeGenerated:datetime, Url:string)",
   "positive_rows": [
-    "\"suspicious-apimsubscriptionid\", \"203.0.113.10\", \"Add member to role\", 401, datetime(2026-01-01T10:00:00Z), \"https://evil.example/payload\""
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:00Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:01Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:02Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:03Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:04Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:05Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:06Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:07Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:08Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:09Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:10Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:11Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:12Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:13Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:14Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:15Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:16Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:17Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:18Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:19Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:20Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:21Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:22Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:23Z), \"https://evil.example/payload\"",
+    "\"suspicious-apimsubscriptionid\", \"198.51.100.77\", \"Add member to role\", 401, datetime(2026-01-01T10:00:24Z), \"https://evil.example/payload\""
   ],
   "negative_rows": [
     "\"benign-apimsubscriptionid\", \"192.0.2.20\", \"BenignOperation\", 99, datetime(2026-01-01T10:05:00Z), \"https://learn.microsoft.com/\""
-  ]
+  ],
+  "behavioral": true
 }

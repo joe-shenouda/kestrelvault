@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "\"wkst-benign\", \"notepad.exe\", \"C:\\\\Program Files\\\\App\\\\app.exe\", \"benign.user\", \"explorer.exe\", \"benign-sha256\", datetime(2026-01-01T10:05:00Z)"
-  ]
+  ],
+  "behavioral": true
 }

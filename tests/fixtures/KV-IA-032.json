@@ -3,9 +3,10 @@
   "table": "AADServicePrincipalSignInLogs",
   "schema": "(AppId:string, AutonomousSystemNumber:string, ClientCredentialType:string, IPAddress:string, ResourceDisplayName:string, ResultType:string, ServicePrincipalName:string, TimeGenerated:datetime)",
   "positive_rows": [
-    "\"suspicious-appid\", \"suspicious-autonomoussystemnumber\", \"suspicious-clientcredentialtype\", \"203.0.113.10\", \"suspicious-resourcedisplayname\", \"0\", \"sp-suspicious\", datetime(2026-01-01T10:00:00Z)"
+    "\"app-001\", \"64599\", \"clientSecret\", \"198.51.100.77\", \"Microsoft Graph\", \"0\", \"sp-prod-automation\", datetime(2026-01-01T10:00:00Z)"
   ],
   "negative_rows": [
-    "\"benign-appid\", \"benign-autonomoussystemnumber\", \"benign-clientcredentialtype\", \"192.0.2.20\", \"benign-resourcedisplayname\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
-  ]
+    "\"app-002\", \"64512\", \"clientSecret\", \"198.51.100.10\", \"Microsoft Graph\", \"0\", \"sp-approved\", datetime(2026-01-01T10:05:00Z)"
+  ],
+  "behavioral": true
 }

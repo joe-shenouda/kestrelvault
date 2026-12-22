@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\", \"192.0.2.20\", \"0\", \"Microsoft Excel\", \"benign-autonomoussystemnumber\", \"oAuth2\", \"benign-originalrequestid\", \"benign-risklevelduringsignin\", dynamic({\"countryOrRegion\":\"NL\",\"city\":\"Amsterdam\"}), dynamic({\"isCompliant\":true,\"isManaged\":true,\"operatingSystem\":\"Windows 11\",\"browser\":\"Edge\",\"deviceId\":\"device-900\",\"trustType\":\"AzureAD\",\"countryOrRegion\":\"NL\"}), \"benign-authenticationrequirement\", \"benign-location\""
-  ]
+  ],
+  "behavioral": true
 }

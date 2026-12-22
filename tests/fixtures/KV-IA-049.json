@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "datetime(2026-01-01T10:05:00Z), \"benign.user@contoso.com\", \"Email\", \"https://learn.microsoft.com/\", \"\", \"LogonSuccess\", \"192.0.2.20\", false"
-  ]
+  ],
+  "behavioral": true
 }

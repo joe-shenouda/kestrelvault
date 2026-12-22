@@ -7,5 +7,6 @@
   ],
   "negative_rows": [
     "99, \"benign-emaildirection\", \"benign-networkmessageid\", \"benign.user@contoso.com\", \"newsletter@contoso.com\", \"contoso.com\", \"Weekly status update\", \"\", datetime(2026-01-01T10:05:00Z), 99"
-  ]
+  ],
+  "behavioral": true
 }
