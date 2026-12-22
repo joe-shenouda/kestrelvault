@@ -90,11 +90,12 @@ Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and
 | :--- | :--- | :--- |
 | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | Secrets | Azure OIDC login for Sentinel deployment and Graph token acquisition |
 | `SENTINEL_RG`, `SENTINEL_WORKSPACE` | Variables | Target Log Analytics workspace for the Sentinel ARM bundle |
+| `DEFENDER_XDR_ENABLED` | Variable | Set to `true` to run the Defender XDR job; leave unset on a tenant without Defender XDR custom detections (Sentinel-only CD) |
 | Azure RBAC on the resource group | Permission | Sentinel Contributor or equivalent deployment rights |
-| Graph application permission `CustomDetection.ReadWrite.All` | Permission | Create or update Defender XDR custom detections; admin consent required |
+| Graph application permission `CustomDetection.ReadWrite.All` | Permission | Create or update Defender XDR custom detections; admin consent required; only needed when `DEFENDER_XDR_ENABLED` is `true` |
 | GitHub environment `production` | Protection | Optional required reviewers before real deployments |
 
-Failure-path troubleshooting: a Graph token failure usually means the app registration lacks the Graph app role or admin consent; a Sentinel failure usually means missing resource-group RBAC or a wrong workspace variable. Both jobs support dry-run output before changing a tenant.
+Failure-path troubleshooting: a Graph token failure usually means the app registration lacks the Graph app role or admin consent; a Sentinel failure usually means missing resource-group RBAC or a wrong workspace variable. Both jobs support dry-run output before changing a tenant. The Defender XDR job is skipped unless the `DEFENDER_XDR_ENABLED` repository variable is `true`.
 
 ## Repository Structure
 

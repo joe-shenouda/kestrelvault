@@ -126,7 +126,7 @@ jobs:
 
   deploy-defender:
     needs: build
-    if: ${{ github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'defender_xdr' }}
+    if: ${{ (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'defender_xdr') && vars.DEFENDER_XDR_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
