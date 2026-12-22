@@ -2,6 +2,7 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, Persistence
+- **Techniques:** T1555.006, T1098
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

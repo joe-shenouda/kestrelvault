@@ -67,6 +67,12 @@ def test_normalize_payload_maps_canonical_to_graph_beta():
     assert nrt["id"] == "kv-pe-002"
     assert nrt["status"] == "disabled"
     assert nrt["schedule"] == {"frequency": "PT0S"}
+    assert "mitreTechniques" not in nrt["detectionAction"]["alertTemplate"]
+
+    tagged = compiled_payload("KV-PE-008", "Tagged Rule")
+    tagged["detectionAction"]["alertTemplate"]["mitreTechniques"] = ["T1098.001"]
+    normalized_tagged = normalize_payload(tagged)
+    assert normalized_tagged["detectionAction"]["alertTemplate"]["mitreTechniques"] == ["T1098.001"]
 
 
 def test_normalize_payload_validation_errors():

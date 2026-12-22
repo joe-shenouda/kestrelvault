@@ -5,7 +5,7 @@ import json
 import yaml
 
 from conftest import REPO_ROOT
-from tools.compile_defender_xdr import compile_defender, to_xdr_payload
+from tools.compile_defender_xdr import compile_defender, resolve_xdr_period, to_xdr_payload
 from tools.compile_sentinel import build_arm, compile_sentinel
 
 
@@ -27,13 +27,25 @@ def test_build_arm_scheduled(rule_factory):
     assert props["entityMappings"][0]["fieldMappings"][0] == {"identifier": "FullName", "columnName": "UserPrincipalName"}
 
 
+def test_build_arm_techniques_and_custom_details(rule_factory):
+    rule = rule_factory(
+        techniques=["T1528", "T1078.004", "T1078.002"],
+        custom_details={"SourceASN": "AutonomousSystemNumber", "AppName": "AppDisplayName"},
+    )
+    arm = build_arm(rule)
+    props = arm["properties"]
+    assert props["techniques"] == ["T1528", "T1078"]
+    assert props["subTechniques"] == ["T1078.004", "T1078.002"]
+    assert props["customDetails"] == {"SourceASN": "AutonomousSystemNumber", "AppName": "AppDisplayName"}
+
+
 def test_build_arm_nrt_omits_schedule_and_respects_status(nrt_factory):
     rule = nrt_factory()
     rule["status"] = "experimental"
     arm = build_arm(rule)
     assert arm["kind"] == "NRT"
     assert arm["properties"]["enabled"] is False
-    for key in ("queryFrequency", "queryPeriod", "triggerOperator", "triggerThreshold"):
+    for key in ("queryFrequency", "queryPeriod", "triggerOperator", "triggerThreshold", "techniques", "subTechniques", "customDetails"):
         assert key not in arm["properties"]
 
 
@@ -47,8 +59,30 @@ def test_to_xdr_payload_contract(rule_factory, nrt_factory):
     assert alert["severity"] == "high"
     assert alert["category"] == "InitialAccess"
     assert alert["recommendedActions"] == "Revoke active sessions for the affected account. | Block the confirmed malicious source address and document the outcome."
+    assert "mitreTechniques" not in alert
     nrt_payload = to_xdr_payload(nrt_factory())
     assert nrt_payload["schedule"] == {"period": "0"}
+
+
+def test_xdr_period_mapping_and_mitre_techniques(rule_factory, nrt_factory):
+    assert resolve_xdr_period(nrt_factory()) == "0"
+    for freq, expected in [
+        ("PT15M", "1H"),
+        ("PT1H", "1H"),
+        ("PT3H", "3H"),
+        ("PT6H", "12H"),
+        ("PT12H", "12H"),
+        ("PT24H", "24H"),
+        ("P1D", "24H"),
+    ]:
+        doc = rule_factory()
+        doc["schedule"]["query_frequency"] = freq
+        assert resolve_xdr_period(doc) == expected
+    tagged = rule_factory(techniques=["T1550.004", "T1528"])
+    tagged["schedule"]["query_frequency"] = "PT3H"
+    payload = to_xdr_payload(tagged)
+    assert payload["schedule"] == {"period": "3H"}
+    assert payload["detectionAction"]["alertTemplate"]["mitreTechniques"] == ["T1550.004", "T1528"]
 
 
 def test_compile_temp_repo_and_stale_cleanup(tmp_path, temp_repo, rule_factory, nrt_factory):
@@ -94,4 +128,4 @@ def test_actual_catalog_compiler_counts():
     assert len(sentinel_rules) == 339
     assert len(defender_rules) == 281
     assert all(build_arm(r)["name"].startswith("[concat(parameters('workspaceName')") for r in sentinel_rules)
-    assert all(to_xdr_payload(r)["schedule"]["period"] in ("0", "1H") for r in defender_rules)
+    assert all(to_xdr_payload(r)["schedule"]["period"] in ("0", "1H", "3H", "12H", "24H") for r in defender_rules)

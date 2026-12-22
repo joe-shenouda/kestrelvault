@@ -56,6 +56,15 @@ def normalize_payload(payload: dict[str, Any]) -> dict[str, Any]:
     frequency = period_to_frequency(schedule.get("period", "1H"))
     enabled = bool(payload.get("isEnabled", True))
     rule_id = derive_rule_id(display_name, payload.get("id"))
+    alert_template: dict[str, Any] = {
+        "title": alert["title"],
+        "description": alert["description"],
+        "severity": str(alert["severity"]).lower(),
+        "category": alert["category"],
+        "recommendedActions": alert.get("recommendedActions"),
+    }
+    if alert.get("mitreTechniques"):
+        alert_template["mitreTechniques"] = list(alert["mitreTechniques"])
     normalized = {
         "@odata.type": "#microsoft.graph.security.detectionRule",
         "id": rule_id,
@@ -64,15 +73,7 @@ def normalize_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "status": "enabled" if enabled else "disabled",
         "queryCondition": {"queryText": payload["queryCondition"]["queryText"]},
         "schedule": {"frequency": frequency},
-        "detectionAction": {
-            "alertTemplate": {
-                "title": alert["title"],
-                "description": alert["description"],
-                "severity": str(alert["severity"]).lower(),
-                "category": alert["category"],
-                "recommendedActions": alert.get("recommendedActions"),
-            }
-        },
+        "detectionAction": {"alertTemplate": alert_template},
     }
     return normalized
 

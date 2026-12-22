@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -11,8 +12,10 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from requests.adapters import HTTPAdapter
 import yaml
 
+_DEFAULT_REQUESTS_POST = requests.post
 TABLE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -26,13 +29,52 @@ def load_local_data(root: Path) -> dict[str, Any]:
     return json.loads(wl_file.read_text(encoding="utf-8")) if wl_file.exists() else {"watchlists": {}}
 
 
-def main() -> int:
-    p = argparse.ArgumentParser(description="Validate KestrelVault rule fixtures.")
-    p.add_argument("--analyzer-url", default=os.getenv("KV_ANALYZER_URL"))
-    p.add_argument("--repo-root", default=".")
-    a = p.parse_args()
-    root = Path(a.repo_root).resolve()
-    analyzer_url = (a.analyzer_url or "").strip() or None
+def _make_session(workers: int) -> requests.Session:
+    session = requests.Session()
+    pool_size = max(1, workers)
+    adapter = HTTPAdapter(pool_connections=pool_size, pool_maxsize=pool_size)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
+
+def _analyze_fixture(
+    analyzer_url: str,
+    rid: str,
+    table: str,
+    schema: str,
+    data: dict[str, Any],
+    rule: dict[str, Any],
+    local_data: dict[str, Any],
+    session: requests.Session | None = None,
+) -> list[str]:
+    fail_lines: list[str] = []
+    post_fn = session.post if (session is not None and requests.post is _DEFAULT_REQUESTS_POST) else requests.post
+    for label in ("positive_rows", "negative_rows"):
+        wrapped = build_wrapped_query(table, schema, data[label], rule["query"])
+        try:
+            resp = post_fn(
+                analyzer_url.rstrip("/") + "/api/analyze",
+                json={"query": wrapped, "environment": rule["platform"], "local_data": local_data},
+                timeout=30,
+            )
+        except requests.RequestException as exc:
+            fail_lines.append(f"[FAIL] {rid} ({label}): analyzer request failed: {exc}")
+            continue
+        if resp.status_code != 200:
+            fail_lines.append(f"[FAIL] {rid} ({label}): analyzer HTTP {resp.status_code}: {resp.text[:160]}")
+            continue
+        analysis = resp.json()
+        parse_errs = analysis.get("parsing_errors", [])
+        if parse_errs:
+            details = [str(item.get("message") if isinstance(item, dict) else item) for item in parse_errs]
+            fail_lines.append(f"[FAIL] {rid} ({label}): {details}")
+    return fail_lines
+
+
+def run_fixtures(root: Path, analyzer_url: str | None, workers: int = 1) -> int:
+    if workers < 1:
+        raise ValueError("workers must be >= 1")
     local_data = load_local_data(root)
 
     rules: dict[str, dict[str, Any]] = {}
@@ -47,63 +89,91 @@ def main() -> int:
         print("[FAIL] No fixtures found under tests/fixtures/", file=sys.stderr)
         return 1
 
-    errors = 0
+    staged: list[dict[str, Any]] = []
     for fx in fixtures:
+        fail_lines: list[str] = []
         try:
             data = json.loads(fx.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
-            print(f"[FAIL] Fixture {fx.name}: cannot read JSON ({exc})")
-            errors += 1
+            staged.append({"rid": None, "fail_lines": [f"[FAIL] Fixture {fx.name}: cannot read JSON ({exc})"], "analyze": None})
             continue
         rid = data.get("rule_id")
         if rid not in rules:
-            print(f"[FAIL] Fixture {fx.name} references unknown rule {rid}")
-            errors += 1
+            staged.append({"rid": rid, "fail_lines": [f"[FAIL] Fixture {fx.name} references unknown rule {rid}"], "analyze": None})
             continue
         rule = rules[rid]
         table = str(data.get("table") or "")
         schema = str(data.get("schema") or "")
         if not TABLE_RE.match(table) or not schema.startswith("(") or not schema.endswith(")"):
-            print(f"[FAIL] Fixture {fx.name}: invalid table or schema")
-            errors += 1
+            staged.append({"rid": rid, "fail_lines": [f"[FAIL] Fixture {fx.name}: invalid table or schema"], "analyze": None})
             continue
         rows_ok = True
         for label in ("positive_rows", "negative_rows"):
             rows = data.get(label)
             if not isinstance(rows, list) or not rows:
-                print(f"[FAIL] {rid} ({label}): fixture must include at least one row")
-                errors += 1
+                fail_lines.append(f"[FAIL] {rid} ({label}): fixture must include at least one row")
                 rows_ok = False
         if not rows_ok:
+            staged.append({"rid": rid, "fail_lines": fail_lines, "analyze": None})
             continue
-        if analyzer_url:
-            for label in ("positive_rows", "negative_rows"):
-                wrapped = build_wrapped_query(table, schema, data[label], rule["query"])
-                try:
-                    resp = requests.post(
-                        analyzer_url.rstrip("/") + "/api/analyze",
-                        json={"query": wrapped, "environment": rule["platform"], "local_data": local_data},
-                        timeout=30,
-                    )
-                except requests.RequestException as exc:
-                    print(f"[FAIL] {rid} ({label}): analyzer request failed: {exc}")
-                    errors += 1
-                    continue
-                if resp.status_code != 200:
-                    print(f"[FAIL] {rid} ({label}): analyzer HTTP {resp.status_code}: {resp.text[:160]}")
-                    errors += 1
-                    continue
-                analysis = resp.json()
-                parse_errs = analysis.get("parsing_errors", [])
-                if parse_errs:
-                    details = []
-                    for item in parse_errs:
-                        details.append(str(item.get("message") if isinstance(item, dict) else item))
-                    print(f"[FAIL] {rid} ({label}): {details}")
-                    errors += 1
-        print(f"[PASS] {rid} fixture validated")
+        staged.append(
+            {
+                "rid": rid,
+                "fail_lines": fail_lines,
+                "analyze": (rid, table, schema, data, rule) if analyzer_url else None,
+            }
+        )
+
+    if analyzer_url:
+        to_analyze = [idx for idx, item in enumerate(staged) if item["analyze"] is not None]
+        if to_analyze:
+            session = _make_session(workers)
+            try:
+                if workers == 1 or len(to_analyze) == 1:
+                    results_by_idx = {
+                        idx: _analyze_fixture(analyzer_url, *staged[idx]["analyze"], local_data, session=session)
+                        for idx in to_analyze
+                    }
+                else:
+                    results_by_idx = {}
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+                        future_map = {
+                            executor.submit(
+                                _analyze_fixture, analyzer_url, *staged[idx]["analyze"], local_data, session
+                            ): idx
+                            for idx in to_analyze
+                        }
+                        for future in concurrent.futures.as_completed(future_map):
+                            idx = future_map[future]
+                            results_by_idx[idx] = future.result()
+            finally:
+                session.close()
+            for idx in to_analyze:
+                staged[idx]["fail_lines"].extend(results_by_idx[idx])
+
+    errors = 0
+    for item in staged:
+        for line in item["fail_lines"]:
+            print(line)
+            errors += 1
+        if item["rid"] and not item["fail_lines"]:
+            print(f"[PASS] {item['rid']} fixture validated")
+
     print(f"Validated {len(fixtures)} fixtures | {errors} errors")
     return 1 if errors else 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Validate KestrelVault rule fixtures.")
+    p.add_argument("--analyzer-url", default=os.getenv("KV_ANALYZER_URL"))
+    p.add_argument("--repo-root", default=".")
+    p.add_argument("--workers", type=int, default=1, help="Number of concurrent KQLAnalyzer HTTP workers (default: 1).")
+    a = p.parse_args()
+    if a.workers < 1:
+        p.error("--workers must be >= 1")
+    root = Path(a.repo_root).resolve()
+    analyzer_url = (a.analyzer_url or "").strip() or None
+    return run_fixtures(root, analyzer_url, workers=a.workers)
 
 
 if __name__ == "__main__":

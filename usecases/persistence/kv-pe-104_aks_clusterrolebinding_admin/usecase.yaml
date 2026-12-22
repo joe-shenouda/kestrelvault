@@ -9,6 +9,8 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - Persistence
+techniques:
+- T1098.003
 required_data_connectors:
 - Azure Kubernetes Service
 tables:

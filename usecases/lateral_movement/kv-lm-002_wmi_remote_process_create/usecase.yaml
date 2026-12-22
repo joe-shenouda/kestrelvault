@@ -9,6 +9,8 @@ rule_kind: NRT
 severity: High
 tactics:
 - LateralMovement
+techniques:
+- T1047
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

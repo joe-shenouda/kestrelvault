@@ -2,6 +2,7 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
+- **Techniques:** T1098.003
 - **Status:** `production` (`v1.0.0`)
 
 ## Description

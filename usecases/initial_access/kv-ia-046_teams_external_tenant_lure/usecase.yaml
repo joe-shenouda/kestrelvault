@@ -9,6 +9,8 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - InitialAccess
+techniques:
+- T1566.002
 required_data_connectors:
 - Microsoft Defender for Office 365
 tables:

@@ -80,11 +80,17 @@ def test_generated_docs_are_current_and_complete():
             expected_metadata[tactic] += 1
     assert metadata == expected_metadata
     assert metadata["InitialAccess"] >= 120 and metadata["DefenseEvasion"] >= 50
-    assert layer["techniques"] == []
+    assert len(layer["techniques"]) >= 20
+    assert layer["gradient"]["maxValue"] >= 1
+    assert all(
+        item["enabled"] is True and item["score"] >= 1 and item["techniqueID"].startswith("T")
+        for item in layer["techniques"]
+    )
     manifest = json.loads(rendered[REPO_ROOT / "docs" / "catalog.json"])
     assert manifest["total"] == 510
     assert manifest["schemaVersion"] == 2
     assert len(manifest["rules"]) == 510
+    assert len(manifest["techniques"]) == len(layer["techniques"])
     assert build_docs(REPO_ROOT, check=True) == 0
 
 

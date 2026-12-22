@@ -9,6 +9,9 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1550.004
+- T1528
 required_data_connectors:
 - Microsoft Entra ID
 tables:

@@ -189,3 +189,54 @@ def test_build_wrapped_query():
     )
     assert wrapped.startswith("let DeviceProcessEvents = datatable(Timestamp:datetime, DeviceName:string)[")
     assert "DeviceProcessEvents | project Timestamp" in wrapped
+
+
+def test_build_docs_populates_mitre_techniques(tmp_path):
+    tagged = make_rule_doc("KV-TS-001", techniques=["T1528", "T1078.004"])
+    untagged = make_nrt_doc("KV-TS-002")
+    root = write_repo(tmp_path, [tagged, untagged])
+    assert build_docs(root) == 0
+    pb_tagged = (root / "docs" / "playbooks" / "kv-ts-001.md").read_text(encoding="utf-8")
+    pb_untagged = (root / "docs" / "playbooks" / "kv-ts-002.md").read_text(encoding="utf-8")
+    assert "- **Techniques:** T1528, T1078.004" in pb_tagged
+    assert "**Techniques:**" not in pb_untagged
+    layer = json.loads((root / "docs" / "mitre_navigator_layer.json").read_text(encoding="utf-8"))
+    assert [t["techniqueID"] for t in layer["techniques"]] == ["T1078.004", "T1528"]
+    assert layer["techniques"][0]["score"] == 1
+    assert "KV-TS-001" in layer["techniques"][0]["comment"]
+    manifest = json.loads((root / "docs" / "catalog.json").read_text(encoding="utf-8"))
+    assert manifest["techniques"] == {"T1078.004": 1, "T1528": 1}
+
+
+def test_kv_test_runner_workers_concurrency(tmp_path, monkeypatch, capsys):
+    from tools import kv_test_runner
+
+    class FakeResp:
+        status_code = 200
+        text = "{}"
+
+        def json(self):
+            return {"parsing_errors": []}
+
+    root = write_repo(tmp_path, [make_rule_doc("KV-TS-001"), make_nrt_doc("KV-TS-002")])
+    fx_dir = root / "tests" / "fixtures"
+    fx_dir.mkdir(parents=True)
+    for rid, table in [("KV-TS-001", "SigninLogs"), ("KV-TS-002", "DeviceProcessEvents")]:
+        (fx_dir / f"{rid}.json").write_text(
+            json.dumps({
+                "rule_id": rid,
+                "table": table,
+                "schema": "(Timestamp:datetime)",
+                "positive_rows": ["datetime(2026-01-01T10:00:00Z)"],
+                "negative_rows": ["datetime(2026-01-01T10:05:00Z)"],
+            }),
+            encoding="utf-8",
+        )
+
+    monkeypatch.setattr(kv_test_runner.requests, "post", lambda *a, **kw: FakeResp())
+    assert kv_test_runner.run_fixtures(root, "http://analyzer.test", workers=2) == 0
+    out = capsys.readouterr().out
+    assert "[PASS] KV-TS-001 fixture validated" in out
+    assert "[PASS] KV-TS-002 fixture validated" in out
+    assert "Validated 2 fixtures | 0 errors" in out
+

@@ -33,6 +33,22 @@ def build_arm(rule: dict[str, Any]) -> dict[str, Any]:
             for e in rule["entity_mappings"]
         ],
     }
+    raw_techniques = rule.get("techniques") or []
+    if raw_techniques:
+        parent_techniques: list[str] = []
+        sub_techniques: list[str] = []
+        for tech in raw_techniques:
+            parent = str(tech).split(".", 1)[0]
+            if parent not in parent_techniques:
+                parent_techniques.append(parent)
+            if "." in str(tech) and str(tech) not in sub_techniques:
+                sub_techniques.append(str(tech))
+        props["techniques"] = parent_techniques
+        if sub_techniques:
+            props["subTechniques"] = sub_techniques
+    custom_details = rule.get("custom_details")
+    if isinstance(custom_details, dict) and custom_details:
+        props["customDetails"] = dict(custom_details)
     if kind == "Scheduled":
         s = rule["schedule"]
         props.update(
