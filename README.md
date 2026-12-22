@@ -2,13 +2,15 @@
 
 # KestrelVault
 
-**510 validated KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR — with paired fixtures, compilers, Bicep, SOAR playbooks and CI/CD.**
+**510 KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR — 100% MITRE ATT&CK v15 mapped, 0 verification warnings, 492/492 single-table behavioral KQL tests, deployment tiers, compilers, Bicep, SOAR playbooks, and CI/CD.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml/badge.svg)](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/kestrelvault/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/kestrelvault)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
-[![KQLAnalyzer validated](https://img.shields.io/badge/KQLAnalyzer-validated-brightgreen.svg)](vendor/KQLAnalyzer)
+[![KQLAnalyzer validated](https://img.shields.io/badge/KQLAnalyzer-510%2F510%20passed%20%7C%200%20warnings-brightgreen.svg)](vendor/KQLAnalyzer)
+[![Behavioral KQL Tests](https://img.shields.io/badge/Behavioral%20KQL%20Tests-492%2F492%20single--table-brightgreen.svg)](docs/testing.md)
+[![MITRE ATT&CK v15](https://img.shields.io/badge/MITRE%20ATT%26CK%20v15-151%20techniques-blue.svg)](docs/mitre_navigator_layer.json)
 
 ![KestrelVault validating 510 KQL rules, compiling Sentinel and Defender bundles and building the catalog](docs/assets/demo.gif)
 
@@ -16,9 +18,17 @@
 
 ---
 
-**KestrelVault** is an open-source, production-oriented detection catalog of **510 KQL rules** for **Microsoft Sentinel**, **Microsoft Defender XDR**, and unified XDR environments. Every rule is a validated YAML contract that compiles to Sentinel ARM/YAML deployment bundles and Defender XDR Graph Security payloads, with paired positive and negative test fixtures and a per-rule analyst playbook.
+**KestrelVault** is an open-source, production-ready Detection-as-Code catalog of **510 KQL rules** for **Microsoft Sentinel**, **Microsoft Defender XDR**, and unified XDR environments. Every rule is a Schema v2 YAML contract validated with **0 errors and 0 warnings**, mapped to **MITRE ATT&CK v15**, classified by rollout tier, backed by paired positive/negative test fixtures, and paired with a rule-specific analyst playbook.
 
 **Project page:** [www.shenouda.nl/kestrelvault](https://www.shenouda.nl/kestrelvault/) &middot; **Source and issues:** [github.com/joe-shenouda/kestrelvault](https://github.com/joe-shenouda/kestrelvault)
+
+## Production Highlights
+
+- **Zero-warning verification (510/510 rules):** Every rule passes strict JSON Schema v2, NRT safety, watchlist alignment, hygiene checks (no `now()` timestamp projections; endpoint `AccountName` mapped to `Name`), and Dockerized `KQLAnalyzer` semantic validation with **0 errors and 0 warnings** (average quality **85.1/100**).
+- **Behavioral KQL proof (492/492 single-table rules — 96.5% of catalog):** Deterministic local KQL execution (`tools/kv_kql_eval.py`) runs in CI across every single-table rule in `core` (86/86), `standard` (310/310), and `tuning_required` (96/96) — verifying that realistic attack telemetry fires, mapped entities are populated, and benign/watchlist-excluded rows stay silent — alongside 510/510 `KQLAnalyzer` fixture validations.
+- **Full MITRE ATT&CK v15 coverage (510/510 rules, 151 unique techniques):** Every rule declares ATT&CK techniques/sub-techniques, compiled into Sentinel ARM/YAML, Defender XDR payloads, an interactive Navigator v4.5 heatmap (`docs/mitre_navigator_layer.json`), and CLI coverage reports (`tools/kv_coverage_report.py`).
+- **Safe staged rollout via deployment tiers:** Rules are segmented into `core` (87), `standard` (321), and `tuning_required` (102), with `--tier` and `--disabled` compiler flags, Sentinel overlap suppression (`suppressionEnabled`/`suppressionDuration`) and entity-grouped `incidentConfiguration`, and Defender XDR `impactedAssets` + dynamic period resolution.
+- **Rule-specific playbooks & zero doc drift:** All 510 rules carry concrete descriptions and actionable triage/containment steps (zero templated boilerplate), auto-rendered into `docs/playbooks/` and `docs/catalog.json` and drift-checked in CI (`tools/build_docs.py --check`).
 
 ## Coverage Overview
 
@@ -31,9 +41,15 @@
 | **Lateral Movement** | `KV-LM-001` - `KV-LM-050` | 50 | Remote service/WMI/WinRM execution, SMB admin shares, SSH/RDP pivoting, cloud cross-subscription movement | Sentinel, Defender XDR (NRT), Unified XDR |
 | **Exfiltration & Impact** | `KV-EX-001` - `KV-EX-050` | 50 | Bulk cloud/SharePoint egress, archive staging, backup destruction, shadow copy deletion, ransomware behaviour | Sentinel, Defender XDR (NRT), Unified XDR |
 
-**Totals:** 510 rules | 339 Sentinel-compiled | 281 Defender XDR-compiled | 510 positive/negative fixtures (1,020 rows) | 510 analyst playbooks | average quality score **85.1/100** (minimum gate 70).
+### Deployment Tiers
 
-Every production rule carries a paired positive and negative fixture under `tests/fixtures/`, a generated playbook, and declared data connectors and tables under schema v2. The catalog includes 21 hand-crafted anchor rules across identity, endpoint, email, directory, cloud and expansion tactics.
+| Tier | Rules | Behavioral Fixtures | Recommended Rollout |
+| :--- | :---: | :---: | :--- |
+| **`core`** | 87 | 86 / 86 single-table | Day-one high-confidence detections (`--tier core`) |
+| **`standard`** | 321 | 310 / 310 single-table | Phase-two broad coverage after baseline review (`--tier standard`) |
+| **`tuning_required`** | 102 | 96 / 96 single-table | Volume/anomaly detections; deploy in audit mode first (`--tier tuning_required --disabled`) |
+
+**Totals:** 510 rules | 339 Sentinel-compiled | 281 Defender XDR-compiled | 151 unique MITRE ATT&CK v15 techniques | 510 paired fixtures (**492** behavioral + 18 multi-table schema/syntax) | 510 rule-specific analyst playbooks | **0 errors, 0 warnings** | average quality score **85.1/100** (minimum gate 70).
 
 ## Quick Start (3-Command Local Validation)
 
@@ -43,14 +59,18 @@ make verify
 make compile
 ```
 
-Then run the remaining local gates:
+Then run the remaining local gates and utilities:
 
 ```bash
-make manifests     # pre-flight the six CSV manifests
-make test          # 510 positive/negative fixtures against KQLAnalyzer
-make docs          # CATALOG.md, 510 playbooks, MITRE Navigator layer, catalog.json
-make autofix       # build/repair_queue.json (exits 0 when all buckets are empty)
-python3 tools/kv_coverage_report.py   # coverage breakdown by tactic, platform, connector and MITRE technique
+make manifests                                                # pre-flight the six CSV manifests
+make test                                                     # 510 fixtures against KQLAnalyzer
+python3 tools/kv_test_runner.py --eval-behavior               # deterministic behavioral KQL evaluation (492 single-table rules)
+python3 tools/kv_verify.py --strict --json                    # machine-readable verification report (0 errors, 0 warnings)
+make docs                                                     # CATALOG.md, 510 playbooks, MITRE Navigator layer, catalog.json
+make autofix                                                  # build/repair_queue.json (exits 0 when all buckets are empty)
+python3 tools/kv_coverage_report.py                           # coverage by tactic, tier, platform, connector and MITRE technique
+python3 tools/compile_sentinel.py --tier core --disabled      # compile high-confidence starter pack in audit mode
+python3 tools/compile_defender_xdr.py --tier core --disabled  # compile Defender XDR starter pack in audit mode
 ```
 
 Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and GNU Make on Linux/macOS/WSL. The KQLAnalyzer service is built from the pinned upstream submodule at `vendor/KQLAnalyzer` and served at `http://localhost:8000` (override with `KV_ANALYZER_URL`).
@@ -59,27 +79,27 @@ Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and
 
 | Gate | Tool | What It Enforces |
 | :--- | :--- | :--- |
-| Schema v2 | `tools/kv_verify.py` | Required fields, optional MITRE `techniques`, enums, ID/GUID uniqueness, schedule guards (`--json` stdout mode, `--workers N` concurrency) |
-| Stub detection | `tools/kv_verify.py` | Rejects default scaffold queries from `kv_bulk_materialize.py` |
+| Schema v2 | `tools/kv_verify.py` | Required fields, `deployment_tier`, MITRE `techniques`, enums, ID/GUID uniqueness, schedule guards (`--json` stdout mode, `--workers N` concurrency) |
+| Stub & hygiene checks | `tools/kv_verify.py` | Rejects scaffold placeholders; flags `now()` timestamp projections and mismatched endpoint `AccountName` identifiers (`0 warnings` enforced in tests) |
 | Table consistency | `tools/kv_verify.py` | Declared `tables` appear in query; analyzer-referenced tables are declared |
 | NRT safety | `tools/kv_verify.py` | Blocks `join`, `union`, `search *`, `externaldata`, `_GetWatchlist`, `ago()`, `evaluate`, and schedules on NRT rules |
 | Watchlist alignment | `tools/kv_verify.py` | `tuning.watchlists` exactly matches `_GetWatchlist()` calls; every alias has a schema |
 | KQL semantics | KQLAnalyzer REST API | Parsing errors plus every entity-mapping column in `output_columns` |
 | Quality scoring | `tools/kv_verify.py` | Deterministic 0-100 score; strict mode blocks below 70 |
-| Fixture harness | `tools/kv_test_runner.py` | Wraps each query in positive and negative `datatable()` blocks and validates both (`--workers N`, `--eval-behavior` local KQL logic evaluation via `tools/kv_kql_eval.py`) |
+| Behavioral & fixture harness | `tools/kv_test_runner.py` & `tools/kv_kql_eval.py` | Validates all 510 fixtures against KQLAnalyzer (`--workers N`) and executes 492/492 single-table KQL pipelines locally (`--eval-behavior`) against watchlist CSVs to prove positive hits and negative silence |
 | Manifest pre-flight | `tools/kv_check_manifests.py` | CSV headers, ID/slug syntax, uniqueness, name lengths, platform/kind values |
 | Repair dispatch | `tools/kv_autofix_dispatch.py` | Buckets any failures into `build/repair_queue.json` and exits non-zero until the queue is empty |
 | Coverage report | `tools/kv_coverage_report.py` | Markdown breakdown by tactic, platform, deployment tier, required data connector, and MITRE ATT&CK technique (`--out docs/COVERAGE.md`) |
 
 ## Continuous Integration
 
-`.github/workflows/ci-validate.yml` runs the full pipeline on Ubuntu (Python 3.12): unit tests, manifest pre-flight, Dockerized KQLAnalyzer startup, strict schema/quality/NRT/KQL verification, all 510 fixtures (including behavioral KQL evaluation), Sentinel + Defender XDR compilation, the documentation drift check and the repair-queue dry run, then aggregates everything behind a required `ci-ok` check. `.github/workflows/cd-deploy.yml` builds deployment payloads and deploys to Azure via OIDC (manual dispatch is dry-run by default; see CD Configuration below).
+`.github/workflows/ci-validate.yml` runs the full pipeline on Ubuntu (Python 3.12): `pytest -q` (unit tests, 0-warning catalog gate, and all **492** behavioral KQL fixtures), manifest pre-flight, Dockerized KQLAnalyzer startup, strict schema/quality/NRT/KQL verification across all 510 rules, all 510 fixtures against KQLAnalyzer, Sentinel + Defender XDR compilation, the documentation drift check (`build_docs.py --check`), and the repair-queue dry run — aggregated behind a required `ci-ok` check alongside CodeQL and OpenSSF Scorecard. `.github/workflows/cd-deploy.yml` builds deployment payloads and deploys to Azure via OIDC (manual dispatch is dry-run by default; see CD Configuration below).
 
 ## Deployment
 
 - **Staged rollout tiers:** Every rule carries a `deployment_tier` (`core`, `standard`, or `tuning_required`). Start safely in production by compiling only the high-confidence starter pack or deploying in audit/disabled mode: `python3 tools/compile_sentinel.py --tier core --disabled` and `python3 tools/compile_defender_xdr.py --tier core --disabled`.
-- **Microsoft Sentinel:** Deploy `deploy/compiled/sentinel_arm/kestrelvault_sentinel_bundle.json` with Azure CLI, wrap it with `deploy/bicep/analytics_rules.bicep`, or use `.github/workflows/cd-deploy.yml`. Scheduled rules include overlap suppression (`suppressionEnabled`/`suppressionDuration`) and entity-based `incidentConfiguration`. A portable YAML mirror is written to `deploy/compiled/sentinel_yaml/`.
-- **Microsoft Defender XDR:** Compiled payloads live in `deploy/compiled/defender_xdr_json/` with derived `impactedAssets` and `mitreTechniques`. `tools/kv_deploy_defender.py` translates the canonical payload to the current Graph beta custom-detection contract (`id`, `status`, `schedule.frequency`) and upserts idempotently.
+- **Microsoft Sentinel:** Deploy `deploy/compiled/sentinel_arm/kestrelvault_sentinel_bundle.json` with Azure CLI, wrap it with `deploy/bicep/analytics_rules.bicep`, or use `.github/workflows/cd-deploy.yml`. Scheduled rules include overlap suppression (`suppressionEnabled`/`suppressionDuration`), entity-based `incidentConfiguration`, MITRE `techniques`/`subTechniques`, and `customDetails`. A portable YAML mirror is written to `deploy/compiled/sentinel_yaml/`.
+- **Microsoft Defender XDR:** Compiled payloads live in `deploy/compiled/defender_xdr_json/` with derived `impactedAssets`, `mitreTechniques`, and mapped schedule periods (`0`, `1H`, `3H`, `12H`, `24H`). `tools/kv_deploy_defender.py` translates the canonical payload to the current Graph beta custom-detection contract (`id`, `status`, `schedule.frequency`) and upserts idempotently.
 - **Watchlists:** Provision `deploy/bicep/watchlists.bicep` after replacing the sample rows; CSV templates are in `lib/watchlists/csv/`. See [docs/watchlists.md](docs/watchlists.md).
 - **SOAR automation:** Parameterized Logic App templates in `deploy/playbooks/` revoke Entra sessions and isolate Defender-managed devices.
 - **SOC tuning:** Deploy `deploy/workbooks/kestrelvault_tuning_workbook.json` for alert volume, noisy-entity and connector-health panels.
@@ -106,15 +126,15 @@ Failure-path troubleshooting: a Graph token failure usually means the app regist
 - `schemas/usecase.schema.json` - JSON Schema v2 contract, including `required_data_connectors`, `tables`, `deployment_tier`, and MITRE `techniques`.
 - `tools/` - Validator (`kv_verify.py`), compilers (`compile_sentinel.py`, `compile_defender_xdr.py`), fixture runner (`kv_test_runner.py`), behavioral KQL evaluator (`kv_kql_eval.py`), coverage report (`kv_coverage_report.py`), docs generator (`build_docs.py`), manifest validator (`kv_check_manifests.py`), bulk materializer (`kv_bulk_materialize.py`), scaffolder (`kv_scaffold.py`), repair dispatcher (`kv_autofix_dispatch.py`), and Defender deploy helper (`kv_deploy_defender.py`).
 - `manifests/` - Six full CSV manifests covering all 510 rules.
-- `tests/` - Unit/integration tests and `tests/fixtures/` with one positive/negative fixture per rule.
+- `tests/` - Unit/integration tests and `tests/fixtures/` with 510 paired fixtures (492 marked `"behavioral": true`).
 - `lib/watchlists/` - Watchlist schemas and ready-to-import CSV templates.
 - `deploy/` - Bicep modules, compiled outputs (generated, git-ignored), SOAR playbooks, tuning workbook and validation reports.
-- `docs/` - Generated `CATALOG.md`, 510 playbooks, MITRE layer, `catalog.json`, operator guides and the project page source under `docs/shenouda-page/`.
+- `docs/` - Generated `CATALOG.md`, 510 playbooks, MITRE Navigator v4.5 layer, `catalog.json`, operator guides and the project page source under `docs/shenouda-page/`.
 - `vendor/KQLAnalyzer/` - Pinned upstream KQLAnalyzer submodule used by the local REST service.
 
 ## Adding or Changing a Rule
 
-See [docs/rule-authoring.md](docs/rule-authoring.md) and [KQL_SCHEMA_AND_STYLE_GUIDE.md](KQL_SCHEMA_AND_STYLE_GUIDE.md). Production changes require all gates to pass, including the fixture harness, manifest pre-flight and documentation drift check. Never commit scaffold placeholder queries.
+See [docs/rule-authoring.md](docs/rule-authoring.md) and [KQL_SCHEMA_AND_STYLE_GUIDE.md](KQL_SCHEMA_AND_STYLE_GUIDE.md). Production changes require all gates to pass with **0 errors and 0 warnings**, including behavioral fixture evaluation (`--eval-behavior`), manifest pre-flight, and the documentation drift check. Never commit scaffold placeholder queries.
 
 ## Documentation
 
