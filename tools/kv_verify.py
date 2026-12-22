@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -11,8 +12,11 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from requests.adapters import HTTPAdapter
 import yaml
 from jsonschema import Draft202012Validator
+
+_DEFAULT_REQUESTS_POST = requests.post
 
 NRT_BANNED: list[tuple[str, str]] = [
     (r"\bsearch\s+\*", "NRT syntax violation: {pat}"),
@@ -34,6 +38,15 @@ DEFAULT_MIN_SCORE = 70
 def load_local_data(root: Path) -> dict[str, Any]:
     wl_file = root / "lib" / "watchlists" / "watchlist_schemas.json"
     return json.loads(wl_file.read_text(encoding="utf-8")) if wl_file.exists() else {"watchlists": {}}
+
+
+def _make_session(workers: int) -> requests.Session:
+    session = requests.Session()
+    pool_size = max(1, workers)
+    adapter = HTTPAdapter(pool_connections=pool_size, pool_maxsize=pool_size)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
 
 
 def quality_score(doc: dict[str, Any]) -> tuple[int, dict[str, int]]:
@@ -72,11 +85,17 @@ def _schema_error_message(error: Any) -> str:
     return f"{error.message} at {location}" if location else error.message
 
 
-def _analyze_query(analyzer_url: str, doc: dict[str, Any], local_data: dict[str, Any]) -> tuple[list[str], list[str]]:
+def _analyze_query(
+    analyzer_url: str,
+    doc: dict[str, Any],
+    local_data: dict[str, Any],
+    session: requests.Session | None = None,
+) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     referenced_tables: list[str] = []
+    post_fn = session.post if (session is not None and requests.post is _DEFAULT_REQUESTS_POST) else requests.post
     try:
-        resp = requests.post(
+        resp = post_fn(
             analyzer_url.rstrip("/") + "/api/analyze",
             json={"query": doc["query"], "environment": doc["platform"], "local_data": local_data},
             timeout=15,
@@ -111,7 +130,11 @@ def validate_repo(
     strict: bool,
     min_score: int = DEFAULT_MIN_SCORE,
     report: Path | None = None,
+    json_output: bool = False,
+    workers: int = 1,
 ) -> int:
+    if workers < 1:
+        raise ValueError("workers must be >= 1")
     schema_path = root / "schemas" / "usecase.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -127,8 +150,12 @@ def validate_repo(
     report_rules: list[dict[str, Any]] = []
     usecase_files = sorted((root / "usecases").rglob("usecase.yaml"))
     if not usecase_files:
-        print("[FAIL] no usecase.yaml files found under usecases/")
+        if not json_output:
+            print("[FAIL] no usecase.yaml files found under usecases/")
         total_errors += 1
+
+    # Pass 1: deterministic local static validation in sorted file order.
+    staged: list[dict[str, Any]] = []
     for yf in usecase_files:
         rule_errors: list[str] = []
         rule_warnings: list[str] = []
@@ -143,6 +170,8 @@ def validate_repo(
             rule_errors.append(f"YAML parse error: {exc}")
         rid = doc.get("id") if isinstance(doc, dict) else None
         rid_label = rid or yf.parent.name
+        declared_tables: list[str] = []
+        needs_analyzer = False
         if doc:
             rule_errors.extend(_schema_error_message(err) for err in validator.iter_errors(doc))
             rguid = doc.get("guid")
@@ -190,11 +219,62 @@ def validate_repo(
                 # The style guide also forbids watchlists in NRT queries; _GetWatchlist is covered above.
 
             if analyzer_url and query and doc.get("platform"):
-                analyzer_errors, referenced_tables = _analyze_query(analyzer_url, doc, local_data)
-                rule_errors.extend(analyzer_errors)
+                needs_analyzer = True
+
+        staged.append(
+            {
+                "yf": yf,
+                "doc": doc,
+                "rid_label": rid_label,
+                "rule_errors": rule_errors,
+                "rule_warnings": rule_warnings,
+                "declared_tables": declared_tables,
+                "needs_analyzer": needs_analyzer,
+            }
+        )
+
+    # Pass 2: KQLAnalyzer HTTP calls with pooled session and optional worker concurrency.
+    if analyzer_url:
+        to_analyze = [idx for idx, item in enumerate(staged) if item["needs_analyzer"]]
+        if to_analyze:
+            session = _make_session(workers)
+            try:
+                if workers == 1 or len(to_analyze) == 1:
+                    results_by_idx = {
+                        idx: _analyze_query(analyzer_url, staged[idx]["doc"], local_data, session=session)
+                        for idx in to_analyze
+                    }
+                else:
+                    results_by_idx = {}
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+                        future_map = {
+                            executor.submit(
+                                _analyze_query, analyzer_url, staged[idx]["doc"], local_data, session
+                            ): idx
+                            for idx in to_analyze
+                        }
+                        for future in concurrent.futures.as_completed(future_map):
+                            idx = future_map[future]
+                            results_by_idx[idx] = future.result()
+            finally:
+                session.close()
+
+            for idx in to_analyze:
+                analyzer_errors, referenced_tables = results_by_idx[idx]
+                item = staged[idx]
+                item["rule_errors"].extend(analyzer_errors)
+                declared_tables = item["declared_tables"]
                 for table in referenced_tables or []:
                     if declared_tables and table not in declared_tables:
-                        rule_errors.append(f"Undeclared referenced table: {table}")
+                        item["rule_errors"].append(f"Undeclared referenced table: {table}")
+
+    # Pass 3: deterministic scoring, reporting, and output in sorted file order.
+    for item in staged:
+        yf = item["yf"]
+        doc = item["doc"]
+        rid_label = item["rid_label"]
+        rule_errors = item["rule_errors"]
+        rule_warnings = item["rule_warnings"]
 
         score, breakdown = quality_score(doc)
         scores.append(score)
@@ -209,11 +289,12 @@ def validate_repo(
         total_errors += len(rule_errors)
         total_warnings += len(rule_warnings)
         rel = yf.relative_to(root).as_posix()
-        print(f"[{state}] {rid_label} ({rel}) quality={score}/100")
-        for warning in rule_warnings:
-            print(f"  - warning: {warning}")
-        for err in rule_errors:
-            print(f"  - {err}")
+        if not json_output:
+            print(f"[{state}] {rid_label} ({rel}) quality={score}/100")
+            for warning in rule_warnings:
+                print(f"  - warning: {warning}")
+            for err in rule_errors:
+                print(f"  - {err}")
         report_rules.append(
             {
                 "id": rid_label,
@@ -226,6 +307,7 @@ def validate_repo(
                 "platform": doc.get("platform"),
                 "rule_kind": doc.get("rule_kind"),
                 "tables": doc.get("tables", []),
+                "techniques": doc.get("techniques", []),
                 "watchlists": doc.get("tuning", {}).get("watchlists", []) if isinstance(doc.get("tuning"), dict) else [],
             }
         )
@@ -243,10 +325,31 @@ def validate_repo(
         "analyzer_url_configured": bool(analyzer_url),
         "strict": strict,
     }
-    print(
-        f"Validation summary: {len(usecase_files)} rules | {passed} passed | {failed} failed | "
-        f"{total_errors} errors | {total_warnings} warnings | average quality {average}/100"
-    )
+    if json_output:
+        stdout_payload = {
+            "total": len(usecase_files),
+            "passed": passed,
+            "failed": failed,
+            "errors": total_errors,
+            "warnings": total_warnings,
+            "average_quality": average,
+            "rules": [
+                {
+                    "id": r["id"],
+                    "path": r["path"],
+                    "status": r["status"],
+                    "quality": r["quality"],
+                    "errors": r["errors"],
+                }
+                for r in report_rules
+            ],
+        }
+        print(json.dumps(stdout_payload, indent=2))
+    else:
+        print(
+            f"Validation summary: {len(usecase_files)} rules | {passed} passed | {failed} failed | "
+            f"{total_errors} errors | {total_warnings} warnings | average quality {average}/100"
+        )
     if report is not None:
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps({"summary": summary, "rules": report_rules}, indent=2), encoding="utf-8", newline="\n")
@@ -260,12 +363,24 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--min-score", type=int, default=DEFAULT_MIN_SCORE)
     parser.add_argument("--report", default=None, help="Optional path for a JSON validation report.")
+    parser.add_argument("--json", action="store_true", dest="json_output", help="Emit a single JSON object to stdout.")
+    parser.add_argument("--workers", type=int, default=1, help="Number of concurrent KQLAnalyzer HTTP workers (default: 1).")
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be >= 1")
     analyzer_url = (args.analyzer_url or "").strip() or None
     report = Path(args.report) if args.report else None
     if report is not None and not report.is_absolute():
         report = Path(args.repo_root).resolve() / report
-    return validate_repo(Path(args.repo_root).resolve(), analyzer_url, args.strict, args.min_score, report)
+    return validate_repo(
+        Path(args.repo_root).resolve(),
+        analyzer_url,
+        args.strict,
+        args.min_score,
+        report,
+        json_output=args.json_output,
+        workers=args.workers,
+    )
 
 
 if __name__ == "__main__":

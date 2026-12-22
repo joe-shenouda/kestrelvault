@@ -185,3 +185,84 @@ def test_report_json_and_non_strict_exit(temp_repo, rule_factory, tmp_path, caps
 
 def test_default_min_score_constant():
     assert DEFAULT_MIN_SCORE == 70
+
+
+def test_json_output_mode_offline_and_with_analyzer(tmp_path, temp_repo, rule_factory, monkeypatch, capsys):
+    from conftest import write_repo
+
+    bad_doc = rule_factory("KV-TS-002")
+    bad_doc["id"] = "bad-id"
+    root = temp_repo([rule_factory("KV-TS-001"), bad_doc])
+    assert validate_repo(root, None, strict=True, json_output=True) == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["total"] == 2
+    assert payload["passed"] == 1
+    assert payload["failed"] == 1
+    assert payload["errors"] >= 1
+    assert payload["warnings"] == 0
+    assert isinstance(payload["average_quality"], float)
+    assert len(payload["rules"]) == 2
+    for entry in payload["rules"]:
+        assert set(entry.keys()) == {"id", "path", "status", "quality", "errors"}
+    assert payload["rules"][0]["id"] == "KV-TS-001"
+    assert payload["rules"][0]["status"] == "PASS"
+    assert payload["rules"][1]["status"] == "FAIL"
+
+    def fake_post(url, json=None, timeout=None):
+        return FakeResponse({
+            "parsing_errors": [],
+            "output_columns": {"TimeGenerated": "datetime", "UserPrincipalName": "string", "IPAddress": "string"},
+            "referenced_tables": ["SigninLogs"],
+        })
+
+    monkeypatch.setattr(kv_verify.requests, "post", fake_post)
+    clean_root = write_repo(tmp_path / "clean", [rule_factory("KV-TS-001")])
+    assert validate_repo(clean_root, "http://analyzer.test", strict=True, json_output=True) == 0
+    analyzed = json.loads(capsys.readouterr().out)
+    assert analyzed["total"] == 1
+    assert analyzed["passed"] == 1
+    assert analyzed["failed"] == 0
+    assert analyzed["errors"] == 0
+
+
+def test_json_output_on_existing_catalog(capsys):
+    from conftest import REPO_ROOT
+
+    assert validate_repo(REPO_ROOT, None, strict=True, json_output=True) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["total"] == 510
+    assert payload["passed"] == 510
+    assert payload["failed"] == 0
+    assert payload["errors"] == 0
+    assert len(payload["rules"]) == 510
+    assert set(payload["rules"][0].keys()) == {"id", "path", "status", "quality", "errors"}
+
+
+def test_techniques_schema_validation(temp_repo, rule_factory, capsys):
+    valid = rule_factory("KV-TS-001", techniques=["T1078", "T1078.004"])
+    invalid = rule_factory("KV-TS-002", techniques=["NOT-A-TECHNIQUE"])
+    root = temp_repo([valid, invalid])
+    assert validate_repo(root, None, strict=True, json_output=True) == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["rules"][0]["status"] == "PASS"
+    assert payload["rules"][1]["status"] == "FAIL"
+    assert any("NOT-A-TECHNIQUE" in err for err in payload["rules"][1]["errors"])
+
+
+def test_workers_concurrent_analyzer_deterministic_order(temp_repo, rule_factory, monkeypatch, capsys):
+    def fake_post(url, json=None, timeout=None):
+        return FakeResponse({
+            "parsing_errors": [],
+            "output_columns": {"TimeGenerated": "datetime", "UserPrincipalName": "string", "IPAddress": "string"},
+            "referenced_tables": ["SigninLogs"],
+        })
+
+    monkeypatch.setattr(kv_verify.requests, "post", fake_post)
+    docs = [rule_factory(f"KV-TS-{i:03d}") for i in range(1, 6)]
+    root = temp_repo(docs)
+    assert validate_repo(root, "http://analyzer.test", strict=True, json_output=True, workers=3) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["total"] == 5
+    assert payload["passed"] == 5
+    assert [r["id"] for r in payload["rules"]] == [f"KV-TS-{i:03d}" for i in range(1, 6)]
+

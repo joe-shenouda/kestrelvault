@@ -31,10 +31,13 @@ def render_playbook(rule: dict[str, Any]) -> str:
         for field in mapping.get("field_mappings", []):
             entities.append(f"{mapping['entity_type']}:{field['identifier']} -> \x60{field['column_name']}\x60")
     entity_text = ", ".join(entities) or "None"
+    techniques = rule.get("techniques") or []
+    technique_line = f"- **Techniques:** {', '.join(techniques)}\n" if techniques else ""
     return (
         f"# [{rule['id']}] {rule['name']}\n\n"
         f"- **Platform:** \x60{rule['platform']}\x60 | **Kind:** \x60{rule['rule_kind']}\x60 | **Severity:** \x60{rule['severity']}\x60\n"
         f"- **Tactics:** {', '.join(rule['tactics'])}\n"
+        f"{technique_line}"
         f"- **Status:** \x60{rule['status']}\x60 (\x60v{rule['version']}\x60)\n\n"
         "## Description\n"
         f"{rule['description']}\n\n"
@@ -79,6 +82,7 @@ def render_docs(root: Path) -> dict[Path, str]:
     tactic_counts = {key: 0 for key in TACTIC_SLUGS}
     platform_counts: dict[str, int] = {}
     kind_counts: dict[str, int] = {}
+    technique_rules: dict[str, list[str]] = {}
     catalog_manifest: list[dict[str, Any]] = []
     for rule in rules:
         pb_name = f"{rule['id'].lower()}.md"
@@ -90,6 +94,9 @@ def render_docs(root: Path) -> dict[Path, str]:
         for tactic in rule.get("tactics", []):
             if tactic in tactic_counts:
                 tactic_counts[tactic] += 1
+        techniques = list(rule.get("techniques") or [])
+        for tech in techniques:
+            technique_rules.setdefault(tech, []).append(rule["id"])
         platform_counts[rule["platform"]] = platform_counts.get(rule["platform"], 0) + 1
         kind_counts[rule["rule_kind"]] = kind_counts.get(rule["rule_kind"], 0) + 1
         catalog_manifest.append(
@@ -103,6 +110,7 @@ def render_docs(root: Path) -> dict[Path, str]:
                 "rule_kind": rule["rule_kind"],
                 "severity": rule["severity"],
                 "tactics": rule["tactics"],
+                "techniques": techniques,
                 "tables": rule.get("tables", []),
                 "required_data_connectors": rule.get("required_data_connectors", []),
                 "watchlists": rule["tuning"].get("watchlists", []),
@@ -112,21 +120,38 @@ def render_docs(root: Path) -> dict[Path, str]:
         )
 
     rendered[docs_dir / "CATALOG.md"] = "\n".join(lines) + "\n"
-    layer = {
+    navigator_techniques = [
+        {
+            "techniqueID": tech_id,
+            "score": len(rids),
+            "comment": f"Covered by {len(rids)} rule(s): {', '.join(sorted(rids))}",
+            "enabled": True,
+        }
+        for tech_id, rids in sorted(technique_rules.items())
+    ]
+    max_score = max((item["score"] for item in navigator_techniques), default=1)
+    layer: dict[str, Any] = {
         "name": "KestrelVault Coverage",
         "versions": {"attack": "15", "navigator": "5.0", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": f"Auto-generated coverage layer for {len(rules)} KestrelVault detections.",
+        "gradient": {
+            "colors": ["#ffe766", "#ff9f1c", "#2ec4b6"],
+            "minValue": 0,
+            "maxValue": max_score,
+        },
         "metadata": [{"name": key, "value": str(value)} for key, value in tactic_counts.items()],
-        "techniques": [],
+        "techniques": navigator_techniques,
     }
     rendered[docs_dir / "mitre_navigator_layer.json"] = json.dumps(layer, indent=2) + "\n"
+    technique_counts = {tech_id: len(rids) for tech_id, rids in sorted(technique_rules.items())}
     rendered[docs_dir / "catalog.json"] = json.dumps(
         {
             "name": "KestrelVault Detection Catalog",
             "schemaVersion": 2,
             "total": len(rules),
             "tactics": tactic_counts,
+            "techniques": technique_counts,
             "platforms": platform_counts,
             "ruleKinds": kind_counts,
             "rules": catalog_manifest,
@@ -161,7 +186,8 @@ def render_docs(root: Path) -> dict[Path, str]:
         "- [Testing and Fixtures](testing.md) - 510 paired fixtures, test runner and repair queue.",
         "- [SOC Health and Tuning](SOC_HEALTH_AND_TUNING.md) - deployable workbook and tuning workflow.",
         "- [Purple Team Validation](PURPLE_TEAM_VALIDATION.md) - non-destructive lab checks for selected rules.",
-        "- [MITRE Navigator Layer](mitre_navigator_layer.json) - coverage metadata for ATT&CK Navigator.",
+        "- [MITRE Navigator Layer](mitre_navigator_layer.json) - ATT&CK Navigator v4.5 coverage heatmap.",
+        "- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, required data connector and MITRE technique.",
         "",
     ]
     rendered[docs_dir / "index.md"] = "\n".join(index_lines)

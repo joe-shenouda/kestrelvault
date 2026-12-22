@@ -47,6 +47,7 @@ Read `AGENTS.md` and `KQL_SCHEMA_AND_STYLE_GUIDE.md` before adding or changing a
 | `rule_kind` | `Scheduled`, `NRT`, or `CustomDetection` |
 | `severity` | `Informational`, `Low`, `Medium`, or `High` |
 | `tactics` | 1-3 of the six catalog tactics |
+| `techniques` | Optional array of unique MITRE ATT&CK IDs (`T1234` or `T1234.001`) compiled to Sentinel, Defender XDR and the Navigator layer |
 | `required_data_connectors` | Non-empty array of connector names required by `tables` |
 | `tables` | Non-empty array; every declared table must appear in the query |
 | `schedule` | Required for Scheduled; forbidden for NRT; `query_frequency`, `query_period`, `trigger_operator`, `trigger_threshold` |
@@ -56,7 +57,7 @@ Read `AGENTS.md` and `KQL_SCHEMA_AND_STYLE_GUIDE.md` before adding or changing a
 | `tuning.exclusion_guidance` | Actionable tuning guidance; aim for 50+ characters |
 | `response.triage_steps` / `containment_steps` | Non-empty; two specific steps each is best practice |
 
-Optional `custom_details` is an object of string values.
+Optional `custom_details` is an object of string values (forwarded as `customDetails` in compiled Sentinel ARM/YAML rules).
 
 ## Platform and NRT Rules
 

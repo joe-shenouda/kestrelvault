@@ -46,7 +46,7 @@ Each `usecase.yaml` declares:
 - Telemetry contract: `required_data_connectors`, `tables`
 - Logic: `schedule` (Scheduled only), `query`, `entity_mappings`
 - Operations: `tuning.watchlists`, `tuning.exclusion_guidance`, `response.triage_steps`, `response.containment_steps`
-- Optional `custom_details`
+- Optional `techniques` (MITRE ATT&CK technique/sub-technique IDs) and `custom_details`
 
 GUIDs are deterministic per ID block: IA `11111111-...`, CA `22222222-...`, PE `33333333-...`, DE `44444444-...`, LM `55555555-...`, EX `66666666-...`.
 
@@ -83,8 +83,8 @@ At release the catalog averages **85.1/100** with a minimum gate of 70 (single-s
 
 ## Compilers
 
-- **Sentinel:** every `sentinel` and `m365_with_sentinel` rule becomes an ARM resource of type `Microsoft.OperationalInsights/workspaces/providers/alertRules` (apiVersion `2023-11-01`), kind `NRT` or `Scheduled`. Enabled is true only for `status: production`. A YAML mirror is generated for portable review.
-- **Defender XDR:** every `m365` and `m365_with_sentinel` rule becomes `deploy/compiled/defender_xdr_json/<id>.json` with `displayName`, `isEnabled`, `queryCondition.queryText`, `schedule.period` (`0` for NRT, `1H` otherwise), and `detectionAction.alertTemplate`. `kv_deploy_defender.py` translates this canonical shape to the current Graph beta contract at deploy time.
+- **Sentinel:** every `sentinel` and `m365_with_sentinel` rule becomes an ARM resource of type `Microsoft.OperationalInsights/workspaces/providers/alertRules` (apiVersion `2023-11-01`), kind `NRT` or `Scheduled`, forwarding optional `techniques`/`subTechniques` and `customDetails`. Enabled is true only for `status: production`. A YAML mirror is generated for portable review.
+- **Defender XDR:** every `m365` and `m365_with_sentinel` rule becomes `deploy/compiled/defender_xdr_json/<id>.json` with `displayName`, `isEnabled`, `queryCondition.queryText`, `schedule.period` (`0` for NRT, or mapped from `schedule.query_frequency` to `1H`/`3H`/`12H`/`24H`), and `detectionAction.alertTemplate` (including optional `mitreTechniques`). `kv_deploy_defender.py` translates this canonical shape to the current Graph beta contract at deploy time.
 
 ## Design Decisions
 

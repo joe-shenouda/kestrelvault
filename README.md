@@ -50,6 +50,7 @@ make manifests     # pre-flight the six CSV manifests
 make test          # 510 positive/negative fixtures against KQLAnalyzer
 make docs          # CATALOG.md, 510 playbooks, MITRE Navigator layer, catalog.json
 make autofix       # build/repair_queue.json (exits 0 when all buckets are empty)
+python3 tools/kv_coverage_report.py   # coverage breakdown by tactic, platform, connector and MITRE technique
 ```
 
 Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and GNU Make on Linux/macOS/WSL. The KQLAnalyzer service is built from the pinned upstream submodule at `vendor/KQLAnalyzer` and served at `http://localhost:8000` (override with `KV_ANALYZER_URL`).
@@ -58,16 +59,17 @@ Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and
 
 | Gate | Tool | What It Enforces |
 | :--- | :--- | :--- |
-| Schema v2 | `tools/kv_verify.py` | Required fields, enums, ID/GUID uniqueness, schedule guards |
+| Schema v2 | `tools/kv_verify.py` | Required fields, optional MITRE `techniques`, enums, ID/GUID uniqueness, schedule guards (`--json` stdout mode, `--workers N` concurrency) |
 | Stub detection | `tools/kv_verify.py` | Rejects default scaffold queries from `kv_bulk_materialize.py` |
 | Table consistency | `tools/kv_verify.py` | Declared `tables` appear in query; analyzer-referenced tables are declared |
 | NRT safety | `tools/kv_verify.py` | Blocks `join`, `union`, `search *`, `externaldata`, `_GetWatchlist`, `ago()`, `evaluate`, and schedules on NRT rules |
 | Watchlist alignment | `tools/kv_verify.py` | `tuning.watchlists` exactly matches `_GetWatchlist()` calls; every alias has a schema |
 | KQL semantics | KQLAnalyzer REST API | Parsing errors plus every entity-mapping column in `output_columns` |
 | Quality scoring | `tools/kv_verify.py` | Deterministic 0-100 score; strict mode blocks below 70 |
-| Fixture harness | `tools/kv_test_runner.py` | Wraps each query in positive and negative `datatable()` blocks and validates both |
+| Fixture harness | `tools/kv_test_runner.py` | Wraps each query in positive and negative `datatable()` blocks and validates both (`--workers N` concurrency) |
 | Manifest pre-flight | `tools/kv_check_manifests.py` | CSV headers, ID/slug syntax, uniqueness, name lengths, platform/kind values |
 | Repair dispatch | `tools/kv_autofix_dispatch.py` | Buckets any failures into `build/repair_queue.json` and exits non-zero until the queue is empty |
+| Coverage report | `tools/kv_coverage_report.py` | Markdown breakdown by tactic, platform, required data connector, and MITRE ATT&CK technique (`--out docs/COVERAGE.md`) |
 
 ## Continuous Integration
 
@@ -100,8 +102,8 @@ Failure-path troubleshooting: a Graph token failure usually means the app regist
 ## Repository Structure
 
 - `usecases/` - Source-of-truth `usecase.yaml` rules organized by tactic domain.
-- `schemas/usecase.schema.json` - JSON Schema v2 contract, including `required_data_connectors` and `tables`.
-- `tools/` - Validator (`kv_verify.py`), compilers (`compile_sentinel.py`, `compile_defender_xdr.py`), fixture runner (`kv_test_runner.py`), docs generator (`build_docs.py`), manifest validator (`kv_check_manifests.py`), bulk materializer (`kv_bulk_materialize.py`), scaffolder (`kv_scaffold.py`), repair dispatcher (`kv_autofix_dispatch.py`), and Defender deploy helper (`kv_deploy_defender.py`).
+- `schemas/usecase.schema.json` - JSON Schema v2 contract, including `required_data_connectors`, `tables`, and optional MITRE `techniques`.
+- `tools/` - Validator (`kv_verify.py`), compilers (`compile_sentinel.py`, `compile_defender_xdr.py`), fixture runner (`kv_test_runner.py`), coverage report (`kv_coverage_report.py`), docs generator (`build_docs.py`), manifest validator (`kv_check_manifests.py`), bulk materializer (`kv_bulk_materialize.py`), scaffolder (`kv_scaffold.py`), repair dispatcher (`kv_autofix_dispatch.py`), and Defender deploy helper (`kv_deploy_defender.py`).
 - `manifests/` - Six full CSV manifests covering all 510 rules.
 - `tests/` - Unit/integration tests and `tests/fixtures/` with one positive/negative fixture per rule.
 - `lib/watchlists/` - Watchlist schemas and ready-to-import CSV templates.
