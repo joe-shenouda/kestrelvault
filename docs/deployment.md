@@ -92,16 +92,17 @@ Configure these repository settings:
 | `AZURE_SUBSCRIPTION_ID` | Secret | Subscription ID |
 | `SENTINEL_RG` | Variable | Resource group containing the workspace |
 | `SENTINEL_WORKSPACE` | Variable | Log Analytics workspace name |
+| `DEFENDER_XDR_ENABLED` | Variable | Set to `true` to run the Defender XDR job (tenant licensed for Defender XDR custom detections); leave unset for Sentinel-only CD |
 
 Grant the application:
 
 - **Azure RBAC:** permission to deploy the ARM bundle into the resource group (for example Sentinel Contributor or equivalent).
-- **Microsoft Graph application permission:** `CustomDetection.ReadWrite.All` with admin consent (required for the Defender job).
+- **Microsoft Graph application permission:** `CustomDetection.ReadWrite.All` with admin consent (only needed when `DEFENDER_XDR_ENABLED` is `true`).
 
 Add a GitHub federated credential for this repository/environment to the app registration. The workflow jobs use the `production` environment; add required reviewers there if you want manual approval before real deployments.
 
 - **Sentinel job:** for manual dry runs it executes `az deployment group what-if`; otherwise `az deployment group create` with the compiled ARM bundle.
-- **Defender job:** for manual dry runs it calls `kv_deploy_defender.py --dry-run`; otherwise it acquires a Graph token via Azure CLI, passes it through the environment to the helper, and unsets it afterwards.
+- **Defender job:** runs only when the repository variable `DEFENDER_XDR_ENABLED` is `true`. For manual dry runs it calls `kv_deploy_defender.py --dry-run`; otherwise it acquires a Graph token via Azure CLI, passes it through the environment to the helper, and unsets it afterwards.
 
 Troubleshooting: if `az account get-access-token --resource https://graph.microsoft.com` fails, verify the app role assignment and admin consent. If the Sentinel deployment fails, verify `SENTINEL_RG`/`SENTINEL_WORKSPACE` and the deployment role assignment at that resource group.
 
