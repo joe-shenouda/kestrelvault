@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Recovery Phone or Email Changed Immediately After Risky Login. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Recovery Phone or Email Changed Immediately After Risky Login using AuditLogs, SigninLogs (MITRE ATT&CK T1098.005), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -34,9 +34,9 @@ AuditLogs
 - **Guidance:** MFA reset after a verified risky sign-in requires identity-team approval and re-registration from a trusted device.
 
 ## Analyst Triage Steps
-1. Review the delivered message or click tied to recovery phone or email changed immediately after risky login for sender authentication, URL chain, and recipient scope.
-2. Confirm whether any recipient interacted with the lure and correlate that activity with sign-in and endpoint telemetry.
+1. Inspect the triggering AuditLogs, SigninLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Purge the matching message tenant-wide and block the sender, URL, or file hash in the relevant policy.
-2. Revoke sessions and reset credentials for any user who interacted with the recovery phone or email changed immediately after risky login lure.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AuditLogs, SigninLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

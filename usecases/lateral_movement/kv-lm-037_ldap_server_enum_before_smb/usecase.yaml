@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000037
 name: Directory Host Enumeration Followed by SMB Admin Mount
 version: 1.0.0
 status: production
-description: Directory Host Enumeration Followed by SMB Admin Mount. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled LateralMovement detection for Directory Host Enumeration Followed by SMB Admin Mount using DeviceProcessEvents, SecurityEvent (MITRE ATT&CK T1021.002, T1570), correlating Host (DeviceName); Account (AccountName).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -54,8 +54,8 @@ tuning:
   exclusion_guidance: Directory inventory and backup products that enumerate LDAP before SMB access need a named service-account exception.
 response:
   triage_steps:
-  - Validate the directory host enumeration followed by smb admin mount directory or certificate event against authorized administrative work and change records.
-  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  - Inspect the triggering DeviceProcessEvents, SecurityEvent record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting DeviceProcessEvents, SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Power Platform Custom Connector Pointing to External Endpoint. The rule analyzes PowerPlatformAdminActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Power Platform Custom Connector Pointing to External Endpoint using PowerPlatformAdminActivity (MITRE ATT&CK T1098), correlating Account (ActorName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Power Platform
@@ -27,9 +27,9 @@ PowerPlatformAdminActivity
 - **Guidance:** Custom connectors must point to approved internal APIs; external endpoints require architecture and DLP approval.
 
 ## Analyst Triage Steps
-1. Review the power platform custom connector pointing to external endpoint alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate power platform custom connector pointing to external endpoint and determine scope.
+1. Inspect the triggering PowerPlatformAdminActivity record(s) and pivot on ActorName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with power platform custom connector pointing to external endpoint using the least disruptive control and preserve evidence.
-2. Remediate the root cause for power platform custom connector pointing to external endpoint, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting PowerPlatformAdminActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

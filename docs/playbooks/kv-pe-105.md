@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Privileged Kubernetes DaemonSet Deployed Outside Approved Repo. The rule analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Privileged Kubernetes DaemonSet Deployed Outside Approved Repo using AKSAudit (MITRE ATT&CK T1610), correlating Account (Username); IP (PrimarySourceIP).
 
 ## Required Telemetry
 - **Connectors:** Azure Kubernetes Service
@@ -28,9 +28,9 @@ AKSAudit
 - **Guidance:** Privileged DaemonSets are deployed only from the approved platform repository and reviewed by the cluster security owner.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the privileged kubernetes daemonset deployed outside approved repo alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the privileged kubernetes daemonset deployed outside approved repo event to scope execution and lateral movement.
+1. Inspect the triggering AKSAudit record(s) and pivot on Username, PrimarySourceIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to privileged kubernetes daemonset deployed outside approved repo, then rotate credentials used on the host.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AKSAudit evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Legacy SharePoint App-Only Principal Registered. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Legacy SharePoint App-Only Principal Registered using AuditLogs (MITRE ATT&CK T1098.001), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -28,9 +28,9 @@ AuditLogs
 - **Guidance:** Legacy SharePoint app-only principals are deprecated; approved migrations must use certificate-backed Entra applications.
 
 ## Analyst Triage Steps
-1. Compare the legacy sharepoint app-only principal registered change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

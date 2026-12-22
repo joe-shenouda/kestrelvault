@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Logon Shell or Userinit Configuration Altered. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Persistence detection for Logon Shell or Userinit Configuration Altered using DeviceRegistryEvents (MITRE ATT&CK T1547.004), correlating Host (DeviceName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceRegistryEvents
 - **Guidance:** Management agents that alter Winlogon should use documented signed components and be allow-listed by exact value.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the logon shell or userinit configuration altered activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to logon shell or userinit configuration altered.
+1. Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with logon shell or userinit configuration altered, and block confirmed malicious infrastructure.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

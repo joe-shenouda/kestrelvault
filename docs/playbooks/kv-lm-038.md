@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-RDP Logon Using Restricted Admin Mode From Workstation. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for RDP Logon Using Restricted Admin Mode From Workstation using SecurityEvent (MITRE ATT&CK T1021.001), correlating Account (TargetUserName); IP (IpAddress); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -27,9 +27,9 @@ SecurityEvent
 - **Guidance:** Restricted Admin is disabled by policy unless a break-glass exception is approved for a specific jump host.
 
 ## Analyst Triage Steps
-1. Review the rdp logon using restricted admin mode from workstation network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering SecurityEvent record(s) and pivot on TargetUserName, IpAddress, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for rdp logon using restricted admin mode from workstation.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

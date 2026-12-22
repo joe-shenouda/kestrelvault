@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Signed Binary Loading Unsigned Library From Non-System Folder. The rule analyzes DeviceImageLoadEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+NRT Persistence detection for Signed Binary Loading Unsigned Library From Non-System Folder using DeviceImageLoadEvents (MITRE ATT&CK T1574.002), correlating Host (DeviceName); Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -27,9 +27,9 @@ DeviceImageLoadEvents
 - **Guidance:** Approved user-mode plugins and signed application updates should be allow-listed by DLL hash and folder.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the signed binary loading unsigned library from non-system folder alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the signed binary loading unsigned library from non-system folder event to scope execution and lateral movement.
+1. Inspect the triggering DeviceImageLoadEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to signed binary loading unsigned library from non-system folder, then rotate credentials used on the host.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting DeviceImageLoadEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

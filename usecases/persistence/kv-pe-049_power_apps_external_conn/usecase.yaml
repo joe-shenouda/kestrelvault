@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000049
 name: Power Platform Custom Connector Pointing to External Endpoint
 version: 1.0.0
 status: production
-description: Power Platform Custom Connector Pointing to External Endpoint. The rule analyzes PowerPlatformAdminActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for Power Platform Custom Connector Pointing to External Endpoint using PowerPlatformAdminActivity (MITRE ATT&CK T1098), correlating Account (ActorName).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -37,8 +37,8 @@ tuning:
   exclusion_guidance: Custom connectors must point to approved internal APIs; external endpoints require architecture and DLP approval.
 response:
   triage_steps:
-  - Review the power platform custom connector pointing to external endpoint alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate power platform custom connector pointing to external endpoint and determine scope.
+  - Inspect the triggering PowerPlatformAdminActivity record(s) and pivot on ActorName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with power platform custom connector pointing to external endpoint using the least disruptive control and preserve evidence.
-  - Remediate the root cause for power platform custom connector pointing to external endpoint, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting PowerPlatformAdminActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

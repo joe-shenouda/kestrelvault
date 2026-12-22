@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000068
 name: Custom Security Support Provider Registered on Endpoint
 version: 1.0.0
 status: production
-description: Custom Security Support Provider Registered on Endpoint. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Custom Security Support Provider Registered on Endpoint using DeviceRegistryEvents (MITRE ATT&CK T1547.005), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -32,8 +32,8 @@ tuning:
   exclusion_guidance: Approved SSP or authentication packages must be signed by Microsoft or an allow-listed vendor and inventoried.
 response:
   triage_steps:
-  - Review the custom security support provider registered on endpoint network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-  - Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Block the confirmed malicious source or destination and close the exposed service or tunnel.
-  - Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for custom security support provider registered on endpoint.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

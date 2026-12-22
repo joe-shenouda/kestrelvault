@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Single Account Authenticating to Unusual Host Count. Analyzes IdentityLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Single Account Authenticating to Unusual Host Count using IdentityLogonEvents (MITRE ATT&CK T1021), correlating Account (AccountName); Host (DeviceName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -19,9 +19,9 @@ IdentityLogonEvents
 | where Timestamp > ago(1h)
 | where Protocol =~ "Kerberos"
 | where isnotempty(DestinationDeviceName)
-| summarize Targets = dcount(DestinationDeviceName), TargetList = make_set(DestinationDeviceName, 5), Logons = count() by AccountName, DeviceName
+| summarize Timestamp = max(Timestamp), Targets = dcount(DestinationDeviceName), TargetList = make_set(DestinationDeviceName, 5), Logons = count() by AccountName, DeviceName
 | where Targets >= 15
-| project Timestamp = now(), AccountName, DeviceName, Targets, TargetList, Logons
+| project Timestamp, AccountName, DeviceName, Targets, TargetList, Logons
 ```
 
 ## Tuning & Exclusions
@@ -29,9 +29,9 @@ IdentityLogonEvents
 - **Guidance:** Service accounts and vulnerability scanners in kv_approved_automation should be excluded after identity review.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the single account authenticating to unusual host count activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to single account authenticating to unusual host count.
+1. Inspect the triggering IdentityLogonEvents record(s) and pivot on AccountName, DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with single account authenticating to unusual host count, and block confirmed malicious infrastructure.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting IdentityLogonEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

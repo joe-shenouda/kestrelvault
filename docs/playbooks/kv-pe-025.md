@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-External B2B Direct Connect Trust Enabled Without Approval. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for External B2B Direct Connect Trust Enabled Without Approval using AuditLogs (MITRE ATT&CK T1484.002), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -28,9 +28,9 @@ AuditLogs
 - **Guidance:** B2B direct connect is disabled by default; approved partner tenants need a signed trust record and review date.
 
 ## Analyst Triage Steps
-1. Review the external b2b direct connect trust enabled without approval alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate external b2b direct connect trust enabled without approval and determine scope.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with external b2b direct connect trust enabled without approval using the least disruptive control and preserve evidence.
-2. Remediate the root cause for external b2b direct connect trust enabled without approval, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Single User Pivoting Across Multiple VMs via Bastion. Analyzes MicrosoftAzureBastionAuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Single User Pivoting Across Multiple VMs via Bastion using MicrosoftAzureBastionAuditLogs (MITRE ATT&CK T1021.001), correlating Account (UserEmail); IP (ClientIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Bastion
@@ -17,9 +17,9 @@ Single User Pivoting Across Multiple VMs via Bastion. Analyzes MicrosoftAzureBas
 ```kql
 MicrosoftAzureBastionAuditLogs
 | where TimeGenerated > ago(1h)
-| summarize VMs = dcount(TargetResourceId), VmList = make_set(TargetResourceId, 5), Sessions = count() by UserEmail, ClientIpAddress
+| summarize TimeGenerated = max(TimeGenerated), VMs = dcount(TargetResourceId), VmList = make_set(TargetResourceId, 5), Sessions = count() by UserEmail, ClientIpAddress
 | where VMs >= 3
-| project TimeGenerated = now(), UserEmail, ClientIpAddress, VMs, Sessions, VmList
+| project TimeGenerated, UserEmail, ClientIpAddress, VMs, Sessions, VmList
 ```
 
 ## Tuning & Exclusions
@@ -27,9 +27,9 @@ MicrosoftAzureBastionAuditLogs
 - **Guidance:** Approved operations staff who routinely manage multiple VMs through Bastion need a documented exception.
 
 ## Analyst Triage Steps
-1. Verify with the account owner whether the single user pivoting across multiple vms via bastion activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-2. Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to single user pivoting across multiple vms via bastion.
+1. Inspect the triggering MicrosoftAzureBastionAuditLogs record(s) and pivot on UserEmail, ClientIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-2. Reset credentials or remove the unauthorized grant or role associated with single user pivoting across multiple vms via bastion, and block confirmed malicious infrastructure.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting MicrosoftAzureBastionAuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

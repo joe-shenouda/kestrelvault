@@ -3,7 +3,7 @@ guid: 55555555-5555-5555-8555-000000000019
 name: WinRM Session Originating From Non-Windows Host
 version: 1.0.0
 status: production
-description: WinRM Session Originating From Non-Windows Host. Analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled LateralMovement detection for WinRM Session Originating From Non-Windows Host using DeviceNetworkEvents (MITRE ATT&CK T1562.001, T1021.006), correlating IP (RemoteIP).
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -28,9 +28,9 @@ query: |
   | where ActionType =~ "InboundConnectionAccepted"
   | where LocalPort in (5985, 5986)
   | where isnotempty(RemoteIP) and ipv4_is_private(RemoteIP) == false
-  | summarize Sessions = count(), Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5) by RemoteIP
+  | summarize Timestamp = max(Timestamp), Sessions = count(), Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5) by RemoteIP
   | where Sessions >= 3
-  | project Timestamp = now(), RemoteIP, Sessions, Hosts, HostList
+  | project Timestamp, RemoteIP, Sessions, Hosts, HostList
 entity_mappings:
 - entity_type: IP
   field_mappings:
@@ -41,8 +41,8 @@ tuning:
   exclusion_guidance: Published WinRM relays need a documented external address exception approved by network security.
 response:
   triage_steps:
-  - Verify with the account owner whether the winrm session originating from non-windows host activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to winrm session originating from non-windows host.
+  - Inspect the triggering DeviceNetworkEvents record(s) and pivot on RemoteIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with winrm session originating from non-windows host, and block confirmed malicious infrastructure.
+  - Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+  - Document root cause, preserve supporting DeviceNetworkEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

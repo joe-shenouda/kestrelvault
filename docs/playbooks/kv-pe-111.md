@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-VM Access Extension Used to Reset Local Admin or Add SSH Key. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for VM Access Extension Used to Reset Local Admin or Add SSH Key using AzureActivity (MITRE ATT&CK T1552.004, T1098), correlating Account (Caller); IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Activity
@@ -28,9 +28,9 @@ AzureActivity
 - **Guidance:** VM access resets must be requested through the break-glass helpdesk workflow and tied to an incident or change ticket.
 
 ## Analyst Triage Steps
-1. Review the vm access extension used to reset local admin or add ssh key network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for vm access extension used to reset local admin or add ssh key.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

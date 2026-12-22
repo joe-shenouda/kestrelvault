@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000019
 name: External Redirect URI Added to Enterprise Application
 version: 1.0.0
 status: production
-description: External Redirect URI Added to Enterprise Application. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for External Redirect URI Added to Enterprise Application using AuditLogs (MITRE ATT&CK T1098.001), correlating Account (Actor); IP (ActorIP).
 platform: sentinel
 rule_kind: Scheduled
 severity: High
@@ -42,8 +42,8 @@ tuning:
   exclusion_guidance: Approved redirect URI changes require application-owner justification and must use exact HTTPS paths without wildcards.
 response:
   triage_steps:
-  - Review the external redirect uri added to enterprise application alert with the mapped entities and confirm whether the triggering activity was authorized.
-  - Correlate surrounding telemetry for the same actor, host, or IP to validate external redirect uri added to enterprise application and determine scope.
+  - Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Contain the affected entity associated with external redirect uri added to enterprise application using the least disruptive control and preserve evidence.
-  - Remediate the root cause for external redirect uri added to enterprise application, rotate exposed credentials, and document the validation outcome.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

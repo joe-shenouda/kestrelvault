@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-External Azure Lighthouse Managed Services Delegation Created. The rule analyzes AzureActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for External Azure Lighthouse Managed Services Delegation Created using AzureActivity (MITRE ATT&CK T1484.002), correlating Account (Caller); IP (CallerIpAddress).
 
 ## Required Telemetry
 - **Connectors:** Azure Activity
@@ -27,9 +27,9 @@ AzureActivity
 - **Guidance:** Azure Lighthouse delegations require executive approval and a defined external managed-services partner tenant.
 
 ## Analyst Triage Steps
-1. Compare the external azure lighthouse managed services delegation created change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering AzureActivity record(s) and pivot on Caller, CallerIpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AzureActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

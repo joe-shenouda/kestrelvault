@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000065
 name: Logon Shell or Userinit Configuration Altered
 version: 1.0.0
 status: production
-description: Logon Shell or Userinit Configuration Altered. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Logon Shell or Userinit Configuration Altered using DeviceRegistryEvents (MITRE ATT&CK T1547.004), correlating Host (DeviceName).
 platform: m365
 rule_kind: NRT
 severity: High
@@ -32,8 +32,8 @@ tuning:
   exclusion_guidance: Management agents that alter Winlogon should use documented signed components and be allow-listed by exact value.
 response:
   triage_steps:
-  - Verify with the account owner whether the logon shell or userinit configuration altered activity was expected, then compare source IP, ASN, device compliance, and authentication method.
-  - Pivot on the mapped account and IP across sign-in, audit, and token logs to find additional sessions, applications, or role changes tied to logon shell or userinit configuration altered.
+  - Inspect the triggering DeviceRegistryEvents record(s) and pivot on DeviceName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Revoke refresh tokens and active sessions for the affected identity, then require a fresh MFA challenge.
-  - Reset credentials or remove the unauthorized grant or role associated with logon shell or userinit configuration altered, and block confirmed malicious infrastructure.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceRegistryEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

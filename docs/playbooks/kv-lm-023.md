@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Group Policy Modified to Push Immediate Scheduled Task. Analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Group Policy Modified to Push Immediate Scheduled Task using SecurityEvent (MITRE ATT&CK T1053.005, T1484.001), correlating Account (SubjectUserName); Host (Computer).
 
 ## Required Telemetry
 - **Connectors:** Windows Security Events via AMA
@@ -28,9 +28,9 @@ SecurityEvent
 - **Guidance:** Group Policy changes must be linked to an approved GPO change ticket and originate from tier-0 administration hosts.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the group policy modified to push immediate scheduled task alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the group policy modified to push immediate scheduled task event to scope execution and lateral movement.
+1. Inspect the triggering SecurityEvent record(s) and pivot on SubjectUserName, Computer to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to group policy modified to push immediate scheduled task, then rotate credentials used on the host.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting SecurityEvent evidence for incident response, and add vetted exclusions only after owner sign-off.

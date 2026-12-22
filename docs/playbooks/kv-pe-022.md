@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Dynamic Group Membership Rule Altered on Privileged Group. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Dynamic Group Membership Rule Altered on Privileged Group using AuditLogs (MITRE ATT&CK T1098.003), correlating Account (Actor); IP (ActorIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Entra ID
@@ -28,9 +28,9 @@ AuditLogs
 - **Guidance:** Dynamic rule edits for privileged groups require group-owner approval and a tested rule preview before saving.
 
 ## Analyst Triage Steps
-1. Review the dynamic group membership rule altered on privileged group alert with the mapped entities and confirm whether the triggering activity was authorized.
-2. Correlate surrounding telemetry for the same actor, host, or IP to validate dynamic group membership rule altered on privileged group and determine scope.
+1. Inspect the triggering AuditLogs record(s) and pivot on Actor, ActorIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Contain the affected entity associated with dynamic group membership rule altered on privileged group using the least disruptive control and preserve evidence.
-2. Remediate the root cause for dynamic group membership rule altered on privileged group, rotate exposed credentials, and document the validation outcome.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting AuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

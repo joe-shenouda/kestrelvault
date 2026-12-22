@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Privileged Host-Namespace Pod Deployed in AKS Cluster. Analyzes AKSAudit telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Privileged Host-Namespace Pod Deployed in AKS Cluster using AKSAudit (MITRE ATT&CK T1611), correlating Account (Username); IP (SourceIP).
 
 ## Required Telemetry
 - **Connectors:** Azure Kubernetes Service
@@ -28,9 +28,9 @@ AKSAudit
 - **Guidance:** Privileged pods must be admitted only from the platform GitOps repository and approved security policy exceptions.
 
 ## Analyst Triage Steps
-1. Compare the privileged host-namespace pod deployed in aks cluster control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering AKSAudit record(s) and pivot on Username, SourceIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to privileged host-namespace pod deployed in aks cluster, then verify logging and alerts remain enabled.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting AKSAudit evidence for incident response, and add vetted exclusions only after owner sign-off.

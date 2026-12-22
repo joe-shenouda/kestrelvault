@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Single SSH Key Authenticating Across Unrelated Linux VMs. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Single SSH Key Authenticating Across Unrelated Linux VMs using DeviceLogonEvents (MITRE ATT&CK T1552.004, T1021.004), correlating Account (AccountName).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
@@ -18,9 +18,9 @@ Single SSH Key Authenticating Across Unrelated Linux VMs. Analyzes DeviceLogonEv
 DeviceLogonEvents
 | where Timestamp > ago(1h)
 | where ActionType =~ "LogonSuccess" and Protocol =~ "Ssh"
-| summarize Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5), Logons = count() by AccountName
+| summarize Timestamp = max(Timestamp), Hosts = dcount(DeviceName), HostList = make_set(DeviceName, 5), Logons = count() by AccountName
 | where Hosts >= 5
-| project Timestamp = now(), AccountName, Hosts, HostList, Logons
+| project Timestamp, AccountName, Hosts, HostList, Logons
 ```
 
 ## Tuning & Exclusions
@@ -28,9 +28,9 @@ DeviceLogonEvents
 - **Guidance:** Approved automation accounts using SSH keys across a documented fleet should be excluded by account name.
 
 ## Analyst Triage Steps
-1. Review the single ssh key authenticating across unrelated linux vms network event with the mapped host, source, and destination to determine whether the access was sanctioned.
-2. Correlate firewall, VPN, RDP, SSH, and authentication logs around the same window to scope the exposure.
+1. Inspect the triggering DeviceLogonEvents record(s) and pivot on AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Block the confirmed malicious source or destination and close the exposed service or tunnel.
-2. Isolate affected hosts, revoke credentials used over the connection, and validate perimeter rules for single ssh key authenticating across unrelated linux vms.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting DeviceLogonEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-Unapproved Outlook Web Add-In Installed Across Mailboxes. The rule analyzes OfficeActivity telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled Persistence detection for Unapproved Outlook Web Add-In Installed Across Mailboxes using OfficeActivity (MITRE ATT&CK T1137.006), correlating Account (UserId); IP (ClientIP).
 
 ## Required Telemetry
 - **Connectors:** Microsoft 365
@@ -26,9 +26,9 @@ OfficeActivity
 - **Guidance:** Outlook add-ins must be deployed centrally from the integrated apps catalog and approved by the messaging team.
 
 ## Analyst Triage Steps
-1. Compare the unapproved outlook web add-in installed across mailboxes change with approved mailbox, Teams, or workflow administration for the mapped user.
-2. Inspect the affected mailbox rules, delegation, connectors, and sharing settings to identify what was added or changed.
+1. Inspect the triggering OfficeActivity record(s) and pivot on UserId, ClientIP to validate whether the activity matches an approved change or expected administrative workflow.
+2. Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
 
 ## Containment Steps
-1. Revert the unauthorized mailbox, transport, or workflow configuration and preserve the audit record.
-2. Revoke sessions and reset credentials for the mailbox owner if the change was unauthorized, then monitor for re-creation.
+1. Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+2. Document root cause, preserve supporting OfficeActivity evidence for incident response, and add vetted exclusions only after owner sign-off.

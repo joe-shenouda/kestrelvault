@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
-Unauthorized Intune PowerShell Script Deployed Broadly. Analyzes IntuneAuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for Unauthorized Intune PowerShell Script Deployed Broadly using IntuneAuditLogs (MITRE ATT&CK T1072), correlating Account (Actor).
 
 ## Required Telemetry
 - **Connectors:** Microsoft Sentinel
@@ -28,9 +28,9 @@ IntuneAuditLogs
 - **Guidance:** Intune script deployments must be approved by endpoint engineering and scoped to a documented device group.
 
 ## Analyst Triage Steps
-1. Collect the process tree, command line, and signed parent for the unauthorized intune powershell script deployed broadly alert on the mapped host.
-2. Review file origin, hash reputation, and outbound connections around the unauthorized intune powershell script deployed broadly event to scope execution and lateral movement.
+1. Inspect the triggering IntuneAuditLogs record(s) and pivot on Actor to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Isolate the affected endpoint from the network while preserving memory, disk, and relevant log evidence.
-2. Remove the persistence artifact or quarantine the binary tied to unauthorized intune powershell script deployed broadly, then rotate credentials used on the host.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting IntuneAuditLogs evidence for incident response, and add vetted exclusions only after owner sign-off.

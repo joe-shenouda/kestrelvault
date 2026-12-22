@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000071
 name: Browser Launched Loading Unpacked Local Extension Directory
 version: 1.0.0
 status: production
-description: Browser Launched Loading Unpacked Local Extension Directory. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: NRT Persistence detection for Browser Launched Loading Unpacked Local Extension Directory using DeviceProcessEvents (MITRE ATT&CK T1176), correlating Host (DeviceName); Account (AccountName).
 platform: m365
 rule_kind: NRT
 severity: Medium
@@ -36,8 +36,8 @@ tuning:
   exclusion_guidance: Developer workstations with approved unpacked extensions need a named user and extension path exception.
 response:
   triage_steps:
-  - Validate the browser launched loading unpacked local extension directory directory or certificate event against authorized administrative work and change records.
-  - Inspect the acting principal, target object, attributes, and related authentication events to confirm scope and intent.
+  - Inspect the triggering DeviceProcessEvents record(s) and pivot on DeviceName, AccountName to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Remove the unauthorized directory object, permission, or certificate and revoke affected tickets or sessions.
-  - Rotate credentials or KRBTGT or CA material if compromise is confirmed, and preserve directory audit evidence.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting DeviceProcessEvents evidence for incident response, and add vetted exclusions only after owner sign-off.

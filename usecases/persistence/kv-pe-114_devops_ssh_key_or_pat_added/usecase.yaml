@@ -3,7 +3,7 @@ guid: 33333333-3333-5333-8333-000000000114
 name: Long-Lived Personal Access Token Created in Azure DevOps
 version: 1.0.0
 status: production
-description: Long-Lived Personal Access Token Created in Azure DevOps. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Scheduled Persistence detection for Long-Lived Personal Access Token Created in Azure DevOps using AzureDevOpsAuditing (MITRE ATT&CK T1550.001, T1528, T1098.001), correlating Account (ActorUPN); IP (IpAddress).
 platform: sentinel
 rule_kind: Scheduled
 severity: Medium
@@ -43,8 +43,8 @@ tuning:
   exclusion_guidance: Long-lived PATs are prohibited; service accounts must use short-lived tokens or workload identity federation.
 response:
   triage_steps:
-  - Compare the long-lived personal access token created in azure devops control-plane event with an approved change ticket, pipeline run, or deployment window.
-  - Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+  - Inspect the triggering AzureDevOpsAuditing record(s) and pivot on ActorUPN, IpAddress to validate whether the activity matches an approved change or expected administrative workflow.
+  - Enumerate related scheduled tasks, services, registry keys, inbox/transport rules, OAuth grants, or IAM bindings created within the same window to catch secondary persistence.
   containment_steps:
-  - Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-  - Restrict the caller or remove the role assignment tied to long-lived personal access token created in azure devops, then verify logging and alerts remain enabled.
+  - Remove unauthorized persistence artifacts (tasks, services, registry keys, mailbox rules, OAuth apps, or IAM keys) and revoke associated sessions.
+  - Document root cause, preserve supporting AzureDevOpsAuditing evidence for incident response, and add vetted exclusions only after owner sign-off.

@@ -6,7 +6,7 @@
 - **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
-SQL Server xp_cmdshell Enabled for Remote Execution. Analyzes SQLSecurityAuditEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+Scheduled LateralMovement detection for SQL Server xp_cmdshell Enabled for Remote Execution using SQLSecurityAuditEvents (MITRE ATT&CK T1021), correlating Account (ServerPrincipalName); IP (ClientIp).
 
 ## Required Telemetry
 - **Connectors:** Azure SQL
@@ -26,9 +26,9 @@ SQLSecurityAuditEvents
 - **Guidance:** DBA change windows that enable xp_cmdshell temporarily must be ticketed and reverted after the maintenance task.
 
 ## Analyst Triage Steps
-1. Compare the sql server xp_cmdshell enabled for remote execution control-plane event with an approved change ticket, pipeline run, or deployment window.
-2. Review the caller identity, source IP, target resource, and recent role or secret access around the operation.
+1. Inspect the triggering SQLSecurityAuditEvents record(s) and pivot on ServerPrincipalName, ClientIp to validate whether the activity matches an approved change or expected administrative workflow.
+2. Trace parent-child process trees and network connections across source and destination hosts to map the lateral path and identify compromised credentials.
 
 ## Containment Steps
-1. Revert the unauthorized cloud configuration change and rotate any credentials, keys, or secrets exposed by it.
-2. Restrict the caller or remove the role assignment tied to sql server xp_cmdshell enabled for remote execution, then verify logging and alerts remain enabled.
+1. Isolate both source and destination hosts, revoke compromised accounts/Kerberos tickets, and block unauthorized remote administration paths.
+2. Document root cause, preserve supporting SQLSecurityAuditEvents evidence for incident response, and add vetted exclusions only after owner sign-off.
