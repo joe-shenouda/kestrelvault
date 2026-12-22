@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+import json
+
+from conftest import REPO_ROOT, make_nrt_doc, make_rule_doc
+from tools.kv_kql_eval import eval_query, load_watchlist_csvs, verify_fixture_behavior
+
+
+def test_eval_query_nrt_process_and_negation():
+    query = (
+        'DeviceProcessEvents\n'
+        '| where FileName in~ ("powershell.exe", "pwsh.exe")\n'
+        '| where ProcessCommandLine has "Set-MpPreference" and ProcessCommandLine has_any ("DisableRealtimeMonitoring", "DisableIOAVProtection")\n'
+        '| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine\n'
+    )
+    schema = "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, ProcessCommandLine:string)"
+    pos = ['datetime(2026-01-01T10:00:00Z), "wkst-01", "attacker", "powershell.exe", "powershell.exe -c Set-MpPreference -DisableRealtimeMonitoring $true"']
+    neg = ['datetime(2026-01-01T10:05:00Z), "wkst-01", "admin", "powershell.exe", "powershell.exe -c Get-MpComputerStatus"']
+    assert len(eval_query(query, "DeviceProcessEvents", schema, pos)) == 1
+    assert len(eval_query(query, "DeviceProcessEvents", schema, neg)) == 0
+
+
+def test_eval_query_summarize_dcount_and_watchlist():
+    query = (
+        "let TrustedASNs = _GetWatchlist('kv_trusted_asns') | project ASN = tostring(AutonomousSystemNumber);\n"
+        "SigninLogs\n"
+        '| where TimeGenerated > ago(1h) and ResultType == "0" and isnotempty(OriginalRequestId)\n'
+        "| extend ASN = tostring(AutonomousSystemNumber)\n"
+        "| where ASN !in (TrustedASNs)\n"
+        "| summarize DistinctASNs = dcount(ASN), IPs = make_set(IPAddress, 5) by UserPrincipalName, OriginalRequestId\n"
+        "| where DistinctASNs > 1\n"
+        "| extend PrimaryIP = tostring(IPs[0])\n"
+        "| project UserPrincipalName, OriginalRequestId, DistinctASNs, PrimaryIP\n"
+    )
+    schema = "(TimeGenerated:datetime, UserPrincipalName:string, IPAddress:string, ResultType:string, AutonomousSystemNumber:string, OriginalRequestId:string)"
+    watchlists = {"kv_trusted_asns": [{"AutonomousSystemNumber": "64512"}]}
+    pos = [
+        'datetime(2026-01-01T10:00:00Z), "u@contoso.com", "203.0.113.10", "0", "65001", "req-1"',
+        'datetime(2026-01-01T10:02:00Z), "u@contoso.com", "198.51.100.20", "0", "65002", "req-1"',
+    ]
+    neg = [
+        'datetime(2026-01-01T10:00:00Z), "u@contoso.com", "192.0.2.10", "0", "64512", "req-2"',
+        'datetime(2026-01-01T10:02:00Z), "u@contoso.com", "198.51.100.20", "0", "65002", "req-2"',
+    ]
+    hits = eval_query(query, "SigninLogs", schema, pos, watchlists)
+    assert len(hits) == 1
+    assert hits[0]["DistinctASNs"] == 2
+    assert hits[0]["PrimaryIP"] == "203.0.113.10"
+    assert eval_query(query, "SigninLogs", schema, neg, watchlists) == []
+
+
+def test_verify_fixture_behavior_flags_false_positive_and_missed_positive():
+    rule = make_nrt_doc("KV-TS-002")
+    bad_fx = {
+        "rule_id": "KV-TS-002",
+        "table": "DeviceProcessEvents",
+        "schema": "(Timestamp:datetime, DeviceName:string, AccountName:string, FileName:string, ProcessCommandLine:string, InitiatingProcessFileName:string)",
+        "positive_rows": ['datetime(2026-01-01T10:00:00Z), "wkst-01", "jdoe", "notepad.exe", "notepad.exe", "explorer.exe"'],
+        "negative_rows": ['datetime(2026-01-01T10:05:00Z), "wkst-01", "jdoe", "powershell.exe", "powershell.exe", "cmd.exe"'],
+    }
+    errs = verify_fixture_behavior(rule, bad_fx)
+    assert any("returned 0 rows on positive_rows" in e for e in errs)
+    assert any("falsely matched" in e for e in errs)
+
+
+def test_all_repo_behavioral_fixtures_pass():
+    import yaml
+
+    watchlists = load_watchlist_csvs(REPO_ROOT)
+    rules = {}
+    for yf in sorted((REPO_ROOT / "usecases").rglob("usecase.yaml")):
+        doc = yaml.safe_load(yf.read_text(encoding="utf-8"))
+        rules[doc["id"]] = doc
+    checked = 0
+    for fx_path in sorted((REPO_ROOT / "tests" / "fixtures").glob("*.json")):
+        fx = json.loads(fx_path.read_text(encoding="utf-8"))
+        if fx.get("behavioral") is True:
+            checked += 1
+            errs = verify_fixture_behavior(rules[fx["rule_id"]], fx, watchlists)
+            assert errs == [], f"{fx['rule_id']}: {errs}"
+    assert checked >= 25

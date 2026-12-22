@@ -3,7 +3,7 @@
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** CredentialAccess
 - **Techniques:** T1003.001
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Near-real-time detection of native or signed utilities targeting the local credential process for memory dumps.

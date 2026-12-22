@@ -218,6 +218,22 @@ def validate_repo(
                         rule_errors.append(message.format(pat=pat))
                 # The style guide also forbids watchlists in NRT queries; _GetWatchlist is covered above.
 
+            for mapping in doc.get("entity_mappings") or []:
+                if isinstance(mapping, dict) and mapping.get("entity_type") == "Account":
+                    for field in mapping.get("field_mappings") or []:
+                        if (
+                            isinstance(field, dict)
+                            and field.get("column_name") == "AccountName"
+                            and field.get("identifier") == "FullName"
+                        ):
+                            rule_warnings.append(
+                                "Entity hygiene: AccountName mapped to FullName; prefer identifier 'Name' for bare account names"
+                            )
+            if re.search(r"\b(?:Timestamp|TimeGenerated)\s*=\s*now\s*\(\s*\)", query, re.IGNORECASE):
+                rule_warnings.append(
+                    "Timestamp hygiene: avoid projecting now() as Timestamp/TimeGenerated; prefer max(Timestamp) or max(TimeGenerated)"
+                )
+
             if analyzer_url and query and doc.get("platform"):
                 needs_analyzer = True
 
@@ -306,6 +322,7 @@ def validate_repo(
                 "warnings": rule_warnings,
                 "platform": doc.get("platform"),
                 "rule_kind": doc.get("rule_kind"),
+                "deployment_tier": doc.get("deployment_tier", "standard"),
                 "tables": doc.get("tables", []),
                 "techniques": doc.get("techniques", []),
                 "watchlists": doc.get("tuning", {}).get("watchlists", []) if isinstance(doc.get("tuning"), dict) else [],

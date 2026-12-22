@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1547.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Active Setup Stub Path Registered Pointing to User Binary. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

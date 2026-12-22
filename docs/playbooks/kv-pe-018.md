@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1484.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Unplanned Seamless SSO Account Modification Detected. The rule analyzes SecurityEvent telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

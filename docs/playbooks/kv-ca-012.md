@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1556.006
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Authentication Downgraded From FIDO2 to SMS Factor. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

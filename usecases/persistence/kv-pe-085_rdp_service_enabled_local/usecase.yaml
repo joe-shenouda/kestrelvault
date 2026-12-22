@@ -9,6 +9,9 @@ rule_kind: NRT
 severity: Medium
 tactics:
 - Persistence
+techniques:
+- T1021.001
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

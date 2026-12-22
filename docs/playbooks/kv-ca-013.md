@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1550.001, T1528
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Identical Token Identifier Active Across Multiple ISPs. The rule analyzes SigninLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

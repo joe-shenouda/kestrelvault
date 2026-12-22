@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1552.004, T1021.004
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Single SSH Key Authenticating Across Unrelated Linux VMs. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Single SSH Key Authenticating Across Unrelated Linux VMs. Analyzes DeviceLogonEv
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceLogonEvents`
-- **Entity mappings:** Account:FullName -> `AccountName`
+- **Entity mappings:** Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

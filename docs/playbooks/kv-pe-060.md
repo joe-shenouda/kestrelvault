@@ -3,7 +3,7 @@
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
 - **Techniques:** T1546.003
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Near-real-time detection of command-line tools creating persistent WMI event filters or consumers.

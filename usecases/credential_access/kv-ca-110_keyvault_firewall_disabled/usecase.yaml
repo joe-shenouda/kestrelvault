@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - CredentialAccess
+techniques:
+- T1555.006
+- T1562.001
+deployment_tier: standard
 required_data_connectors:
 - Azure Activity
 - Azure Monitor Diagnostic Logs

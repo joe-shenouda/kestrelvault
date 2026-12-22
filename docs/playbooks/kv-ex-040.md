@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Exfiltration
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1566.001, T1048.003
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 User Sending Unusual Volume of Large External Attachments. Analyzes EmailEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

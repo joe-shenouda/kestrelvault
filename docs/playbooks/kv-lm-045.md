@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1562.001, T1021.007
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Build Agent Executing Commands Against Internal Network. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Build Agent Executing Commands Against Internal Network. Analyzes DeviceProcessE
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

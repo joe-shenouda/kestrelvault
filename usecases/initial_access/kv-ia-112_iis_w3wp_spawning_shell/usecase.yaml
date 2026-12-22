@@ -9,6 +9,9 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - InitialAccess
+techniques:
+- T1190
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender XDR
 tables:
@@ -31,7 +34,7 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []

@@ -3,7 +3,7 @@ guid: 66666666-6666-5666-8666-000000000004
 name: Rapid Mass File Modification Indicative of Ransomware
 version: 1.0.0
 status: production
-description: Rapid Mass File Modification Indicative of Ransomware. Analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
+description: Detects rapid modification, renaming, or creation of 100+ user document/database files across 5+ folders by a single non-allowlisted process within 1 hour, indicative of ransomware encryption.
 platform: m365_with_sentinel
 rule_kind: Scheduled
 severity: High
@@ -22,10 +22,11 @@ query: |
   DeviceFileEvents
   | where Timestamp > ago(1h)
   | where ActionType in~ ("FileModified", "FileRenamed", "FileCreated")
+  | where InitiatingProcessFileName !in~ ("OneDrive.exe", "Teams.exe", "git.exe", "msiexec.exe", "TiWorker.exe", "MsMpEng.exe", "TrustedInstaller.exe", "Code.exe")
   | where FileName matches regex @"(?i)\.(docx?|xlsx?|pptx?|pdf|jpe?g|png|zip|txt|csv|sql|bak)$"
-  | summarize ModifiedFiles = count(), DistinctNames = dcount(FileName), Folders = dcount(FolderPath) by DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName
+  | summarize Timestamp = max(Timestamp), ModifiedFiles = count(), DistinctNames = dcount(FileName), Folders = dcount(FolderPath) by DeviceName, AccountName = InitiatingProcessAccountName, InitiatingProcessFileName
   | where ModifiedFiles >= 100 and Folders >= 5
-  | project Timestamp = now(), DeviceName, AccountName, InitiatingProcessFileName, ModifiedFiles, DistinctNames, Folders
+  | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ModifiedFiles, DistinctNames, Folders
 entity_mappings:
 - entity_type: Host
   field_mappings:
@@ -33,15 +34,18 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []
   exclusion_guidance: Approved bulk migration and backup software must be allow-listed by signed binary and change window.
 response:
   triage_steps:
-  - Assess the scope of the rapid mass file modification indicative of ransomware event by identifying affected data, destinations, accounts, and recovery points.
-  - Correlate the mapped entities with storage, mail, endpoint, and network telemetry to confirm whether data left the organization or recovery was impaired.
+  - Inspect the InitiatingProcessFileName signature, parent process tree, and command line in DeviceProcessEvents on the affected DeviceName.
+  - Check affected FolderPath entries for newly appended unknown file extensions or ransom notes (README/DECRYPT files) and correlate with KV-EX-001/002/003 recovery-tampering alerts.
   containment_steps:
-  - Contain the source and destination of rapid mass file modification indicative of ransomware, disable compromised accounts, and block external transfer endpoints.
-  - Preserve evidence, validate backup and recovery integrity, and escalate to the incident response and data-protection process.
+  - Immediately isolate the endpoint via Microsoft Defender for Endpoint to halt encryption and SMB share propagation.
+  - Disable the mapped AccountName, preserve volatile memory and process artifacts, and verify offline/immutable backup integrity before recovery.
+techniques:
+- T1486
+deployment_tier: tuning_required

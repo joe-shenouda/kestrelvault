@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Exfiltration
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.001, T1114.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Enterprise App Reading High Volume of Mailboxes via Graph. Analyzes MicrosoftGraphActivityLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

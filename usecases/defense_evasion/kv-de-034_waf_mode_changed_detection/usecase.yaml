@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - DefenseEvasion
+techniques:
+- T1190
+- T1562.001
+deployment_tier: standard
 required_data_connectors:
 - Azure Activity
 tables:

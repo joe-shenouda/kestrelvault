@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Legacy SharePoint App-Only Principal Registered. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

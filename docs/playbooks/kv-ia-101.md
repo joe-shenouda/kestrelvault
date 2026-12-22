@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1190
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Detects external unauthenticated IPs performing bulk blob reads on Azure Storage accounts.

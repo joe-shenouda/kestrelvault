@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Write-Enabled Deploy Key or Webhook Added to Production Repo. The rule analyzes AzureDevOpsAuditing telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

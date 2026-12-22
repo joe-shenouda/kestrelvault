@@ -48,6 +48,7 @@ def summarize_coverage(rules: list[dict[str, Any]]) -> dict[str, Any]:
     tactics: Counter[str] = Counter()
     platforms: Counter[str] = Counter()
     rule_kinds: Counter[str] = Counter()
+    tiers: Counter[str] = Counter()
     connectors: Counter[str] = Counter()
     techniques: Counter[str] = Counter()
     tagged_rules = 0
@@ -59,6 +60,7 @@ def summarize_coverage(rules: list[dict[str, Any]]) -> dict[str, Any]:
             platforms[str(rule["platform"])] += 1
         if rule.get("rule_kind"):
             rule_kinds[str(rule["rule_kind"])] += 1
+        tiers[str(rule.get("deployment_tier") or "standard")] += 1
         for connector in rule.get("required_data_connectors") or []:
             connectors[str(connector)] += 1
         rule_techs = rule.get("techniques") or []
@@ -73,6 +75,7 @@ def summarize_coverage(rules: list[dict[str, Any]]) -> dict[str, Any]:
         "tactics": _sorted_counts(tactics),
         "platforms": _sorted_counts(platforms),
         "rule_kinds": _sorted_counts(rule_kinds),
+        "deployment_tiers": _sorted_counts(tiers),
         "connectors": _sorted_counts(connectors),
         "techniques": sorted(techniques.items(), key=lambda item: (item[0],)),
     }
@@ -108,6 +111,10 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "## Rules by Rule Kind",
         "",
         *_markdown_table(("Rule Kind", "Rules"), summary["rule_kinds"], code_keys=True),
+        "",
+        "## Rules by Deployment Tier",
+        "",
+        *_markdown_table(("Deployment Tier", "Rules"), summary["deployment_tiers"], code_keys=True),
         "",
         "## Rules by Required Data Connector",
         "",

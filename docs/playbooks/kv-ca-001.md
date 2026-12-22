@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1550.004, T1528, T1003.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Flags sessions reusing the same OriginalRequestId across multiple untrusted ASNs within 1 hour.

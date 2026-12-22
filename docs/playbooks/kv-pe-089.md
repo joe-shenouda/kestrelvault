@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `Medium`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1547
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Windows Subsystem for Linux Used to Maintain Background Task. The rule analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Windows Subsystem for Linux Used to Maintain Background Task. The rule analyzes 
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

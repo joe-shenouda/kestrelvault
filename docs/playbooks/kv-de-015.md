@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1014
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Unsigned Kernel Driver Loaded on Protected Endpoint. Analyzes DeviceImageLoadEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Unsigned Kernel Driver Loaded on Protected Endpoint. Analyzes DeviceImageLoadEve
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceImageLoadEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

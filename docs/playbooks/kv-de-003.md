@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1070.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Windows Security or PowerShell Event Log Cleared. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Windows Security or PowerShell Event Log Cleared. Analyzes DeviceProcessEvents t
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

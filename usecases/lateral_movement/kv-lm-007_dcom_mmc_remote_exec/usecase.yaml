@@ -9,6 +9,9 @@ rule_kind: NRT
 severity: High
 tactics:
 - LateralMovement
+techniques:
+- T1021.003
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender XDR
 tables:
@@ -25,7 +28,7 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []

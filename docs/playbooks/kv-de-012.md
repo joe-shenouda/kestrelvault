@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1059.001, T1027
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Hidden PowerShell Window Executing Encoded Command. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Hidden PowerShell Window Executing Encoded Command. Analyzes DeviceProcessEvents
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

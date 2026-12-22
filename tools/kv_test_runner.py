@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate positive/negative fixture queries against a KQLAnalyzer REST service."""
+"""Validate positive/negative fixture queries against KQLAnalyzer and optional behavioral KQL execution."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,11 @@ from typing import Any
 import requests
 from requests.adapters import HTTPAdapter
 import yaml
+
+try:
+    from tools.kv_kql_eval import load_watchlist_csvs, verify_fixture_behavior
+except ImportError:  # pragma: no cover - direct script execution from tools/
+    from kv_kql_eval import load_watchlist_csvs, verify_fixture_behavior
 
 _DEFAULT_REQUESTS_POST = requests.post
 TABLE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -72,10 +77,16 @@ def _analyze_fixture(
     return fail_lines
 
 
-def run_fixtures(root: Path, analyzer_url: str | None, workers: int = 1) -> int:
+def run_fixtures(
+    root: Path,
+    analyzer_url: str | None,
+    workers: int = 1,
+    eval_behavior: bool = False,
+) -> int:
     if workers < 1:
         raise ValueError("workers must be >= 1")
     local_data = load_local_data(root)
+    watchlists = load_watchlist_csvs(root) if eval_behavior else {}
 
     rules: dict[str, dict[str, Any]] = {}
     for yf in sorted((root / "usecases").rglob("usecase.yaml")):
@@ -90,6 +101,7 @@ def run_fixtures(root: Path, analyzer_url: str | None, workers: int = 1) -> int:
         return 1
 
     staged: list[dict[str, Any]] = []
+    behavioral_checked = 0
     for fx in fixtures:
         fail_lines: list[str] = []
         try:
@@ -116,6 +128,10 @@ def run_fixtures(root: Path, analyzer_url: str | None, workers: int = 1) -> int:
         if not rows_ok:
             staged.append({"rid": rid, "fail_lines": fail_lines, "analyze": None})
             continue
+        if eval_behavior and data.get("behavioral") is True:
+            behavioral_checked += 1
+            for berr in verify_fixture_behavior(rule, data, watchlists):
+                fail_lines.append(f"[FAIL] {berr}")
         staged.append(
             {
                 "rid": rid,
@@ -159,7 +175,8 @@ def run_fixtures(root: Path, analyzer_url: str | None, workers: int = 1) -> int:
         if item["rid"] and not item["fail_lines"]:
             print(f"[PASS] {item['rid']} fixture validated")
 
-    print(f"Validated {len(fixtures)} fixtures | {errors} errors")
+    suffix = f" | {behavioral_checked} behavioral" if eval_behavior else ""
+    print(f"Validated {len(fixtures)} fixtures{suffix} | {errors} errors")
     return 1 if errors else 0
 
 
@@ -168,12 +185,17 @@ def main() -> int:
     p.add_argument("--analyzer-url", default=os.getenv("KV_ANALYZER_URL"))
     p.add_argument("--repo-root", default=".")
     p.add_argument("--workers", type=int, default=1, help="Number of concurrent KQLAnalyzer HTTP workers (default: 1).")
+    p.add_argument(
+        "--eval-behavior",
+        action="store_true",
+        help="Execute KQL logic locally on fixtures marked behavioral=true to assert positive match and negative non-match.",
+    )
     a = p.parse_args()
     if a.workers < 1:
         p.error("--workers must be >= 1")
     root = Path(a.repo_root).resolve()
     analyzer_url = (a.analyzer_url or "").strip() or None
-    return run_fixtures(root, analyzer_url, workers=a.workers)
+    return run_fixtures(root, analyzer_url, workers=a.workers, eval_behavior=a.eval_behavior)
 
 
 if __name__ == "__main__":

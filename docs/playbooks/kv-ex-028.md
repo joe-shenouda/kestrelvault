@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Exfiltration
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1567.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 AWS CLI Syncing Corporate Files to External S3 Bucket. Analyzes DeviceProcessEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ AWS CLI Syncing Corporate Files to External S3 Bucket. Analyzes DeviceProcessEve
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceProcessEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

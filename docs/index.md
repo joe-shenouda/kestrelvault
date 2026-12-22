@@ -28,4 +28,4 @@ KestrelVault is a 510-rule detection catalog for Microsoft Sentinel and Microsof
 - [SOC Health and Tuning](SOC_HEALTH_AND_TUNING.md) - deployable workbook and tuning workflow.
 - [Purple Team Validation](PURPLE_TEAM_VALIDATION.md) - non-destructive lab checks for selected rules.
 - [MITRE Navigator Layer](mitre_navigator_layer.json) - ATT&CK Navigator v4.5 coverage heatmap.
-- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, required data connector and MITRE technique.
+- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, deployment tier, required data connector and MITRE technique.

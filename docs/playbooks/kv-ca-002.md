@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1621, T1003.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects multiple MFA rejections or timeouts followed by a successful sign-in for the same user within 30 minutes.

@@ -9,6 +9,11 @@ rule_kind: NRT
 severity: High
 tactics:
 - InitialAccess
+techniques:
+- T1204.002
+- T1059
+- T1562.001
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

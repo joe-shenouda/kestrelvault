@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `Medium`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1098.003
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Administrative Unit Role Assigned to Unapproved Account. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

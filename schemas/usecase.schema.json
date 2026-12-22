@@ -106,6 +106,14 @@
         "pattern": "^T[0-9]{4}(?:\\.[0-9]{3})?$"
       }
     },
+    "deployment_tier": {
+      "type": "string",
+      "enum": [
+        "core",
+        "standard",
+        "tuning_required"
+      ]
+    },
     "required_data_connectors": {
       "type": "array",
       "minItems": 1,

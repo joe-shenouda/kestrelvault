@@ -80,7 +80,7 @@ def test_generated_docs_are_current_and_complete():
             expected_metadata[tactic] += 1
     assert metadata == expected_metadata
     assert metadata["InitialAccess"] >= 120 and metadata["DefenseEvasion"] >= 50
-    assert len(layer["techniques"]) >= 20
+    assert len(layer["techniques"]) >= 100
     assert layer["gradient"]["maxValue"] >= 1
     assert all(
         item["enabled"] is True and item["score"] >= 1 and item["techniqueID"].startswith("T")
@@ -90,6 +90,9 @@ def test_generated_docs_are_current_and_complete():
     assert manifest["total"] == 510
     assert manifest["schemaVersion"] == 2
     assert len(manifest["rules"]) == 510
+    assert all(r["techniques"] for r in manifest["rules"])
+    assert sum(manifest["deploymentTiers"].values()) == 510
+    assert manifest["deploymentTiers"]["core"] >= 50
     assert len(manifest["techniques"]) == len(layer["techniques"])
     assert build_docs(REPO_ROOT, check=True) == 0
 

@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1555.003
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Near-real-time detection of non-browser executables targeting stored browser login databases.

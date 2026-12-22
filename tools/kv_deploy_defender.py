@@ -65,6 +65,8 @@ def normalize_payload(payload: dict[str, Any]) -> dict[str, Any]:
     }
     if alert.get("mitreTechniques"):
         alert_template["mitreTechniques"] = list(alert["mitreTechniques"])
+    if alert.get("impactedAssets"):
+        alert_template["impactedAssets"] = list(alert["impactedAssets"])
     normalized = {
         "@odata.type": "#microsoft.graph.security.detectionRule",
         "id": rule_id,

@@ -266,3 +266,22 @@ def test_workers_concurrent_analyzer_deterministic_order(temp_repo, rule_factory
     assert payload["passed"] == 5
     assert [r["id"] for r in payload["rules"]] == [f"KV-TS-{i:03d}" for i in range(1, 6)]
 
+
+def test_hygiene_warnings_non_blocking_and_tier_validation(temp_repo, nrt_factory, capsys):
+    warned = nrt_factory(
+        "KV-TS-001",
+        deployment_tier="core",
+        query="DeviceProcessEvents | where FileName =~ \"powershell.exe\" | project Timestamp = now(), DeviceName, AccountName",
+        entity_mappings=[
+            {"entity_type": "Host", "field_mappings": [{"identifier": "HostName", "column_name": "DeviceName"}]},
+            {"entity_type": "Account", "field_mappings": [{"identifier": "FullName", "column_name": "AccountName"}]},
+        ],
+    )
+    root = temp_repo([warned])
+    assert validate_repo(root, None, strict=True, json_output=True) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["passed"] == 1
+    assert payload["errors"] == 0
+    assert payload["warnings"] == 2
+
+

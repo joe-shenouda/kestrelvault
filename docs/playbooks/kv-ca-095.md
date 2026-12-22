@@ -3,7 +3,7 @@
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, Persistence
 - **Techniques:** T1098, T1558.003
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects modifications to the AllowedToActOnBehalfOfOtherIdentity attribute on directory computer objects.

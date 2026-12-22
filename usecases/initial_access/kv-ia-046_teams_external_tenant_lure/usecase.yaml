@@ -11,6 +11,7 @@ tactics:
 - InitialAccess
 techniques:
 - T1566.002
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender for Office 365
 tables:

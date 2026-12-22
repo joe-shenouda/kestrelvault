@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1547.001, T1059.001, T1027
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Startup Run Entry Pointing to Script Host or Encoded Command. The rule analyzes DeviceRegistryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

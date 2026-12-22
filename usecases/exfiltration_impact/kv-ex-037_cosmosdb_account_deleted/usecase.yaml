@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - Exfiltration
+techniques:
+- T1552.001
+- T1485
+deployment_tier: standard
 required_data_connectors:
 - Azure Activity
 tables:

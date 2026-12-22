@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: High
 tactics:
 - Persistence
+techniques:
+- T1552.004
+- T1098
+deployment_tier: standard
 required_data_connectors:
 - Azure Activity
 tables:

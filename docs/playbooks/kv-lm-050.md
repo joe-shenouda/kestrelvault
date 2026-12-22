@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1021.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Direct Server RDP Connection Bypassing Approved Jumpbox. Analyzes DeviceLogonEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Direct Server RDP Connection Bypassing Approved Jumpbox. Analyzes DeviceLogonEve
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceLogonEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, IP:Address -> `RemoteIP`, Account:FullName -> `AccountName`
+- **Entity mappings:** Host:HostName -> `DeviceName`, IP:Address -> `RemoteIP`, Account:Name -> `AccountName`
 
 ## Detection Query (KQL)
 ```kql

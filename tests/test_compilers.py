@@ -129,3 +129,36 @@ def test_actual_catalog_compiler_counts():
     assert len(defender_rules) == 281
     assert all(build_arm(r)["name"].startswith("[concat(parameters('workspaceName')") for r in sentinel_rules)
     assert all(to_xdr_payload(r)["schedule"]["period"] in ("0", "1H", "3H", "12H", "24H") for r in defender_rules)
+
+
+def test_sentinel_suppression_incident_config_and_safe_rollout(tmp_path, temp_repo, rule_factory, nrt_factory):
+    core_rule = rule_factory("KV-TS-001", deployment_tier="core")
+    tuning_rule = rule_factory("KV-TS-002", deployment_tier="tuning_required")
+    tuning_rule["schedule"]["query_frequency"] = "PT1H"
+    tuning_rule["schedule"]["query_period"] = "PT1H"
+
+    arm_overlap = build_arm(core_rule)
+    assert arm_overlap["properties"]["suppressionEnabled"] is True
+    assert arm_overlap["properties"]["suppressionDuration"] == "PT1H"
+    assert arm_overlap["properties"]["incidentConfiguration"]["groupingConfiguration"]["matchingMethod"] == "AllEntities"
+
+    arm_no_overlap = build_arm(tuning_rule, force_disabled=True)
+    assert arm_no_overlap["properties"]["enabled"] is False
+    assert arm_no_overlap["properties"]["suppressionEnabled"] is False
+
+    root = temp_repo([core_rule, tuning_rule, nrt_factory("KV-TS-003", deployment_tier="core")])
+    assert compile_sentinel(root, tiers={"core"}, force_disabled=True) == 0
+    bundle = json.loads((root / "deploy" / "compiled" / "sentinel_arm" / "kestrelvault_sentinel_bundle.json").read_text(encoding="utf-8"))
+    assert len(bundle["resources"]) == 1
+    assert bundle["resources"][0]["properties"]["enabled"] is False
+
+    out_dir = tmp_path / "xdr_core"
+    assert compile_defender(root, out_dir=out_dir, tiers={"core"}, force_disabled=True) == 0
+    xdr_files = sorted(p.name for p in out_dir.glob("*.json"))
+    assert xdr_files == ["kv-ts-003.json"]
+    xdr_doc = json.loads((out_dir / "kv-ts-003.json").read_text(encoding="utf-8"))
+    assert xdr_doc["isEnabled"] is False
+    assets = xdr_doc["detectionAction"]["alertTemplate"]["impactedAssets"]
+    assert any(a["@odata.type"] == "#microsoft.graph.security.impactedDeviceAsset" for a in assets)
+    assert any(a["@odata.type"] == "#microsoft.graph.security.impactedUserAsset" for a in assets)
+

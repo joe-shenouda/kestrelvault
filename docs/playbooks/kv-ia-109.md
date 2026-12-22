@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `Medium`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1190
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Unauthenticated Container Registry Pull From External IP. The rule analyzes ContainerRegistryRepositoryEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

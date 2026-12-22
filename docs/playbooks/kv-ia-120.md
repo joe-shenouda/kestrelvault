@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1190
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Azure Front Door Injection Probe Returning Non-Blocked Payload. The rule analyzes AGWAccessLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

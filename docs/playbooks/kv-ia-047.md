@@ -2,7 +2,8 @@
 
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1566.002
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 External Federated Account Messaging Multiple Internal Users. The rule analyzes MessageEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

@@ -3,7 +3,7 @@
 - **Platform:** `m365_with_sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
 - **Techniques:** T1003.006
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects directory replication calls initiated by accounts outside approved domain controllers and sync servers.

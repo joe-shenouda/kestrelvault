@@ -3,7 +3,7 @@
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** Persistence
 - **Techniques:** T1098.001
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Alerts when an external OIDC federated identity credential is attached to an Entra ID application.

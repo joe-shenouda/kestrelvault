@@ -3,7 +3,7 @@
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess, Persistence
 - **Techniques:** T1555.006, T1098
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Correlates Key Vault access policy updates with secret retrievals by the same caller within 30 minutes.

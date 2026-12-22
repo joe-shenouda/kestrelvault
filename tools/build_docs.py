@@ -33,12 +33,14 @@ def render_playbook(rule: dict[str, Any]) -> str:
     entity_text = ", ".join(entities) or "None"
     techniques = rule.get("techniques") or []
     technique_line = f"- **Techniques:** {', '.join(techniques)}\n" if techniques else ""
+    tier = rule.get("deployment_tier")
+    tier_suffix = f" | **Tier:** \x60{tier}\x60" if tier else ""
     return (
         f"# [{rule['id']}] {rule['name']}\n\n"
         f"- **Platform:** \x60{rule['platform']}\x60 | **Kind:** \x60{rule['rule_kind']}\x60 | **Severity:** \x60{rule['severity']}\x60\n"
         f"- **Tactics:** {', '.join(rule['tactics'])}\n"
         f"{technique_line}"
-        f"- **Status:** \x60{rule['status']}\x60 (\x60v{rule['version']}\x60)\n\n"
+        f"- **Status:** \x60{rule['status']}\x60 (\x60v{rule['version']}\x60){tier_suffix}\n\n"
         "## Description\n"
         f"{rule['description']}\n\n"
         "## Required Telemetry\n"
@@ -82,6 +84,7 @@ def render_docs(root: Path) -> dict[Path, str]:
     tactic_counts = {key: 0 for key in TACTIC_SLUGS}
     platform_counts: dict[str, int] = {}
     kind_counts: dict[str, int] = {}
+    tier_counts: dict[str, int] = {}
     technique_rules: dict[str, list[str]] = {}
     catalog_manifest: list[dict[str, Any]] = []
     for rule in rules:
@@ -99,6 +102,8 @@ def render_docs(root: Path) -> dict[Path, str]:
             technique_rules.setdefault(tech, []).append(rule["id"])
         platform_counts[rule["platform"]] = platform_counts.get(rule["platform"], 0) + 1
         kind_counts[rule["rule_kind"]] = kind_counts.get(rule["rule_kind"], 0) + 1
+        tier = str(rule.get("deployment_tier") or "standard")
+        tier_counts[tier] = tier_counts.get(tier, 0) + 1
         catalog_manifest.append(
             {
                 "id": rule["id"],
@@ -108,6 +113,7 @@ def render_docs(root: Path) -> dict[Path, str]:
                 "status": rule["status"],
                 "platform": rule["platform"],
                 "rule_kind": rule["rule_kind"],
+                "deployment_tier": tier,
                 "severity": rule["severity"],
                 "tactics": rule["tactics"],
                 "techniques": techniques,
@@ -154,6 +160,7 @@ def render_docs(root: Path) -> dict[Path, str]:
             "techniques": technique_counts,
             "platforms": platform_counts,
             "ruleKinds": kind_counts,
+            "deploymentTiers": tier_counts,
             "rules": catalog_manifest,
         },
         indent=2,
@@ -187,7 +194,7 @@ def render_docs(root: Path) -> dict[Path, str]:
         "- [SOC Health and Tuning](SOC_HEALTH_AND_TUNING.md) - deployable workbook and tuning workflow.",
         "- [Purple Team Validation](PURPLE_TEAM_VALIDATION.md) - non-destructive lab checks for selected rules.",
         "- [MITRE Navigator Layer](mitre_navigator_layer.json) - ATT&CK Navigator v4.5 coverage heatmap.",
-        "- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, required data connector and MITRE technique.",
+        "- **Coverage Report** - run `python3 tools/kv_coverage_report.py` (or `--out docs/COVERAGE.md`) for counts by tactic, platform, deployment tier, required data connector and MITRE technique.",
         "",
     ]
     rendered[docs_dir / "index.md"] = "\n".join(index_lines)

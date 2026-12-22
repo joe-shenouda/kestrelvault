@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1110.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Linux Cloud VM SSH Brute-Force Followed by Root or Sudo Login. The rule analyzes Syslog telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

@@ -3,7 +3,7 @@
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** InitialAccess, CredentialAccess
 - **Techniques:** T1528, T1550.001
-- **Status:** `production` (`v1.0.0`)
+- **Status:** `production` (`v1.0.0`) | **Tier:** `core`
 
 ## Description
 Detects a single session identifier pivoting across multiple Microsoft first-party client apps from an untrusted ASN.

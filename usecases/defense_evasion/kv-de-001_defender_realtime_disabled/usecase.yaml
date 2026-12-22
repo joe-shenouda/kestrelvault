@@ -11,6 +11,7 @@ tactics:
 - DefenseEvasion
 techniques:
 - T1562.001
+deployment_tier: core
 required_data_connectors:
 - Microsoft Defender XDR
 tables:

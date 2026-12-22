@@ -9,6 +9,10 @@ rule_kind: NRT
 severity: High
 tactics:
 - InitialAccess
+techniques:
+- T1218.007
+- T1219
+deployment_tier: standard
 required_data_connectors:
 - Microsoft Defender XDR
 tables:
@@ -27,7 +31,7 @@ entity_mappings:
     column_name: DeviceName
 - entity_type: Account
   field_mappings:
-  - identifier: FullName
+  - identifier: Name
     column_name: AccountName
 tuning:
   watchlists: []

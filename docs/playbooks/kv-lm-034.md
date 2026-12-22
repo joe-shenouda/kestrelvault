@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** LateralMovement
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1562.001, T1021.005
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Unapproved VNC Connection Between Internal Endpoints. Analyzes DeviceNetworkEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
@@ -10,7 +11,7 @@ Unapproved VNC Connection Between Internal Endpoints. Analyzes DeviceNetworkEven
 ## Required Telemetry
 - **Connectors:** Microsoft Defender XDR
 - **Tables:** `DeviceNetworkEvents`
-- **Entity mappings:** Host:HostName -> `DeviceName`, Account:FullName -> `AccountName`, IP:Address -> `RemoteIP`
+- **Entity mappings:** Host:HostName -> `DeviceName`, Account:Name -> `AccountName`, IP:Address -> `RemoteIP`
 
 ## Detection Query (KQL)
 ```kql

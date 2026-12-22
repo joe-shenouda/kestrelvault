@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** CredentialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1555.006
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Bulk Download of Key Vault Private Certificates. The rule analyzes AzureDiagnostics telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

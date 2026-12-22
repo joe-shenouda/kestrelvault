@@ -2,7 +2,8 @@
 
 - **Platform:** `m365` | **Kind:** `NRT` | **Severity:** `High`
 - **Tactics:** Persistence
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1547.009
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Common Desktop or Taskbar Shortcut Modified to Launch Script. The rule analyzes DeviceFileEvents telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

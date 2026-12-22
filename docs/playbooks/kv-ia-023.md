@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `Medium`
 - **Tactics:** InitialAccess
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1528, T1078.004
+- **Status:** `production` (`v1.0.0`) | **Tier:** `standard`
 
 ## Description
 Multi-Tenant App Requesting Offline Access and Directory Read. The rule analyzes AuditLogs telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.

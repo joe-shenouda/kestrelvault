@@ -9,6 +9,10 @@ rule_kind: Scheduled
 severity: Medium
 tactics:
 - InitialAccess
+techniques:
+- T1190
+- T1098.003
+deployment_tier: tuning_required
 required_data_connectors:
 - Azure API Management
 tables:

@@ -2,7 +2,8 @@
 
 - **Platform:** `sentinel` | **Kind:** `Scheduled` | **Severity:** `High`
 - **Tactics:** DefenseEvasion
-- **Status:** `production` (`v1.0.0`)
+- **Techniques:** T1562.001
+- **Status:** `production` (`v1.0.0`) | **Tier:** `tuning_required`
 
 ## Description
 Bulk Dismissal of High-Severity Defender Cloud Alerts. Analyzes SecurityAlert telemetry, projects mapped entities for triage, and keeps approved tuning exclusions beside the query for rapid review.
