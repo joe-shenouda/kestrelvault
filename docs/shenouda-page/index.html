@@ -150,6 +150,7 @@ footer a:hover{color:#fff}
       <a href="#pipeline">Pipeline</a>
       <a href="#deployment">Deployment</a>
       <a href="#quick-start">Quick start</a>
+      <a href="#explorer">Explorer &amp; MCP</a>
       <a href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -172,6 +173,7 @@ footer a:hover{color:#fff}
         <div class="hero-actions" style="margin-top:20px">
           <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">View on GitHub</a>
           <a class="btn btn-ghost" href="#tiers">Explore the tiers</a>
+          <a class="btn btn-ghost" href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">Open the Detection Explorer</a>
         </div>
         <p class="hero-note">Built and maintained by Joseph Shenouda. Source of record: github.com/joe-shenouda/kestrelvault</p>
       </div>
@@ -423,6 +425,28 @@ python3 tools/kv_deploy_defender.py --dry-run
   </div>
 </section>
 
+<section id="explorer">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="kicker">Explorer, MCP server &amp; agent skill</div>
+        <h2>Browse the catalog in the browser, or let an agent query it read-only.</h2>
+        <p>The <a href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">KestrelVault Detection Explorer</a> is a zero-dependency GitHub Pages app over <code>docs/catalog.json</code> and the MITRE Navigator layer: search all 510 rules by text, tactic, platform, tier, connector and technique. Agents get the same catalog through a read-only stdio MCP server with five annotated tools &mdash; <code>kv_search_rules</code>, <code>kv_get_rule</code>, <code>kv_coverage_by_connector</code>, <code>kv_recommend_tier_pack</code> and <code>kv_mitre_technique_lookup</code> &mdash; shipped with <code>server.json</code> and <code>SKILL.md</code>.</p>
+      </div>
+      <div class="card soft">
+        <h3>Run the read-only MCP server</h3>
+        <div class="codebox" style="box-shadow:none"># five annotated catalog tools, local and read-only
+python3 tools/kv_mcp_server.py
+
+# tactic filter on the validator and behavioral runner
+python3 tools/kv_verify.py --strict --tactic persistence
+python3 tools/kv_test_runner.py --eval-behavior --tactic credential_access</div>
+        <p style="margin-top:14px">The evaluator also understands multi-table <code>join</code> (<code>inner</code>, <code>innerunique</code>, <code>leftouter</code>, <code>leftanti</code>, <code>leftsemi</code>) and <code>union</code> with <code>extra_tables</code> fixtures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="quick-start">
   <div class="wrap">
     <div class="split">
@@ -487,6 +511,8 @@ python3 tools/compile_defender_xdr.py \
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/testing.md" target="_blank" rel="noopener">Testing and fixtures <span>510 paired fixtures, 492 behavioral KQL tests, the local evaluator and autofix queue.</span></a>
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/mitre_navigator_layer.json" target="_blank" rel="noopener">MITRE ATT&amp;CK layer <span>Navigator v4.5 heatmap with 151 techniques mapped across all 510 rules.</span></a>
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/tools/kv_coverage_report.py" target="_blank" rel="noopener">Coverage report CLI <span>Breakdown by tactic, platform, deployment tier, connector and technique.</span></a>
+      <a href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">Detection Explorer <span>Search all 510 rules by text, tactic, platform, tier, connector and technique in the browser.</span></a>
+      <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/tools/kv_mcp_server.py" target="_blank" rel="noopener">Read-only MCP server <span>Five annotated catalog tools with server.json and SKILL.md for agent clients.</span></a>
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/watchlists.md" target="_blank" rel="noopener">Watchlists <span>Eight aliases, CSV templates and Bicep provisioning.</span></a>
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/interoperability.md" target="_blank" rel="noopener">Interoperability <span>KQLAnalyzer request contract, FalconForge-style mapping and Graph payload adapter.</span></a>
       <a href="https://github.com/joe-shenouda/kestrelvault/blob/main/docs/PURPLE_TEAM_VALIDATION.md" target="_blank" rel="noopener">Purple-team validation <span>Non-destructive sandbox checks for selected rules.</span></a>
