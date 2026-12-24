@@ -95,6 +95,13 @@ Requirements: Python 3.12+, Docker Compose v2, Git (with submodule support), and
 
 `.github/workflows/ci-validate.yml` runs the full pipeline on Ubuntu (Python 3.12): `pytest -q` (unit tests, 0-warning catalog gate, and all **492** behavioral KQL fixtures), manifest pre-flight, Dockerized KQLAnalyzer startup, strict schema/quality/NRT/KQL verification across all 510 rules, all 510 fixtures against KQLAnalyzer, Sentinel + Defender XDR compilation, the documentation drift check (`build_docs.py --check`), and the repair-queue dry run — aggregated behind a required `ci-ok` check alongside CodeQL and OpenSSF Scorecard. `.github/workflows/cd-deploy.yml` builds deployment payloads and deploys to Azure via OIDC (manual dispatch is dry-run by default; see CD Configuration below).
 
+## Detection Explorer, MCP Server and Agent Skill
+
+- **Interactive Detection Explorer:** [joe-shenouda.github.io/kestrelvault](https://joe-shenouda.github.io/kestrelvault/) (`docs/index.html`, zero dependencies, deployed by `.github/workflows/pages.yml`) searches all 510 rules by text, tactic, platform, deployment tier, data connector and MITRE technique, reading `docs/catalog.json` and `docs/mitre_navigator_layer.json`.
+- **Read-only MCP server:** `python3 tools/kv_mcp_server.py` exposes five annotated catalog tools: `kv_search_rules`, `kv_get_rule`, `kv_coverage_by_connector`, `kv_recommend_tier_pack` and `kv_mitre_technique_lookup`, with `server.json`, `glama.json` and a `SKILL.md` for agent clients.
+- **Tactic filter:** pass `--tactic <name>` (`initial_access`, `credential_access`, `persistence`, `defense_evasion`, `lateral_movement`, `exfiltration_impact`) to `tools/kv_verify.py` or `tools/kv_test_runner.py` to scope verification and fixture runs to one tactic pillar.
+- **Multi-table evaluator:** `tools/kv_kql_eval.py` evaluates `join` (`inner`, `innerunique`, `leftouter`, `leftanti`, `leftsemi`) and `union` with `extra_tables` bindings.
+
 ## Deployment
 
 - **Staged rollout tiers:** Every rule carries a `deployment_tier` (`core`, `standard`, or `tuning_required`). Start safely in production by compiling only the high-confidence starter pack or deploying in audit/disabled mode: `python3 tools/compile_sentinel.py --tier core --disabled` and `python3 tools/compile_defender_xdr.py --tier core --disabled`.
