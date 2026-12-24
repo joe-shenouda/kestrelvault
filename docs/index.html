@@ -100,8 +100,8 @@
         return hay.includes(q);
       });
       el('sShown').textContent = String(filtered.length);
-      el('status').textContent = `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} matching rules.`;
-      el('grid').innerHTML = filtered.slice(0, 150).map((r) => `
+      el('status').textContent = filtered.length === RULES.length ? `Showing all ${RULES.length} rules.` : `Showing ${filtered.length} of ${RULES.length} matching rules.`;
+      el('grid').innerHTML = filtered.map((r) => `
         <article class="card">
           <div class="meta">
             <span class="pill">${esc(r.id)}</span>
