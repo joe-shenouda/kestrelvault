@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KestrelVault — Interactive Detection Explorer (510 KQL Rules)</title>
+  <meta name="description" content="Interactive browser explorer for KestrelVault's 510 validated KQL detections for Microsoft Sentinel and Defender XDR across MITRE ATT&CK v15.">
+  <style>
+    :root { --bg:#0b1220; --card:#111c33; --border:#1e2d4d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --high:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { padding:24px 20px 16px; border-bottom:1px solid var(--border); background:#0d1526; }
+    .wrap { max-width:1240px; margin:0 auto; }
+    h1 { margin:0 0 6px; font-size:1.65rem; }
+    .sub { color:var(--muted); margin:0 0 14px; font-size:0.95rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:8px 14px; border-radius:8px; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.88rem; cursor:pointer; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .stat b { display:block; font-size:1.35rem; color:var(--accent); }
+    .stat span { color:var(--muted); font-size:0.82rem; }
+    .filters { display:grid; grid-template-columns:2fr repeat(5,minmax(130px,1fr)); gap:10px; margin:14px 0 18px; }
+    @media (max-width:960px) { .filters { grid-template-columns:1fr 1fr; } }
+    input, select { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:0.9rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px; padding-bottom:40px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .card h2 { margin:0; font-size:1rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:6px; font-size:0.76rem; }
+    .pill { padding:2px 8px; border-radius:999px; background:#0b1220; border:1px solid var(--border); color:var(--muted); }
+    .sev-High, .sev-Critical { border-color:var(--high); color:var(--high); }
+    .sev-Medium { border-color:var(--warn); color:var(--warn); }
+    .tier-core { border-color:var(--ok); color:var(--ok); }
+    .links { margin-top:auto; display:flex; gap:12px; font-size:0.82rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    #status { color:var(--muted); margin:6px 0 12px; font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>KestrelVault Detection Explorer</h1>
+      <p class="sub">Search and filter validated KQL detections for Microsoft Sentinel &amp; Defender XDR across MITRE ATT&amp;CK v15.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/joe-shenouda/kestrelvault">GitHub Repository</a>
+        <a class="btn" href="./mitre_navigator_layer.json" download>Download ATT&amp;CK Navigator Layer</a>
+        <a class="btn" href="./catalog.json" download>Download catalog.json</a>
+        <button class="btn" id="resetBtn" type="button">Reset Filters</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" style="padding:0 20px;">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">—</b><span>Total Rules</span></div>
+      <div class="stat"><b id="sShown">—</b><span>Matching Filter</span></div>
+      <div class="stat"><b id="sTech">—</b><span>MITRE Techniques</span></div>
+      <div class="stat"><b id="sCore">—</b><span>Core Tier Rules</span></div>
+    </div>
+    <div class="filters" role="search">
+      <input id="q" type="search" placeholder="Search ID, title, table, technique (e.g. T1550, SigninLogs, KV-CA)…" aria-label="Search detections">
+      <select id="fPlatform" aria-label="Platform"><option value="">All Platforms</option></select>
+      <select id="fTier" aria-label="Deployment tier"><option value="">All Tiers</option></select>
+      <select id="fTactic" aria-label="Tactic"><option value="">All Tactics</option></select>
+      <select id="fSeverity" aria-label="Severity"><option value="">All Severities</option></select>
+      <select id="fConnector" aria-label="Data connector"><option value="">All Connectors</option></select>
+    </div>
+    <div id="status" aria-live="polite">Loading catalog…</div>
+    <div id="grid" class="grid"></div>
+  </main>
+  <script>
+    const REPO = 'https://github.com/joe-shenouda/kestrelvault/blob/main/';
+    let RULES = [];
+    const el = (id) => document.getElementById(id);
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function fillSelect(sel, values) {
+      const unique = [...new Set(values.filter(Boolean))].sort();
+      for (const v of unique) {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = v; sel.appendChild(o);
+      }
+    }
+    function render() {
+      const q = el('q').value.trim().toLowerCase();
+      const plat = el('fPlatform').value;
+      const tier = el('fTier').value;
+      const tac = el('fTactic').value;
+      const sev = el('fSeverity').value;
+      const conn = el('fConnector').value;
+      const filtered = RULES.filter((r) => {
+        if (plat && r.platform !== plat) return false;
+        if (tier && r.deployment_tier !== tier) return false;
+        if (sev && r.severity !== sev) return false;
+        if (tac && !(r.tactics || []).includes(tac)) return false;
+        if (conn && !(r.required_data_connectors || []).includes(conn)) return false;
+        if (!q) return true;
+        const hay = [r.id, r.name, r.platform, r.deployment_tier, ...(r.tactics||[]), ...(r.techniques||[]), ...(r.tables||[]), ...(r.required_data_connectors||[])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      el('sShown').textContent = String(filtered.length);
+      el('status').textContent = `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} matching rules.`;
+      el('grid').innerHTML = filtered.slice(0, 150).map((r) => `
+        <article class="card">
+          <div class="meta">
+            <span class="pill">${esc(r.id)}</span>
+            <span class="pill sev-${esc(r.severity)}">${esc(r.severity)}</span>
+            <span class="pill tier-${esc(r.deployment_tier)}">${esc(r.deployment_tier)}</span>
+            <span class="pill">${esc(r.platform)}</span>
+          </div>
+          <h2>${esc(r.name)}</h2>
+          <div class="meta">
+            ${(r.techniques || []).slice(0, 4).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}
+            ${(r.tables || []).slice(0, 3).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}
+          </div>
+          <div class="links">
+            <a href="${REPO}${encodeURI(r.path)}" target="_blank" rel="noopener">YAML / KQL</a>
+            ${r.playbook ? `<a href="${REPO}${encodeURI(r.playbook)}" target="_blank" rel="noopener">Playbook</a>` : ''}
+          </div>
+        </article>`).join('');
+    }
+    fetch('./catalog.json').then((r) => r.json()).then((data) => {
+      RULES = data.rules || [];
+      el('sTotal').textContent = String(RULES.length);
+      el('sTech').textContent = String(new Set(RULES.flatMap((r) => r.techniques || [])).size);
+      el('sCore').textContent = String(RULES.filter((r) => r.deployment_tier === 'core').length);
+      fillSelect(el('fPlatform'), RULES.map((r) => r.platform));
+      fillSelect(el('fTier'), RULES.map((r) => r.deployment_tier));
+      fillSelect(el('fTactic'), RULES.flatMap((r) => r.tactics || []));
+      fillSelect(el('fSeverity'), RULES.map((r) => r.severity));
+      fillSelect(el('fConnector'), RULES.flatMap((r) => r.required_data_connectors || []));
+      render();
+    }).catch((err) => {
+      el('status').textContent = 'Could not load ./catalog.json: ' + err.message;
+    });
+    for (const id of ['q', 'fPlatform', 'fTier', 'fTactic', 'fSeverity', 'fConnector']) {
+      el(id).addEventListener('input', render);
+      el(id).addEventListener('change', render);
+    }
+    el('resetBtn').addEventListener('click', () => {
+      for (const id of ['q', 'fPlatform', 'fTier', 'fTactic', 'fSeverity', 'fConnector']) el(id).value = '';
+      render();
+    });
+  </script>
+</body>
+</html>

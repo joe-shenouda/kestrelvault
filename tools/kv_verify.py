@@ -124,6 +124,16 @@ def _analyze_query(
     return errors, referenced_tables
 
 
+VALID_TACTICS: tuple[str, ...] = (
+    "initial_access",
+    "credential_access",
+    "persistence",
+    "defense_evasion",
+    "lateral_movement",
+    "exfiltration_impact",
+)
+
+
 def validate_repo(
     root: Path,
     analyzer_url: str | None,
@@ -132,9 +142,12 @@ def validate_repo(
     report: Path | None = None,
     json_output: bool = False,
     workers: int = 1,
+    tactic: str | None = None,
 ) -> int:
     if workers < 1:
         raise ValueError("workers must be >= 1")
+    if tactic is not None and tactic not in VALID_TACTICS:
+        raise ValueError(f"Unknown tactic {tactic!r}; valid tactics: {', '.join(VALID_TACTICS)}")
     schema_path = root / "schemas" / "usecase.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -148,10 +161,12 @@ def validate_repo(
     failed = 0
     scores: list[int] = []
     report_rules: list[dict[str, Any]] = []
-    usecase_files = sorted((root / "usecases").rglob("usecase.yaml"))
+    search_base = (root / "usecases" / tactic) if tactic else (root / "usecases")
+    usecase_files = sorted(search_base.rglob("usecase.yaml")) if search_base.exists() else []
     if not usecase_files:
         if not json_output:
-            print("[FAIL] no usecase.yaml files found under usecases/")
+            rel = f"usecases/{tactic}/" if tactic else "usecases/"
+            print(f"[FAIL] no usecase.yaml files found under {rel}")
         total_errors += 1
 
     # Pass 1: deterministic local static validation in sorted file order.
@@ -382,9 +397,12 @@ def main() -> int:
     parser.add_argument("--report", default=None, help="Optional path for a JSON validation report.")
     parser.add_argument("--json", action="store_true", dest="json_output", help="Emit a single JSON object to stdout.")
     parser.add_argument("--workers", type=int, default=1, help="Number of concurrent KQLAnalyzer HTTP workers (default: 1).")
+    parser.add_argument("--tactic", default=None, help=f"Limit validation to one tactic folder ({', '.join(VALID_TACTICS)}).")
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be >= 1")
+    if args.tactic is not None and args.tactic not in VALID_TACTICS:
+        parser.error(f"Unknown tactic {args.tactic!r}; valid tactics: {', '.join(VALID_TACTICS)}")
     analyzer_url = (args.analyzer_url or "").strip() or None
     report = Path(args.report) if args.report else None
     if report is not None and not report.is_absolute():
@@ -397,6 +415,7 @@ def main() -> int:
         report,
         json_output=args.json_output,
         workers=args.workers,
+        tactic=args.tactic,
     )
 
 

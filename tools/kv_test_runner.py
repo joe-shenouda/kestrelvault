@@ -77,22 +77,37 @@ def _analyze_fixture(
     return fail_lines
 
 
+VALID_TACTICS: tuple[str, ...] = (
+    "initial_access",
+    "credential_access",
+    "persistence",
+    "defense_evasion",
+    "lateral_movement",
+    "exfiltration_impact",
+)
+
+
 def run_fixtures(
     root: Path,
     analyzer_url: str | None,
     workers: int = 1,
     eval_behavior: bool = False,
+    tactic: str | None = None,
 ) -> int:
     if workers < 1:
         raise ValueError("workers must be >= 1")
+    if tactic is not None and tactic not in VALID_TACTICS:
+        raise ValueError(f"Unknown tactic {tactic!r}; valid tactics: {', '.join(VALID_TACTICS)}")
     local_data = load_local_data(root)
     watchlists = load_watchlist_csvs(root) if eval_behavior else {}
 
+    search_base = (root / "usecases" / tactic) if tactic else (root / "usecases")
     rules: dict[str, dict[str, Any]] = {}
-    for yf in sorted((root / "usecases").rglob("usecase.yaml")):
-        doc = yaml.safe_load(yf.read_text(encoding="utf-8"))
-        if isinstance(doc, dict) and "id" in doc:
-            rules[doc["id"]] = doc
+    if search_base.exists():
+        for yf in sorted(search_base.rglob("usecase.yaml")):
+            doc = yaml.safe_load(yf.read_text(encoding="utf-8"))
+            if isinstance(doc, dict) and "id" in doc:
+                rules[doc["id"]] = doc
 
     fixtures_dir = root / "tests" / "fixtures"
     fixtures = sorted(fixtures_dir.glob("*.json")) if fixtures_dir.exists() else []
@@ -102,6 +117,7 @@ def run_fixtures(
 
     staged: list[dict[str, Any]] = []
     behavioral_checked = 0
+    matched_fixtures = 0
     for fx in fixtures:
         fail_lines: list[str] = []
         try:
@@ -111,8 +127,11 @@ def run_fixtures(
             continue
         rid = data.get("rule_id")
         if rid not in rules:
+            if tactic is not None:
+                continue
             staged.append({"rid": rid, "fail_lines": [f"[FAIL] Fixture {fx.name} references unknown rule {rid}"], "analyze": None})
             continue
+        matched_fixtures += 1
         rule = rules[rid]
         table = str(data.get("table") or "")
         schema = str(data.get("schema") or "")
@@ -175,8 +194,9 @@ def run_fixtures(
         if item["rid"] and not item["fail_lines"]:
             print(f"[PASS] {item['rid']} fixture validated")
 
+    total_count = matched_fixtures if tactic is not None else len(fixtures)
     suffix = f" | {behavioral_checked} behavioral" if eval_behavior else ""
-    print(f"Validated {len(fixtures)} fixtures{suffix} | {errors} errors")
+    print(f"Validated {total_count} fixtures{suffix} | {errors} errors")
     return 1 if errors else 0
 
 
@@ -185,6 +205,7 @@ def main() -> int:
     p.add_argument("--analyzer-url", default=os.getenv("KV_ANALYZER_URL"))
     p.add_argument("--repo-root", default=".")
     p.add_argument("--workers", type=int, default=1, help="Number of concurrent KQLAnalyzer HTTP workers (default: 1).")
+    p.add_argument("--tactic", default=None, help=f"Limit fixture run to one tactic folder ({', '.join(VALID_TACTICS)}).")
     p.add_argument(
         "--eval-behavior",
         action="store_true",
@@ -193,9 +214,11 @@ def main() -> int:
     a = p.parse_args()
     if a.workers < 1:
         p.error("--workers must be >= 1")
+    if a.tactic is not None and a.tactic not in VALID_TACTICS:
+        p.error(f"Unknown tactic {a.tactic!r}; valid tactics: {', '.join(VALID_TACTICS)}")
     root = Path(a.repo_root).resolve()
     analyzer_url = (a.analyzer_url or "").strip() or None
-    return run_fixtures(root, analyzer_url, workers=a.workers, eval_behavior=a.eval_behavior)
+    return run_fixtures(root, analyzer_url, workers=a.workers, eval_behavior=a.eval_behavior, tactic=a.tactic)
 
 
 if __name__ == "__main__":

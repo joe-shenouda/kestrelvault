@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- `--tactic <name>` filter in `tools/kv_verify.py` and `tools/kv_test_runner.py` to scope verification and fixture runs to a single tactic pillar (#14).
+- Interactive zero-dependency GitHub Pages Detection Explorer (`docs/index.html`) and Pages deployment workflow (`.github/workflows/pages.yml`).
+- Read-only local stdio MCP server (`tools/kv_mcp_server.py`) with five annotated catalog tools plus `SKILL.md`, `server.json`, and `glama.json`.
+- Multi-table `join` (`inner`, `innerunique`, `leftouter`, `leftanti`, `leftsemi`) and `union` support with `extra_tables` bindings in `tools/kv_kql_eval.py`.
+
 ## 1.1.0 — 2026-12-23
 
 ### Added

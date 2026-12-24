@@ -876,6 +876,75 @@ def _run_pipeline(
                 col = tm.group(2)
                 reverse = (tm.group(3) or "desc").lower() != "asc"
                 current = sorted(current, key=lambda r: (r.get(col) is None, r.get(col)), reverse=reverse)[:n_val]
+        elif op == "join":
+            jm = re.match(
+                r"^(?:kind\s*=\s*([A-Za-z_]+)\s+)?(?:\((.+)\)|([A-Za-z_][A-Za-z0-9_]*))\s+on\s+(.+)$",
+                body,
+                re.IGNORECASE | re.DOTALL,
+            )
+            if not jm:
+                raise ValueError(f"Unsupported join syntax in behavioral evaluator: {body!r}")
+            kind = (jm.group(1) or "innerunique").lower()
+            rhs_sub, rhs_name, on_clause = jm.group(2), jm.group(3), jm.group(4).strip()
+            if rhs_sub is not None:
+                rhs_first = _split_top_level(rhs_sub.strip(), "|")[0].strip()
+                rhs_base = env.get(rhs_first) if (rhs_first in env and isinstance(env[rhs_first], list)) else rows
+                right_rows = _run_pipeline(rhs_sub.strip(), rhs_first, rhs_base, env, now_dt)
+            else:
+                right_rows = list(env.get(rhs_name, [])) if isinstance(env.get(rhs_name), list) else []
+            key_pairs: list[tuple[str, str]] = []
+            for kp in _split_top_level(on_clause, ","):
+                kp = kp.strip()
+                eq_m = re.match(r"^\$left\.([A-Za-z_][A-Za-z0-9_]*)\s*==\s*\$right\.([A-Za-z_][A-Za-z0-9_]*)$", kp, re.IGNORECASE)
+                if eq_m:
+                    key_pairs.append((eq_m.group(1), eq_m.group(2)))
+                else:
+                    key_pairs.append((kp, kp))
+            right_index: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+            for rr in right_rows:
+                rkey = tuple(rr.get(rk) for _, rk in key_pairs)
+                right_index.setdefault(rkey, []).append(rr)
+            joined: list[dict[str, Any]] = []
+            for lr in current:
+                lkey = tuple(lr.get(lk) for lk, _ in key_pairs)
+                matches = right_index.get(lkey, [])
+                if kind == "leftanti":
+                    if not matches:
+                        joined.append(dict(lr))
+                elif kind == "leftsemi":
+                    if matches:
+                        joined.append(dict(lr))
+                elif kind == "leftouter":
+                    if not matches:
+                        joined.append(dict(lr))
+                    else:
+                        for mr in matches:
+                            merged = dict(lr)
+                            for k, v in mr.items():
+                                merged[k if k not in merged else f"{k}1"] = v
+                            joined.append(merged)
+                else:  # inner / innerunique
+                    for mr in matches:
+                        merged = dict(lr)
+                        for k, v in mr.items():
+                            merged[k if k not in merged else f"{k}1"] = v
+                        joined.append(merged)
+                        if kind == "innerunique":
+                            break
+            current = joined
+        elif op == "union":
+            u_body = re.sub(r"^(?:kind\s*=\s*\w+\s+|isfuzzy\s*=\s*\w+\s+|withsource\s*=\s*\w+\s+)*", "", body, flags=re.IGNORECASE).strip()
+            combined = list(current)
+            for part in _split_top_level(u_body, ","):
+                p = part.strip()
+                if p.startswith("(") and p.endswith(")"):
+                    inner = p[1:-1].strip()
+                    first = _split_top_level(inner, "|")[0].strip()
+                    base = env.get(first) if (first in env and isinstance(env[first], list)) else rows
+                    combined.extend(_run_pipeline(inner, first, base, env, now_dt))
+                elif p in env and isinstance(env[p], list):
+                    combined.extend(env[p])
+            current = combined
         else:
             raise ValueError(f"Unsupported KQL operator in behavioral evaluator: '{op}'")
     return current
@@ -887,8 +956,9 @@ def eval_query(
     schema: str,
     fixture_rows: list[str],
     watchlists: dict[str, list[dict[str, str]]] | None = None,
+    extra_tables: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Execute a KQL rule query over fixture rows and return matching output rows."""
+    """Execute a KQL rule query over fixture rows (and optional extra_tables for joins/unions)."""
     cleaned = _strip_comments(rule_query).strip()
     statements = [st.strip() for st in _split_top_level(cleaned, ";") if st.strip()]
     if not statements:
@@ -897,13 +967,21 @@ def eval_query(
     rows = parse_fixture_rows(schema, fixture_rows)
     wl_data = watchlists or {}
 
+    parsed_extra: dict[str, list[dict[str, Any]]] = {}
+    for et_name, et_spec in (extra_tables or {}).items():
+        if isinstance(et_spec, dict) and "schema" in et_spec and "rows" in et_spec:
+            parsed_extra[et_name] = parse_fixture_rows(str(et_spec["schema"]), list(et_spec["rows"]))
+        elif isinstance(et_spec, list):
+            parsed_extra[et_name] = list(et_spec)
+
     # Anchor now() / ago() deterministically to max fixture timestamp + 1 minute
+    all_rows_for_ts = [*rows, *(r for tbl in parsed_extra.values() for r in tbl)]
     timestamps = [
-        v for r in rows for v in r.values() if isinstance(v, dt.datetime)
+        v for r in all_rows_for_ts for v in r.values() if isinstance(v, dt.datetime)
     ]
     now_dt = (max(timestamps) + dt.timedelta(minutes=1)) if timestamps else dt.datetime(2026, 1, 1, 10, 1, tzinfo=dt.timezone.utc)
 
-    env: dict[str, Any] = {}
+    env: dict[str, Any] = dict(parsed_extra)
     main_stmt = statements[-1]
     for st in statements[:-1]:
         wm = WATCHLIST_LET_RE.match(st)
@@ -934,10 +1012,11 @@ def eval_query(
             var_name, rhs = lm.group(1), lm.group(2).strip()
             if "|" in rhs:
                 first_stage = _split_top_level(rhs, "|")[0].strip()
-                if first_stage.lower() == table_name.lower() or (
-                    first_stage in env and isinstance(env[first_stage], list)
-                ):
+                if first_stage.lower() == table_name.lower():
                     env[var_name] = _run_pipeline(rhs, table_name, rows, env, now_dt)
+                    continue
+                if first_stage in env and isinstance(env[first_stage], list):
+                    env[var_name] = _run_pipeline(rhs, first_stage, env[first_stage], env, now_dt)
                     continue
             env[var_name] = parse_kql_literal(rhs)
 
@@ -954,8 +1033,10 @@ def verify_fixture_behavior(
     rid = rule.get("id", fixture.get("rule_id", "unknown"))
     table = str(fixture["table"])
     schema = str(fixture["schema"])
+    extra_pos = fixture.get("extra_tables_positive") or fixture.get("extra_tables")
+    extra_neg = fixture.get("extra_tables_negative") or fixture.get("extra_tables")
     try:
-        pos_hits = eval_query(rule["query"], table, schema, fixture["positive_rows"], watchlists)
+        pos_hits = eval_query(rule["query"], table, schema, fixture["positive_rows"], watchlists, extra_tables=extra_pos)
     except Exception as exc:  # noqa: BLE001
         return [f"{rid} (behavioral positive): evaluation error: {exc}"]
     if not pos_hits:
@@ -968,7 +1049,7 @@ def verify_fixture_behavior(
                     errors.append(f"{rid} (behavioral positive): mapped entity column '{col}' is empty in output")
 
     try:
-        neg_hits = eval_query(rule["query"], table, schema, fixture["negative_rows"], watchlists)
+        neg_hits = eval_query(rule["query"], table, schema, fixture["negative_rows"], watchlists, extra_tables=extra_neg)
     except Exception as exc:  # noqa: BLE001
         return errors + [f"{rid} (behavioral negative): evaluation error: {exc}"]
     if neg_hits:
