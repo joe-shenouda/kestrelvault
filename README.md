@@ -6,7 +6,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml/badge.svg)](https://github.com/joe-shenouda/kestrelvault/actions/workflows/ci-validate.yml)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/joe-shenouda/kestrelvault/badge)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/kestrelvault)
+[![OpenSSF Scorecard](https://raw.githubusercontent.com/joe-shenouda/joe-shenouda/main/assets/badges/scorecard-kestrelvault.svg)](https://securityscorecards.dev/viewer/?uri=github.com/joe-shenouda/kestrelvault)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
 [![KQLAnalyzer validated](https://img.shields.io/badge/KQLAnalyzer-510%2F510%20passed%20%7C%200%20warnings-brightgreen.svg)](vendor/KQLAnalyzer)
 [![Behavioral KQL Tests](https://img.shields.io/badge/Behavioral%20KQL%20Tests-492%2F492%20single--table-brightgreen.svg)](docs/testing.md)
