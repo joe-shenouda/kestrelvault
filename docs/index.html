@@ -3,48 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>KestrelVault — Interactive Detection Explorer (510 KQL Rules)</title>
-  <meta name="description" content="Interactive browser explorer for KestrelVault's 510 validated KQL detections for Microsoft Sentinel and Defender XDR across MITRE ATT&CK v15.">
+  <title>KestrelVault — Interactive Detection Explorer, ATT&amp;CK Heatmap &amp; Bundle Builder</title>
+  <meta name="description" content="Interactive browser explorer, MITRE ATT&CK v15 heatmap, Connector Readiness Simulator, and 1-click Sentinel/Defender deployment bundle builder for KestrelVault's 510 KQL rules.">
   <style>
-    :root { --bg:#0b1220; --card:#111c33; --border:#1e2d4d; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --high:#f87171; }
+    :root { --bg:#080e1a; --panel:#0f182b; --card:#132038; --border:#1f3154; --text:#e6edf7; --muted:#93a6c2; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --high:#f87171; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    header { padding:24px 20px 16px; border-bottom:1px solid var(--border); background:#0d1526; }
-    .wrap { max-width:1240px; margin:0 auto; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    header { padding:22px 20px 16px; border-bottom:1px solid var(--border); background:#0c1424; }
+    .wrap { max-width:1320px; margin:0 auto; }
     h1 { margin:0 0 6px; font-size:1.65rem; }
-    .sub { color:var(--muted); margin:0 0 14px; font-size:0.95rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; }
-    .btn { display:inline-block; padding:8px 14px; border-radius:8px; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.88rem; cursor:pointer; }
+    .sub { color:var(--muted); margin:0 0 14px; font-size:0.94rem; }
+    .actions, .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:8px; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.85rem; cursor:pointer; }
     .btn:hover { border-color:var(--accent); color:var(--accent); }
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0; }
-    .stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .btn.primary { background:var(--accent); color:#07101f; border-color:var(--accent); font-weight:700; }
+    .tabs { margin:16px 0 14px; border-bottom:1px solid var(--border); padding-bottom:10px; }
+    .tab { padding:7px 14px; border-radius:8px; background:transparent; border:1px solid var(--border); color:var(--muted); cursor:pointer; font-size:0.88rem; font-weight:600; }
+    .tab.active { background:var(--card); color:var(--accent); border-color:var(--accent); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:14px 0; }
+    .stat { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
     .stat b { display:block; font-size:1.35rem; color:var(--accent); }
-    .stat span { color:var(--muted); font-size:0.82rem; }
-    .filters { display:grid; grid-template-columns:2fr repeat(5,minmax(130px,1fr)); gap:10px; margin:14px 0 18px; }
+    .stat span { color:var(--muted); font-size:0.8rem; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px; }
+    .panel.hidden { display:none; }
+    .filters { display:grid; grid-template-columns:2fr repeat(5,minmax(125px,1fr)); gap:10px; margin:12px 0 14px; }
     @media (max-width:960px) { .filters { grid-template-columns:1fr 1fr; } }
-    input, select { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:0.9rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px; padding-bottom:40px; }
+    input, select { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:0.88rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(335px,1fr)); gap:12px; padding-bottom:36px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
-    .card h2 { margin:0; font-size:1rem; }
-    .meta { display:flex; flex-wrap:wrap; gap:6px; font-size:0.76rem; }
+    .card h2 { margin:0; font-size:0.97rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:5px; font-size:0.75rem; }
     .pill { padding:2px 8px; border-radius:999px; background:#0b1220; border:1px solid var(--border); color:var(--muted); }
+    .pill.clickable { cursor:pointer; }
+    .pill.clickable:hover { border-color:var(--accent); color:var(--accent); }
     .sev-High, .sev-Critical { border-color:var(--high); color:var(--high); }
     .sev-Medium { border-color:var(--warn); color:var(--warn); }
     .tier-core { border-color:var(--ok); color:var(--ok); }
-    .links { margin-top:auto; display:flex; gap:12px; font-size:0.82rem; }
+    .links { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:0.82rem; padding-top:4px; }
     .links a { color:var(--accent); text-decoration:none; }
     .links a:hover { text-decoration:underline; }
-    #status { color:var(--muted); margin:6px 0 12px; font-size:0.88rem; }
+    .hm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:10px; }
+    .hm-col { background:#0c1424; border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .hm-col-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.86rem; font-weight:700; color:var(--accent); cursor:pointer; }
+    .hm-cells { display:flex; flex-wrap:wrap; gap:5px; max-height:310px; overflow-y:auto; }
+    .hm-cell { padding:3px 7px; border-radius:6px; font-size:0.73rem; font-family:monospace; cursor:pointer; border:1px solid transparent; }
+    .hm-cell.d1 { background:#182b47; color:#bae6fd; }
+    .hm-cell.d2 { background:#1e4d5c; color:#99f6e4; }
+    .hm-cell.d3 { background:#0f6d5c; color:#ecfdf5; font-weight:700; }
+    .hm-cell.active { border-color:#fff; box-shadow:0 0 0 1px #fff; }
+    .sc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .sc-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .bar-bg { height:10px; background:#09101d; border-radius:999px; overflow:hidden; display:flex; margin:8px 0; }
+    .bar-core { background:var(--ok); height:100%; }
+    .bar-std { background:var(--accent); height:100%; }
+    .bar-tune { background:var(--warn); height:100%; }
+    .conn-list { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+    .conn-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; background:var(--card); border:1px solid var(--border); font-size:0.82rem; cursor:pointer; }
+    .conn-chip input { width:auto; margin:0; }
+    pre.code { background:#070c16; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; max-height:360px; font-size:0.78rem; color:#cbd5e1; }
+    #status { color:var(--muted); margin:6px 0 12px; font-size:0.86rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <h1>KestrelVault Detection Explorer</h1>
-      <p class="sub">Search and filter validated KQL detections for Microsoft Sentinel &amp; Defender XDR across MITRE ATT&amp;CK v15.</p>
+      <h1>KestrelVault Detection Explorer &amp; Deployment Studio</h1>
+      <p class="sub">Interactive MITRE ATT&amp;CK v15 heatmap, Connector Readiness Simulator, Purple-Team Scorecard, and 1-click Sentinel/Defender bundle generator across 510 validated KQL rules.</p>
       <div class="actions">
         <a class="btn" href="https://github.com/joe-shenouda/kestrelvault">GitHub Repository</a>
-        <a class="btn" href="./mitre_navigator_layer.json" download>Download ATT&amp;CK Navigator Layer</a>
+        <button class="btn primary" id="exportNavBtn" type="button">Export Filtered ATT&amp;CK Layer</button>
+        <button class="btn" id="openBundleBtn" type="button">1-Click Deployment Bundle</button>
         <a class="btn" href="./catalog.json" download>Download catalog.json</a>
         <button class="btn" id="resetBtn" type="button">Reset Filters</button>
       </div>
@@ -56,25 +84,91 @@
       <div class="stat"><b id="sShown">—</b><span>Matching Filter</span></div>
       <div class="stat"><b id="sTech">—</b><span>MITRE Techniques</span></div>
       <div class="stat"><b id="sCore">—</b><span>Core Tier Rules</span></div>
+      <div class="stat"><b id="sWatch">—</b><span>Watchlists Needed</span></div>
     </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="rules" type="button">Rule Explorer</button>
+      <button class="tab" data-tab="heatmap" type="button">ATT&amp;CK Heatmap</button>
+      <button class="tab" data-tab="scorecard" type="button">Purple-Team Scorecard &amp; Connector Sim</button>
+      <button class="tab" data-tab="bundle" type="button">Deployment Bundle Builder</button>
+    </div>
+
     <div class="filters" role="search">
-      <input id="q" type="search" placeholder="Search ID, title, table, technique (e.g. T1550, SigninLogs, KV-CA)…" aria-label="Search detections">
+      <input id="q" type="search" placeholder="Search ID, title, table, watchlist, technique (e.g. T1550, SigninLogs, KV-CA)…" aria-label="Search detections">
       <select id="fPlatform" aria-label="Platform"><option value="">All Platforms</option></select>
       <select id="fTier" aria-label="Deployment tier"><option value="">All Tiers</option></select>
       <select id="fTactic" aria-label="Tactic"><option value="">All Tactics</option></select>
       <select id="fSeverity" aria-label="Severity"><option value="">All Severities</option></select>
       <select id="fConnector" aria-label="Data connector"><option value="">All Connectors</option></select>
     </div>
-    <div id="status" aria-live="polite">Loading catalog…</div>
-    <div id="grid" class="grid"></div>
+    <div id="status" aria-live="polite"><span id="statusText">Loading catalog…</span><span id="techBadge"></span></div>
+
+    <section id="tab-rules" class="panel" style="background:transparent;border:none;padding:0;">
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="tab-heatmap" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <div><b>MITRE ATT&amp;CK v15 Technique Density Heatmap</b> <span style="color:var(--muted);font-size:0.82rem;">Click any tactic or technique to filter the catalog.</span></div>
+        <div class="meta"><span class="hm-cell d1">1 rule</span><span class="hm-cell d2">2–4 rules</span><span class="hm-cell d3">5+ rules</span></div>
+      </div>
+      <div id="heatmapGrid" class="hm-grid"></div>
+    </section>
+
+    <section id="tab-scorecard" class="panel hidden">
+      <h3 style="margin:0 0 8px;">Connector Readiness Simulator</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:0.85rem;">Toggle the telemetry connectors active in your tenant to measure instant rule and MITRE ATT&amp;CK technique coverage:</p>
+      <div id="connSimList" class="conn-list"></div>
+      <div id="connSimSummary" class="stats"></div>
+      <h3 style="margin:14px 0 8px;">Purple-Team Validation &amp; Tier Readiness Scorecard</h3>
+      <div id="scorecardGrid" class="sc-grid"></div>
+    </section>
+
+    <section id="tab-bundle" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div><b>1-Click Deployment Bundle</b> <span id="bundleMeta" style="color:var(--muted);font-size:0.84rem;"></span></div>
+        <div class="actions">
+          <label class="btn" style="padding:6px 10px;"><input id="bundleAudit" type="checkbox" checked style="width:auto;margin:0;"> Audit Mode (--disabled)</label>
+          <button class="btn primary" id="dlScriptBtn" type="button">Download rollout.sh</button>
+          <button class="btn" id="dlYamlBtn" type="button">Download manifest.yaml</button>
+          <button class="btn" id="dlBicepBtn" type="button">Download params.bicep</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><b style="font-size:0.85rem;color:var(--accent);">Rollout CLI Script (Sentinel + Defender XDR + Watchlists)</b><pre id="bundleScript" class="code"></pre></div>
+        <div><b style="font-size:0.85rem;color:var(--accent);">Bicep Parameters &amp; Rule Manifest</b><pre id="bundleBicep" class="code"></pre></div>
+      </div>
+    </section>
   </main>
-  <script>
+  <script type="module">
+    import {
+      filterRules,
+      buildHeatmapData,
+      computePurpleScorecard,
+      computeConnectorReadiness,
+      generateFilteredNavigatorLayer,
+      generateDeploymentBundle,
+    } from './explorer.js';
+
     const REPO = 'https://github.com/joe-shenouda/kestrelvault/blob/main/';
     let RULES = [];
+    let ALL_CONNECTORS = [];
+    let SELECTED_TECH = '';
+    let LAST_FILTERED = [];
+    let LAST_BUNDLE = null;
+
     const el = (id) => document.getElementById(id);
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function downloadText(filename, text, mime = 'text/plain') {
+      const blob = new Blob([text], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
+
     function fillSelect(sel, values) {
       const unique = [...new Set(values.filter(Boolean))].sort();
       for (const v of unique) {
@@ -82,25 +176,111 @@
         o.value = v; o.textContent = v; sel.appendChild(o);
       }
     }
-    function render() {
-      const q = el('q').value.trim().toLowerCase();
-      const plat = el('fPlatform').value;
-      const tier = el('fTier').value;
-      const tac = el('fTactic').value;
-      const sev = el('fSeverity').value;
-      const conn = el('fConnector').value;
-      const filtered = RULES.filter((r) => {
-        if (plat && r.platform !== plat) return false;
-        if (tier && r.deployment_tier !== tier) return false;
-        if (sev && r.severity !== sev) return false;
-        if (tac && !(r.tactics || []).includes(tac)) return false;
-        if (conn && !(r.required_data_connectors || []).includes(conn)) return false;
-        if (!q) return true;
-        const hay = [r.id, r.name, r.platform, r.deployment_tier, ...(r.tactics||[]), ...(r.techniques||[]), ...(r.tables||[]), ...(r.required_data_connectors||[])].join(' ').toLowerCase();
-        return hay.includes(q);
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+      for (const id of ['rules', 'heatmap', 'scorecard', 'bundle']) {
+        el('tab-' + id).classList.toggle('hidden', id !== name);
+      }
+    }
+
+    function renderHeatmap(filtered) {
+      const cols = buildHeatmapData(filtered);
+      el('heatmapGrid').innerHTML = cols.map((col) => `
+        <div class="hm-col">
+          <div class="hm-col-hdr" data-tactic="${esc(col.tactic)}">
+            <span>${esc(col.tactic)}</span>
+            <span class="pill">${col.ruleCount}r · ${col.techniqueCount}t</span>
+          </div>
+          <div class="hm-cells">
+            ${col.cells.map((c) => {
+              const cls = c.count >= 5 ? 'd3' : (c.count >= 2 ? 'd2' : 'd1');
+              const act = SELECTED_TECH === c.technique ? ' active' : '';
+              return `<span class="hm-cell ${cls}${act}" data-tech="${esc(c.technique)}" title="${c.count} rule(s): ${esc(c.ruleIds.slice(0, 6).join(', '))}">${esc(c.technique)} (${c.count})</span>`;
+            }).join('') || '<span style="color:var(--muted);font-size:0.78rem;">No matching techniques</span>'}
+          </div>
+        </div>`).join('');
+
+      el('heatmapGrid').querySelectorAll('[data-tech]').forEach((node) => {
+        node.addEventListener('click', () => {
+          SELECTED_TECH = SELECTED_TECH === node.dataset.tech ? '' : node.dataset.tech;
+          render();
+        });
       });
+      el('heatmapGrid').querySelectorAll('[data-tactic]').forEach((node) => {
+        node.addEventListener('click', () => {
+          el('fTactic').value = el('fTactic').value === node.dataset.tactic ? '' : node.dataset.tactic;
+          render();
+        });
+      });
+    }
+
+    function renderScorecardAndSim() {
+      const checked = [...el('connSimList').querySelectorAll('input:checked')].map((i) => i.value);
+      const sim = computeConnectorReadiness(RULES, checked);
+      el('connSimSummary').innerHTML = `
+        <div class="stat"><b>${sim.readyRules} / ${sim.totalRules}</b><span>Deployable Rules (${sim.ruleCoveragePct}%)</span></div>
+        <div class="stat"><b>${sim.coveredTechniques} / ${sim.totalTechniques}</b><span>MITRE Techniques Covered (${sim.techniqueCoveragePct}%)</span></div>
+        <div class="stat"><b>${checked.length} / ${ALL_CONNECTORS.length}</b><span>Active Data Connectors</span></div>`;
+
+      const sc = computePurpleScorecard(LAST_FILTERED);
+      el('scorecardGrid').innerHTML = sc.map((row) => {
+        const denom = row.total || 1;
+        const pCore = Math.round((row.core / denom) * 100);
+        const pStd = Math.round((row.standard / denom) * 100);
+        const pTune = Math.max(0, 100 - pCore - pStd);
+        return `
+          <div class="sc-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b>${esc(row.tactic)}</b>
+              <span class="pill tier-core">Readiness ${row.readinessScore}/100</span>
+            </div>
+            <div class="bar-bg" title="Core ${row.core} / Standard ${row.standard} / Tuning ${row.tuning}">
+              <div class="bar-core" style="width:${pCore}%"></div>
+              <div class="bar-std" style="width:${pStd}%"></div>
+              <div class="bar-tune" style="width:${pTune}%"></div>
+            </div>
+            <div class="meta">
+              <span class="pill">${row.total} rules</span>
+              <span class="pill tier-core">${row.core} core</span>
+              <span class="pill">${row.standard} std</span>
+              <span class="pill sev-Medium">${row.tuning} tuning</span>
+              <span class="pill">${row.techniques} techniques</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderBundle() {
+      LAST_BUNDLE = generateDeploymentBundle(LAST_FILTERED, { disabled: el('bundleAudit').checked });
+      el('bundleMeta').textContent = `${LAST_BUNDLE.ruleCount} rules (${LAST_BUNDLE.sentinelCount} Sentinel, ${LAST_BUNDLE.defenderCount} Defender XDR) · ${LAST_BUNDLE.connectors.length} connectors · ${LAST_BUNDLE.watchlists.length} watchlists`;
+      el('bundleScript').textContent = LAST_BUNDLE.rolloutScript;
+      el('bundleBicep').textContent = LAST_BUNDLE.bicepParams + '\n\n' + LAST_BUNDLE.manifestYaml.slice(0, 3500);
+    }
+
+    function render() {
+      const filtered = filterRules(RULES, {
+        q: el('q').value,
+        platform: el('fPlatform').value,
+        tier: el('fTier').value,
+        tactic: el('fTactic').value,
+        severity: el('fSeverity').value,
+        connector: el('fConnector').value,
+        technique: SELECTED_TECH,
+      });
+      LAST_FILTERED = filtered;
       el('sShown').textContent = String(filtered.length);
-      el('status').textContent = filtered.length === RULES.length ? `Showing all ${RULES.length} rules.` : `Showing ${filtered.length} of ${RULES.length} matching rules.`;
+      el('sTech').textContent = String(new Set(filtered.flatMap((r) => r.techniques || [])).size);
+      el('sCore').textContent = String(filtered.filter((r) => r.deployment_tier === 'core').length);
+      el('sWatch').textContent = String(new Set(filtered.flatMap((r) => r.watchlists || [])).size);
+      el('statusText').textContent = filtered.length === RULES.length
+        ? `Showing all ${RULES.length} validated rules.`
+        : `Showing ${filtered.length} of ${RULES.length} matching rules.`;
+      el('techBadge').innerHTML = SELECTED_TECH
+        ? `<button class="pill clickable" id="clearTech" type="button">Technique: ${esc(SELECTED_TECH)} ✕</button>`
+        : '';
+      if (el('clearTech')) el('clearTech').addEventListener('click', () => { SELECTED_TECH = ''; render(); });
+
       el('grid').innerHTML = filtered.map((r) => `
         <article class="card">
           <div class="meta">
@@ -111,37 +291,62 @@
           </div>
           <h2>${esc(r.name)}</h2>
           <div class="meta">
-            ${(r.techniques || []).slice(0, 4).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}
+            ${(r.techniques || []).slice(0, 4).map((t) => `<span class="pill clickable" data-pick-tech="${esc(t)}">${esc(t)}</span>`).join('')}
             ${(r.tables || []).slice(0, 3).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}
           </div>
           <div class="links">
-            <a href="${REPO}${encodeURI(r.path)}" target="_blank" rel="noopener">YAML / KQL</a>
-            ${r.playbook ? `<a href="${REPO}${encodeURI(r.playbook)}" target="_blank" rel="noopener">Playbook</a>` : ''}
+            <div>
+              <a href="${REPO}${encodeURI(r.path)}" target="_blank" rel="noopener">YAML / KQL</a>
+              ${r.playbook ? ` · <a href="${REPO}${encodeURI(r.playbook)}" target="_blank" rel="noopener">Playbook</a>` : ''}
+            </div>
+            <span style="color:var(--muted);font-size:0.74rem;">${(r.watchlists || []).length ? `${r.watchlists.length} watchlist(s)` : 'zero watchlists'}</span>
           </div>
         </article>`).join('');
+
+      el('grid').querySelectorAll('[data-pick-tech]').forEach((p) => {
+        p.addEventListener('click', () => { SELECTED_TECH = p.dataset.pickTech; render(); });
+      });
+      renderHeatmap(filtered);
+      renderScorecardAndSim();
+      renderBundle();
     }
+
     fetch('./catalog.json').then((r) => r.json()).then((data) => {
       RULES = data.rules || [];
+      ALL_CONNECTORS = [...new Set(RULES.flatMap((r) => r.required_data_connectors || []))].sort();
       el('sTotal').textContent = String(RULES.length);
-      el('sTech').textContent = String(new Set(RULES.flatMap((r) => r.techniques || [])).size);
-      el('sCore').textContent = String(RULES.filter((r) => r.deployment_tier === 'core').length);
       fillSelect(el('fPlatform'), RULES.map((r) => r.platform));
       fillSelect(el('fTier'), RULES.map((r) => r.deployment_tier));
       fillSelect(el('fTactic'), RULES.flatMap((r) => r.tactics || []));
       fillSelect(el('fSeverity'), RULES.map((r) => r.severity));
-      fillSelect(el('fConnector'), RULES.flatMap((r) => r.required_data_connectors || []));
+      fillSelect(el('fConnector'), ALL_CONNECTORS);
+      el('connSimList').innerHTML = ALL_CONNECTORS.map((c) => `
+        <label class="conn-chip"><input type="checkbox" value="${esc(c)}" checked> ${esc(c)}</label>`).join('');
+      el('connSimList').querySelectorAll('input').forEach((cb) => cb.addEventListener('change', renderScorecardAndSim));
       render();
     }).catch((err) => {
-      el('status').textContent = 'Could not load ./catalog.json: ' + err.message;
+      el('statusText').textContent = 'Could not load ./catalog.json: ' + err.message;
     });
+
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     for (const id of ['q', 'fPlatform', 'fTier', 'fTactic', 'fSeverity', 'fConnector']) {
       el(id).addEventListener('input', render);
       el(id).addEventListener('change', render);
     }
+    el('bundleAudit').addEventListener('change', renderBundle);
     el('resetBtn').addEventListener('click', () => {
+      SELECTED_TECH = '';
       for (const id of ['q', 'fPlatform', 'fTier', 'fTactic', 'fSeverity', 'fConnector']) el(id).value = '';
       render();
     });
+    el('exportNavBtn').addEventListener('click', () => {
+      const layer = generateFilteredNavigatorLayer(LAST_FILTERED);
+      downloadText('kestrelvault_filtered_navigator_layer.json', JSON.stringify(layer, null, 2), 'application/json');
+    });
+    el('openBundleBtn').addEventListener('click', () => switchTab('bundle'));
+    el('dlScriptBtn').addEventListener('click', () => LAST_BUNDLE && downloadText('kestrelvault_rollout.sh', LAST_BUNDLE.rolloutScript));
+    el('dlYamlBtn').addEventListener('click', () => LAST_BUNDLE && downloadText('kestrelvault_manifest.yaml', LAST_BUNDLE.manifestYaml, 'text/yaml'));
+    el('dlBicepBtn').addEventListener('click', () => LAST_BUNDLE && downloadText('kestrelvault_params.bicep', LAST_BUNDLE.bicepParams));
   </script>
 </body>
 </html>
