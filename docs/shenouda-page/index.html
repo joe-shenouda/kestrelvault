@@ -12,26 +12,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07111f">
-<title>KestrelVault — 510 Validated KQL Detections for Sentinel &amp; Defender XDR</title>
-<meta name="description" content="KestrelVault is an open-source Detection-as-Code catalog of 510 KQL rules for Microsoft Sentinel and Defender XDR, validated by Dockerized KQLAnalyzer with 492 behavioral tests, 151 MITRE ATT&amp;CK v15 techniques and staged rollout tiers.">
+<title>KestrelVault — Detection Explorer, Heatmap &amp; Bundle Builder</title>
+<meta name="description" content="Detection-as-Code catalog of 510 validated KQL rules for Sentinel and Defender XDR with 151 ATT&amp;CK v15 techniques. Interactive heatmap and bundle builder.">
 <meta name="author" content="Joseph Shenouda">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.shenouda.nl/kestrelvault/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joseph Shenouda">
-<meta property="og:title" content="KestrelVault — 510 validated KQL detections for Sentinel &amp; Defender XDR">
-<meta property="og:description" content="510 KQL detection rules validated by Dockerized KQLAnalyzer: 492 behavioral tests, 151 MITRE ATT&amp;CK v15 techniques, three deployment tiers, Sentinel and Defender XDR compilers, Bicep and analyst playbooks.">
+<meta property="og:title" content="KestrelVault — Detection Explorer, Heatmap &amp; Bundle Builder">
+<meta property="og:description" content="Detection-as-Code catalog of 510 validated KQL rules for Sentinel and Defender XDR with 151 ATT&amp;CK v15 techniques.">
 <meta property="og:url" content="https://www.shenouda.nl/kestrelvault/">
-<meta property="og:image" content="https://www.shenouda.nl/og/v2/kestrelvault.png">
+<meta property="og:image" content="https://www.shenouda.nl/og/v2/kestrelvault.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KestrelVault — 510 validated KQL detections for Microsoft Sentinel and Defender XDR">
+<meta property="og:image:alt" content="KestrelVault — Detection Explorer with ATT&CK heatmap, scorecard and bundle builder">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KestrelVault — 510 validated KQL detections for Sentinel &amp; Defender XDR">
-<meta name="twitter:description" content="Open-source detection engineering as code: 510 KQL rules validated by Dockerized KQLAnalyzer, 492 behavioral KQL tests, 151 MITRE ATT&amp;CK v15 techniques, rollout tiers and 339 Sentinel / 281 Defender XDR compiled rules.">
-<meta name="twitter:image" content="https://www.shenouda.nl/og/v2/kestrelvault.png">
+<meta name="twitter:title" content="KestrelVault — Detection Explorer, Heatmap &amp; Bundle Builder">
+<meta name="twitter:description" content="Detection-as-Code catalog of 510 validated KQL rules for Sentinel and Defender XDR with 151 ATT&amp;CK v15 techniques.">
+<meta name="twitter:image" content="https://www.shenouda.nl/og/v2/kestrelvault.png?v=2">
 <meta name="twitter:image:alt" content="KestrelVault — 510 validated KQL detections for Microsoft Sentinel and Defender XDR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"KestrelVault","url":"https://www.shenouda.nl/kestrelvault/","description":"Open-source Detection-as-Code catalog of 510 KQL detection rules for Microsoft Sentinel and Microsoft Defender XDR, validated by Dockerized KQLAnalyzer and backed by 492 behavioral tests, 151 MITRE ATT&CK v15 techniques, staged rollout tiers, compilers, Bicep, SOAR playbooks and CI/CD.","codeRepository":"https://github.com/joe-shenouda/kestrelvault","programmingLanguage":["KQL","Python"],"applicationCategory":"DeveloperApplication","softwareVersion":"1.1.0","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"keywords":["KQL","Microsoft Sentinel","Microsoft Defender XDR","Detection-as-Code","MITRE ATT&CK"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"sameAs":["https://github.com/joe-shenouda/kestrelvault"],"author":{"@type":"Person","name":"Joseph Shenouda","url":"https://www.shenouda.nl/"},"publisher":{"@type":"Person","name":"Joseph Shenouda","url":"https://www.shenouda.nl/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "KestrelVault", "url": "https://www.shenouda.nl/kestrelvault/", "description": "Detection-as-Code catalog of 510 validated KQL rules for Sentinel and Defender XDR with 151 ATT&CK v15 techniques. Interactive heatmap and bundle builder.", "codeRepository": "https://github.com/joe-shenouda/kestrelvault", "programmingLanguage": ["KQL", "Python"], "applicationCategory": "DeveloperApplication", "softwareVersion": "1.1.0", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "keywords": ["KQL", "Microsoft Sentinel", "Microsoft Defender XDR", "Detection-as-Code", "MITRE ATT&CK"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/joe-shenouda/kestrelvault"], "author": {"@type": "Person", "name": "Joseph Shenouda", "url": "https://www.shenouda.nl/"}, "publisher": {"@type": "Person", "name": "Joseph Shenouda", "url": "https://www.shenouda.nl/"}}</script>
 <style>
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/dm-sans/5.2.8/latin/wght/normal.woff2) format('woff2');font-display:swap;}
 :root{
@@ -162,16 +162,19 @@ footer a:hover{color:#fff}
       <div>
         <div class="eyebrow">Detection engineering, as code</div>
         <h1>KestrelVault<br><span>510 validated KQL detections.</span></h1>
-        <p class="lede">An open-source Detection-as-Code catalog for Microsoft Sentinel and Microsoft Defender XDR. Every rule is a schema-checked YAML contract validated by Dockerized KQLAnalyzer and proven with behavioral KQL tests, mapped to MITRE ATT&amp;CK v15, graded into a deployment tier, and backed by paired fixtures.</p>
+        <p class="lede">An open-source Detection-as-Code catalog for Microsoft Sentinel and Microsoft Defender XDR. Every rule is a schema-checked YAML contract validated by Dockerized KQLAnalyzer and proven with behavioral KQL tests, mapped to MITRE ATT&amp;CK v15, graded into a deployment tier, and backed by paired fixtures &mdash; plus an interactive Detection Explorer with ATT&amp;CK heatmap, connector simulator, scorecard and 1-click bundle builder.</p>
         <div>
           <span class="pill">Open source &middot; Apache 2.0</span>
           <span class="pill">KQLAnalyzer validated &middot; 510/510</span>
           <span class="pill">151 ATT&amp;CK v15 techniques</span>
           <span class="pill">492 behavioral KQL tests</span>
+          <span class="pill">ATT&amp;CK heatmap &middot; connector sim</span>
+          <span class="pill">1-click bundle builder</span>
           <span class="pill">Python 3.12+</span>
         </div>
         <div class="hero-actions" style="margin-top:20px">
           <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="#explorer">Explorer &amp; heatmap</a>
           <a class="btn btn-ghost" href="#tiers">Explore the tiers</a>
           <a class="btn btn-ghost" href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">Open the Detection Explorer</a>
         </div>
@@ -202,7 +205,7 @@ Compiled 281 Defender XDR rules.
       <div class="stat"><strong>492 / 492</strong><span>single-table behavioral KQL tests passed</span></div>
       <div class="stat"><strong>339 / 281</strong><span>Sentinel / Defender XDR compiled rules</span></div>
     </div>
-    <p class="hero-foot">Average quality 85.1/100 &middot; 510 paired fixtures (492 behavioral + 18 multi-table) &middot; 510 rule-specific playbooks</p>
+    <p class="hero-foot">Average quality 85.1/100 &middot; 510 paired fixtures (492 behavioral + 18 multi-table) &middot; 510 rule-specific playbooks &middot; interactive ATT&amp;CK heatmap, connector simulator, scorecard &amp; 1-click deployment bundles</p>
   </div>
 </header>
 
@@ -431,7 +434,7 @@ python3 tools/kv_deploy_defender.py --dry-run
       <div>
         <div class="kicker">Explorer, MCP server &amp; agent skill</div>
         <h2>Browse the catalog in the browser, or let an agent query it read-only.</h2>
-        <p>The <a href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">KestrelVault Detection Explorer</a> is a zero-dependency GitHub Pages app over <code>docs/catalog.json</code> and the MITRE Navigator layer: search all 510 rules by text, tactic, platform, tier, connector and technique. Agents get the same catalog through a read-only stdio MCP server with five annotated tools &mdash; <code>kv_search_rules</code>, <code>kv_get_rule</code>, <code>kv_coverage_by_connector</code>, <code>kv_recommend_tier_pack</code> and <code>kv_mitre_technique_lookup</code> &mdash; shipped with <code>server.json</code> and <code>SKILL.md</code>.</p>
+        <p>The <a href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">KestrelVault Detection Explorer</a> is a zero-dependency GitHub Pages app over <code>docs/catalog.json</code> and the MITRE Navigator layer: search all 510 rules by text, tactic, platform, tier, connector and technique. Four interactive tabs add an ATT&amp;CK v15 technique density heatmap, a Connector Readiness Simulator, a Purple-Team validation scorecard and a 1-click deployment bundle builder. Agents get the same catalog through a read-only stdio MCP server with five annotated tools &mdash; <code>kv_search_rules</code>, <code>kv_get_rule</code>, <code>kv_coverage_by_connector</code>, <code>kv_recommend_tier_pack</code> and <code>kv_mitre_technique_lookup</code> &mdash; shipped with <code>server.json</code> and <code>SKILL.md</code>.</p>
       </div>
       <div class="card soft">
         <h3>Run the read-only MCP server</h3>
@@ -442,6 +445,28 @@ python3 tools/kv_mcp_server.py
 python3 tools/kv_verify.py --strict --tactic persistence
 python3 tools/kv_test_runner.py --eval-behavior --tactic credential_access</div>
         <p style="margin-top:14px">The evaluator also understands multi-table <code>join</code> (<code>inner</code>, <code>innerunique</code>, <code>leftouter</code>, <code>leftanti</code>, <code>leftsemi</code>) and <code>union</code> with <code>extra_tables</code> fixtures.</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:26px">
+      <div class="card">
+        <span class="tag">ATT&amp;CK heatmap</span>
+        <h3>151 techniques across 6 tactic pillars</h3>
+        <p>The MITRE ATT&amp;CK v15 technique density heatmap colors every technique tile by rule count (1, 2&ndash;4, 5+) across Initial Access, Credential Access, Persistence, Defense Evasion, Lateral Movement and Exfiltration &amp; Impact. Click any tactic or technique tile to filter the rule explorer instantly.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Connector simulator</span>
+        <h3>Toggle the connectors in your tenant</h3>
+        <p>Pick the telemetry connectors active in your Microsoft tenant and the simulator recalculates deployable rules, MITRE ATT&amp;CK technique coverage and connector readiness in real time &mdash; no upload, no account, no server.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Purple-Team scorecard</span>
+        <h3>Core, standard and tuning readiness</h3>
+        <p>Grade readiness per tactic with core / standard / tuning rule counts and a 0&ndash;100 readiness score, then export the filtered rule set as an ATT&amp;CK Navigator v4.5 layer for your own reporting.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Deployment bundle builder</span>
+        <h3>Rollout script, manifest and Bicep params</h3>
+        <p>One click generates <code>rollout.sh</code> (Sentinel and Defender XDR compile commands), <code>manifest.yaml</code> and <code>params.bicep</code> for the filtered rules, with an audit-mode toggle that adds <code>--disabled</code> for a staged first rollout.</p>
       </div>
     </div>
   </div>
@@ -460,6 +485,7 @@ python3 tools/kv_test_runner.py --eval-behavior --tactic credential_access</div>
           <li><span class="tick">&#10003;</span><span><code>python3 tools/kv_test_runner.py --eval-behavior</code> runs the deterministic KQL evaluator offline across all 492 single-table rules.</span></li>
           <li><span class="tick">&#10003;</span><span><code>make compile</code> writes the Sentinel ARM/YAML bundles and Defender XDR payloads into <code>deploy/compiled/</code>; add <code>--tier core --disabled</code> to either compiler for an audit-first starter pack.</span></li>
           <li><span class="tick">&#10003;</span><span>No Docker? Point <code>KV_ANALYZER_URL</code> at any running KQLAnalyzer instance for analyze checks; the behavioral evaluator runs fully offline.</span></li>
+          <li><span class="tick">&#10003;</span><span>Open the <a href="https://joe-shenouda.github.io/kestrelvault/" target="_blank" rel="noopener">Detection Explorer</a> for the ATT&amp;CK heatmap, connector simulator, scorecard and bundle builder &mdash; zero dependencies, runs entirely in the browser.</span></li>
         </ul>
         <div class="hero-actions" style="margin-top:22px">
           <a class="btn btn-primary" href="https://github.com/joe-shenouda/kestrelvault#quick-start-3-command-local-validation" target="_blank" rel="noopener">Read the quick start</a>
@@ -491,7 +517,8 @@ python3 tools/compile_defender_xdr.py \
   --tier core --disabled</div>
     </div>
     <div style="margin-top:38px">
-      <img class="demo" src="demo.gif" alt="KestrelVault validating 510 KQL rules, compiling Sentinel and Defender bundles and building the catalog" loading="lazy" width="1200" height="675">
+      <img class="demo" src="screenshot.png" alt="KestrelVault Detection Explorer ATT&CK v15 technique density heatmap across six tactic pillars" loading="lazy" width="1440" height="900">
+      <img class="demo" src="demo.gif?v=2" alt="KestrelVault interactive explorer demo: Rule Explorer, ATT&CK heatmap, connector readiness simulator, scorecard and deployment bundle builder" loading="lazy" width="960" height="540" style="margin-top:22px">
     </div>
   </div>
 </section>
