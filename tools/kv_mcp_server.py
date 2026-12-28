@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, TextIO
 
 SERVER_NAME = "kestrelvault"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.0"
 PROTOCOL_VERSION = "2024-11-05"
 
 READ_ONLY_ANNOTATIONS = {
