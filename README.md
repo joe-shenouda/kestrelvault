@@ -12,7 +12,9 @@
 [![Behavioral KQL Tests](https://img.shields.io/badge/Behavioral%20KQL%20Tests-492%2F492%20single--table-brightgreen.svg)](docs/testing.md)
 [![MITRE ATT&CK v15](https://img.shields.io/badge/MITRE%20ATT%26CK%20v15-151%20techniques-blue.svg)](docs/mitre_navigator_layer.json)
 
-![KestrelVault validating 510 KQL rules, compiling Sentinel and Defender bundles and building the catalog](docs/assets/demo.gif)
+![KestrelVault Detection Explorer ATT&CK v15 technique density heatmap](docs/assets/screenshot.png)
+
+![KestrelVault interactive explorer demo: Rule Explorer, ATT&CK heatmap, connector simulator and bundle builder](docs/assets/demo.gif)
 
 </div>
 
