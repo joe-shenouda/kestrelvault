@@ -159,7 +159,7 @@ export function generateDeploymentBundle(rules, opts = {}) {
     'required_tables:',
     ...(tables.length ? tables.map((t) => `  - ${t}`) : ['  - none']),
     'rules:',
-    ...list.map((r) => `  - id: ${r.id}\n    name: "${String(r.name || '').replace(/"/g, '\\"')}"\n    platform: ${r.platform}\n    tier: ${r.deployment_tier}\n    severity: ${r.severity}\n    source: ${r.path}`),
+    ...list.map((r) => `  - id: ${r.id}\n    name: "${String(r.name || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\n    platform: ${r.platform}\n    tier: ${r.deployment_tier}\n    severity: ${r.severity}\n    source: ${r.path}`),
   ];
 
   const flag = disabled ? ' --disabled' : '';
